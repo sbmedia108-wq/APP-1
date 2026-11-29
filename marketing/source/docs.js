@@ -64,7 +64,7 @@ function questionnaire() {
   D.page(`
     <div style="display:flex;gap:16px;align-items:center;margin-bottom:22px"><img class="tile" src="${K.LOGO}" style="width:56px"><div><h1 style="margin:0">Before we crack on: 20 quick questions</h1></div></div>
     <p class="lead">Your answers shape everything we say about Site Queue: what we promise in adverts, who we go after first and how we tell your story. Short answers are fine. If it's easier, just send voice notes on Messenger and I'll write them up.</p>
-    <p class="small"><b>Please return by 28 November 2026</b> so the first outreach can go out on 7 December.</p>
+    <p class="small"><b>Please send back by Friday 4 December</b> so the first outreach can go out the week after.</p>
     <h2>About you</h2>
     ${q('What is your background on site: role, years, and which companies? Why did you build Site Queue?', 'Your story leads the press release, your LinkedIn and the first line of every email.', 3)}
     ${q('Are you happy to be the face of Site Queue: posting on LinkedIn, appearing in short videos and presenting at events?', 'Founder-led marketing is the fastest way to win trust with site managers.')}
@@ -78,21 +78,21 @@ function questionnaire() {
     ${q('Does it connect with anything contractors already use, such as CSCS checks, Procore or Excel?', 'Larger contractors will ask about integrations and exports.')}
     ${q('Where is customer data hosted, and do you have a privacy policy and data terms ready?', 'Needed for the website and for contractors’ procurement checks.')}
     <h2>Pricing and the offer</h2>
-    ${q('What will Site Queue cost: per site, per user or tiered? Who pays, the main contractor or each subcontractor?', 'Sets the website pricing message and the early-bird offer.')}`);
+        ${q('Where should Small, Medium and Large sites split? For example, number of plots or workers on site.', 'This finishes the pricing page: the plot limits for each price.')}`);
   D.page(`
     ${q('Is the trade app definitely free for workers on site?', 'A free trade app is a strong selling point; we want to say it confidently.')}
-    ${q('Are you happy to give one pilot site 8 weeks free, and an early-bird rate to sites that sign up before launch? What rate?', 'This is the offer in every email and post.')}
+        ${q('Which site would make the best pilot, and who runs it there?', 'Ideally a site you or a contact already work on, so it is easy to set up and support for 8 weeks.')}
     ${q('Is advertising launching with the product or later? Roughly what would a supplier pay?', 'Decides when we start talking to merchants and plant hire.')}
     <h2>Proof and contacts</h2>
     ${q('Has Site Queue been used on a real site yet, even informally? Any numbers, feedback or quotes?', 'Any real proof makes the first emails far stronger.', 3)}
     ${q('Who in your network would take a call: site managers, contractors, suppliers?', 'Warm introductions convert far better than cold emails.', 3)}
-    ${q('How many pilot sites can you set up and support at the same time?', 'We will not sign more pilots than you can look after well.')}`);
+        ${q('Where should demo requests go? Which email, and do you have a Calendly or other booking link?', 'So people who fill in the website form can book a time with you straight away.')}`);
   D.page(`
     <h2 style="margin-top:0">Business and brand</h2>
     ${q('What is the registered company name? Is Toolbit (the contact email on the site) the parent company or the developer?', 'Needed for the privacy policy, press releases and the website footer.')}
     ${q('Do you own the domains and the original logo files? Is “Site Queue” trademarked?', 'We need vector logo files for print and must protect the name before launch PR.')}
     ${q('Is the 2027 launch date firm? Is UK Construction Week London (11–13 May 2027) realistic for you?', 'Stand and speaker applications open early.')}
-    ${q('What monthly budget is available for tools, ads, design and events? What does success look like to you by launch?', 'So we spend where it matters and measure what you care about.', 3)}
+        ${q('Is there anything you are happy to spend on, like printing or a stand at the show? And what would make launch a success for you?', 'So we only suggest spending where it helps, and we know what to aim for.', 3)}
     <div class="cta"><div class="d" style="font-size:30px">Cheers</div><p style="margin:6px 0 0;color:#1F3A0C;font-weight:600">Just reply to the email with your answers, or send them as voice notes on Messenger, whatever's easiest.</p></div>`);
   return D.html();
 }
