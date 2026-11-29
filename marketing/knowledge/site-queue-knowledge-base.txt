@@ -43,6 +43,8 @@ This document holds everything known about Site Queue and its marketing: the pro
 - U. The launch action plan
 - V. Sam's evening work plan
 - W. The pitch deck
+- X. Every piece of marketing material
+- Y. Calendar
 
 ---
 
@@ -3722,3 +3724,77 @@ Founder’s first LinkedIn post
 UKCW London application sent
 
 Speaker notes: Close on the decisions. If we get them today, the first outreach goes out on 7 December and the first pilots are signed before Christmas.
+
+---
+
+## Appendix X: Every piece of marketing material (file list)
+
+The wording on each graphic is in Appendix Q. Files:
+
+- Launch post 1: The whole site. One app.: social/launch-series/site-queue-01-whole-site.png
+- Launch post 2: Know your place in the queue.: social/launch-series/site-queue-02-queue.png
+- Launch post 3: Inducted before the gate.: social/launch-series/site-queue-03-inductions.png
+- Launch post 4: Eight tools. One app.: social/launch-series/site-queue-04-value.png
+- Launch post 5: Early access is open.: social/launch-series/site-queue-05-early-access.png
+- Feature post 01: One app replaces seven.: graphics/post-01-all-in-one.png
+- Feature post 02: Launch teaser: graphics/post-02-launch-teaser.png
+- Feature post 03: Your whole site, on one screen.: graphics/post-03-today-on-site.png
+- Feature post 04: Stop shouting for the forklift.: graphics/post-04-logistics.png
+- Feature post 05: Inducted before they reach the gate.: graphics/post-05-inductions.png
+- Feature post 06: Every plot, stage by stage.: graphics/post-06-programme.png
+- Feature post 07: Know where everything is.: graphics/post-07-site-map.png
+- Feature post 08: Always the current drawing.: graphics/post-08-drawings.png
+- Feature post 09: Help, found in seconds.: graphics/post-09-safety.png
+- Feature post 10: One noticeboard for the whole site.: graphics/post-10-site-feed.png
+- Feature post 11: Early access is open.: graphics/post-11-early-access.png
+- Feature post 12: Your brand, on site.: graphics/post-12-advertisers.png
+- Comparison graphic (wide, website and LinkedIn): graphics/what-it-replaces-wide.png
+- LinkedIn banner: graphics/linkedin-banner.png
+- Website share image (also the Facebook cover): graphics/og-image.png
+- Email header: graphics/email-header.png
+- Pull-up banner layout (event): graphics/pullup-banner-preview.png
+- A4 sales one-pager: graphics/one-pager-a4-preview.png
+- Brand basics sheet: brand/brand-basics-preview.png
+- Website demo form: website/demo-form-preview-desktop.png
+- Website pricing section: website/pricing-preview-desktop.png
+- Phone screen: advert: graphics/phone-advert.png
+- Phone screen: alert: graphics/phone-alert.png
+- Phone screen: drawings: graphics/phone-drawings.png
+- Phone screen: feed: graphics/phone-feed.png
+- Phone screen: home: graphics/phone-home.png
+- Phone screen: induction: graphics/phone-induction.png
+- Phone screen: map: graphics/phone-map.png
+- Phone screen: queue: graphics/phone-queue.png
+- Video, square: video/site-queue-1x1.mp4
+- Video, widescreen: video/site-queue-16x9.mp4
+- Video music on its own: video/site-queue-music.mp3
+- Pitch deck: online Slides artifact (17 slides, text in Appendix W)
+- Proposal, action plan, questionnaire, evening plan, brief: the PDFs in the marketing folder
+
+---
+
+## Appendix Y: Calendar (Sam's evening schedule)
+
+Every task in the calendar file (ready/site-queue-calendar.ics), with a 15-minute reminder each. Evening slots start at 7:30pm UK time.
+
+| When | Task | Notes |
+| --- | --- | --- |
+| Mon 30 Nov 2026, 19:30 | send Luke the questionnaire + set up LinkedIn page | Questionnaire PDF + Messenger message. LinkedIn: ready/../linkedin/linkedin-page-setup.md |
+| Tue 1 Dec 2026, 19:30 | set up Facebook page + book UKCW leave | ready/02-facebook-page-setup.md. Also put in leave for 11-13 May 2027 (UK Construction Week London). |
+| Wed 2 Dec 2026, 19:30 | set up hello@sitequeue.uk | ready/01-company-email-setup.md. Needs Luke's domain login. |
+| Thu 3 Dec 2026, 19:30 | set up HubSpot + import contacts sheet | ready/05-contacts-to-find.md and crm-import-template.csv |
+| Fri 4 Dec 2026, 18:00 | Luke's questionnaire due - chase if not back | Paste his answers into the Site Queue chat. |
+| Mon 7 Dec 2026, 19:30 | find named contacts (first 10 housebuilders) | ready/05-contacts-to-find.md |
+| Tue 8 Dec 2026, 19:30 | load housebuilder email sequence | ready/06-email-sequences.md. Send from Luke's address, max 20 a day, weekdays 7:30-9am. |
+| Wed 9 Dec 2026, 19:30 | schedule posts 1-3 + send Luke his founder post | ready/03-post-captions.md and ready/04-luke-founder-post.md. Only post once Luke's demo form is live. |
+| Thu 10 Dec 2026, 19:30 | UK Construction Week application | ready/08-ukcw-application.md |
+| Mon 14 Dec 2026, 19:30 | first outreach emails go live + check replies | ready/06-email-sequences.md (reply templates) |
+| Tue 15 Dec 2026, 19:30 | answer replies | ready/06-email-sequences.md (reply templates) |
+| Wed 16 Dec 2026, 19:30 | answer replies | ready/06-email-sequences.md (reply templates) |
+| Thu 17 Dec 2026, 19:30 | replies + send Luke the pilot site pack | ready/09-pilot-site-pack.md once the pilot site is agreed. |
+| Fri 18 Dec 2026, 18:00 | check pilot site agreed before Christmas | Chase Luke if not. |
+| Mon 4 Jan 2027, 19:30 | pilot site goes live - check in with Luke | Make sure he measured the week-1 baseline (ready/09-pilot-site-pack.md). |
+| Mon 11 Jan 2027, 19:30 | get Luke's voice note + finish press release | ready/10-press-release-founder.md |
+| Mon 18 Jan 2027, 19:30 | send early-access update #1 | ready/07-early-access-emails.md |
+| Mon 25 Jan 2027, 19:30 | send founder press release | ready/10-press-release-founder.md |
+| Tue 11 May 2027 to 13 May (all day) | UK Construction Week London - Site Queue launch | ExCeL London. Site Queue public launch. |

@@ -43,6 +43,8 @@ This document holds everything known about Site Queue and its marketing: the pro
 - U. The launch action plan
 - V. Sam's evening work plan
 - W. The pitch deck
+- X. Every piece of marketing material
+- Y. Calendar
 
 ---
 
@@ -3722,3 +3724,116 @@ Founder’s first LinkedIn post
 UKCW London application sent
 
 Speaker notes: Close on the decisions. If we get them today, the first outreach goes out on 7 December and the first pilots are signed before Christmas.
+
+---
+
+## Appendix X: Every piece of marketing material
+All finished graphics, as they look. File names are in brackets.
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/site-queue-01-whole-site.jpg" style="width:58%"><p class="cap"><b>Launch post 1: The whole site. One app.</b> (social/launch-series/site-queue-01-whole-site.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/site-queue-02-queue.jpg" style="width:58%"><p class="cap"><b>Launch post 2: Know your place in the queue.</b> (social/launch-series/site-queue-02-queue.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/site-queue-03-inductions.jpg" style="width:58%"><p class="cap"><b>Launch post 3: Inducted before the gate.</b> (social/launch-series/site-queue-03-inductions.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/site-queue-04-value.jpg" style="width:58%"><p class="cap"><b>Launch post 4: Eight tools. One app.</b> (social/launch-series/site-queue-04-value.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/site-queue-05-early-access.jpg" style="width:58%"><p class="cap"><b>Launch post 5: Early access is open.</b> (social/launch-series/site-queue-05-early-access.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-01-all-in-one.jpg" style="width:58%"><p class="cap"><b>Feature post 01: One app replaces seven.</b> (graphics/post-01-all-in-one.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-02-launch-teaser.jpg" style="width:58%"><p class="cap"><b>Feature post 02: Launch teaser</b> (graphics/post-02-launch-teaser.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-03-today-on-site.jpg" style="width:58%"><p class="cap"><b>Feature post 03: Your whole site, on one screen.</b> (graphics/post-03-today-on-site.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-04-logistics.jpg" style="width:58%"><p class="cap"><b>Feature post 04: Stop shouting for the forklift.</b> (graphics/post-04-logistics.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-05-inductions.jpg" style="width:58%"><p class="cap"><b>Feature post 05: Inducted before they reach the gate.</b> (graphics/post-05-inductions.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-06-programme.jpg" style="width:58%"><p class="cap"><b>Feature post 06: Every plot, stage by stage.</b> (graphics/post-06-programme.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-07-site-map.jpg" style="width:58%"><p class="cap"><b>Feature post 07: Know where everything is.</b> (graphics/post-07-site-map.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-08-drawings.jpg" style="width:58%"><p class="cap"><b>Feature post 08: Always the current drawing.</b> (graphics/post-08-drawings.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-09-safety.jpg" style="width:58%"><p class="cap"><b>Feature post 09: Help, found in seconds.</b> (graphics/post-09-safety.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-10-site-feed.jpg" style="width:58%"><p class="cap"><b>Feature post 10: One noticeboard for the whole site.</b> (graphics/post-10-site-feed.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-11-early-access.jpg" style="width:58%"><p class="cap"><b>Feature post 11: Early access is open.</b> (graphics/post-11-early-access.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/post-12-advertisers.jpg" style="width:58%"><p class="cap"><b>Feature post 12: Your brand, on site.</b> (graphics/post-12-advertisers.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/what-it-replaces-wide.jpg" style="width:100%"><p class="cap"><b>Comparison graphic (wide, website and LinkedIn)</b> (graphics/what-it-replaces-wide.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/linkedin-banner.jpg" style="width:100%"><p class="cap"><b>LinkedIn banner</b> (graphics/linkedin-banner.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/og-image.jpg" style="width:100%"><p class="cap"><b>Website share image (also the Facebook cover)</b> (graphics/og-image.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/email-header.jpg" style="width:100%"><p class="cap"><b>Email header</b> (graphics/email-header.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/pullup-banner-preview.jpg" style="width:30%"><p class="cap"><b>Pull-up banner layout (event)</b> (graphics/pullup-banner-preview.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/one-pager-a4-preview.jpg" style="width:62%"><p class="cap"><b>A4 sales one-pager</b> (graphics/one-pager-a4-preview.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/brand-basics-preview.jpg" style="width:100%"><p class="cap"><b>Brand basics sheet</b> (brand/brand-basics-preview.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/demo-form-preview-desktop.jpg" style="width:100%"><p class="cap"><b>Website demo form</b> (website/demo-form-preview-desktop.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/pricing-preview-desktop.jpg" style="width:100%"><p class="cap"><b>Website pricing section</b> (website/pricing-preview-desktop.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-advert.jpg" style="width:28%"><p class="cap"><b>Phone screen: advert</b> (graphics/phone-advert.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-alert.jpg" style="width:28%"><p class="cap"><b>Phone screen: alert</b> (graphics/phone-alert.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-drawings.jpg" style="width:28%"><p class="cap"><b>Phone screen: drawings</b> (graphics/phone-drawings.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-feed.jpg" style="width:28%"><p class="cap"><b>Phone screen: feed</b> (graphics/phone-feed.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-home.jpg" style="width:28%"><p class="cap"><b>Phone screen: home</b> (graphics/phone-home.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-induction.jpg" style="width:28%"><p class="cap"><b>Phone screen: induction</b> (graphics/phone-induction.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-map.jpg" style="width:28%"><p class="cap"><b>Phone screen: map</b> (graphics/phone-map.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/phone-queue.jpg" style="width:28%"><p class="cap"><b>Phone screen: queue</b> (graphics/phone-queue.png)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/video-still-2.jpg" style="width:80%"><p class="cap"><b>Video still at 2 seconds</b> (video/site-queue-16x9.mp4)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/video-still-9.jpg" style="width:80%"><p class="cap"><b>Video still at 9 seconds</b> (video/site-queue-16x9.mp4)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/video-still-13.jpg" style="width:80%"><p class="cap"><b>Video still at 13 seconds</b> (video/site-queue-16x9.mp4)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/video-still-20.jpg" style="width:80%"><p class="cap"><b>Video still at 20 seconds</b> (video/site-queue-16x9.mp4)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/video-still-46.jpg" style="width:80%"><p class="cap"><b>Video still at 46 seconds</b> (video/site-queue-16x9.mp4)</p></div>
+
+<div class="gal"><img src="file:///tmp/claude-0/-home-user-APP-1/60ebac03-fad6-5156-a5c9-2f31bd489645/scratchpad/gallery/video-still-56.jpg" style="width:80%"><p class="cap"><b>Video still at 56 seconds</b> (video/site-queue-16x9.mp4)</p></div>
+
+---
+
+## Appendix Y: Calendar (Sam's evening schedule)
+
+Every task in the calendar file (ready/site-queue-calendar.ics), with a 15-minute reminder each. Evening slots start at 7:30pm UK time.
+
+| When | Task | Notes |
+| --- | --- | --- |
+| Mon 30 Nov 2026, 19:30 | send Luke the questionnaire + set up LinkedIn page | Questionnaire PDF + Messenger message. LinkedIn: ready/../linkedin/linkedin-page-setup.md |
+| Tue 1 Dec 2026, 19:30 | set up Facebook page + book UKCW leave | ready/02-facebook-page-setup.md. Also put in leave for 11-13 May 2027 (UK Construction Week London). |
+| Wed 2 Dec 2026, 19:30 | set up hello@sitequeue.uk | ready/01-company-email-setup.md. Needs Luke's domain login. |
+| Thu 3 Dec 2026, 19:30 | set up HubSpot + import contacts sheet | ready/05-contacts-to-find.md and crm-import-template.csv |
+| Fri 4 Dec 2026, 18:00 | Luke's questionnaire due - chase if not back | Paste his answers into the Site Queue chat. |
+| Mon 7 Dec 2026, 19:30 | find named contacts (first 10 housebuilders) | ready/05-contacts-to-find.md |
+| Tue 8 Dec 2026, 19:30 | load housebuilder email sequence | ready/06-email-sequences.md. Send from Luke's address, max 20 a day, weekdays 7:30-9am. |
+| Wed 9 Dec 2026, 19:30 | schedule posts 1-3 + send Luke his founder post | ready/03-post-captions.md and ready/04-luke-founder-post.md. Only post once Luke's demo form is live. |
+| Thu 10 Dec 2026, 19:30 | UK Construction Week application | ready/08-ukcw-application.md |
+| Mon 14 Dec 2026, 19:30 | first outreach emails go live + check replies | ready/06-email-sequences.md (reply templates) |
+| Tue 15 Dec 2026, 19:30 | answer replies | ready/06-email-sequences.md (reply templates) |
+| Wed 16 Dec 2026, 19:30 | answer replies | ready/06-email-sequences.md (reply templates) |
+| Thu 17 Dec 2026, 19:30 | replies + send Luke the pilot site pack | ready/09-pilot-site-pack.md once the pilot site is agreed. |
+| Fri 18 Dec 2026, 18:00 | check pilot site agreed before Christmas | Chase Luke if not. |
+| Mon 4 Jan 2027, 19:30 | pilot site goes live - check in with Luke | Make sure he measured the week-1 baseline (ready/09-pilot-site-pack.md). |
+| Mon 11 Jan 2027, 19:30 | get Luke's voice note + finish press release | ready/10-press-release-founder.md |
+| Mon 18 Jan 2027, 19:30 | send early-access update #1 | ready/07-early-access-emails.md |
+| Mon 25 Jan 2027, 19:30 | send founder press release | ready/10-press-release-founder.md |
+| Tue 11 May 2027 to 13 May (all day) | UK Construction Week London - Site Queue launch | ExCeL London. Site Queue public launch. |
