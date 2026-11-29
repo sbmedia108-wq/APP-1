@@ -13,6 +13,7 @@ Marketing for Site Queue (sitequeue.uk), the all-in-one construction site app la
 | `video/site-queue-1x1.mp4`, `video/site-queue-16x9.mp4` | 59-second animated product video with British voiceover and original music, square and widescreen |
 | `video/site-queue-music.mp3`, `video/voiceover-script.md` | Music track on its own, and the voiceover script |
 | `website/site-queue-demo-form-guide.pdf` | 2-page guide for Luke: how the demo form looks, what it asks, what happens after, go-live checklist |
+| `ready/` | **Everything drafted and ready to send, evening by evening.** Start with `ready/00-START-HERE.md` |
 | `site-queue-launch-action-plan.pdf` | 10-page client action plan: every step to launch with owner, due date and tick box |
 | `site-queue-outreach-targets.xlsx` | 112 target organisations in 10 segments, roles, pitch angle, wave and status tracker |
 | `graphics/linkedin-banner.png`, `og-image.png`, `email-header.png` | LinkedIn cover, website share image, email header |
