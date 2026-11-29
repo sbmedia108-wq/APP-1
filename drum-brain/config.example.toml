@@ -1,0 +1,86 @@
+# Drum Brain config. Copy to config.toml and change it to match YOUR kit.
+# Run `python -m drumbrain monitor`, hit each pad, and write down the note numbers it prints.
+# The numbers below are the General MIDI defaults most kits (Roland, Alesis, Yamaha) ship with.
+
+[midi]
+# input  = "TD-17"          # part of your kit's USB name; leave out if it's the only device
+output = "Drum Brain"       # point your drum software (EZdrummer, SSD5, MT Power Drum...) at this
+# output_channel = 10       # force a MIDI channel; leave out to keep the kit's
+
+# ---------- Hands vs sticks ----------
+[hand_mode]
+start_on = false
+auto = true                 # switch automatically: a run of soft taps = hands, a hard hit = sticks
+auto_soft_velocity = 45
+auto_soft_hits = 4
+auto_stick_velocity = 90
+# toggle_note = 27          # or flip manually with a spare pad...
+# toggle_cc = 64            # ...or a footswitch (down = hands)
+
+# In hand mode, soft taps get boosted so fingers and palms actually sound.
+# gamma below 1 = more boost for soft hits. floor = quietest a tap can ever be.
+[hand_mode.curve]
+gamma = 0.55
+gain = 1.0
+floor = 12
+
+# ---------- Drums ----------
+[pads.kick]
+type = "drum"
+notes = [36]
+
+[pads.snare]
+type = "drum"
+notes = [38, 40, 37]        # head, rim shot, cross-stick
+# hand_remap = { 38 = 39 }  # e.g. palm on the snare -> hand clap / your VST's "hand" articulation
+
+[pads.tom1]
+type = "drum"
+notes = [48, 50]
+# Want real hand-drum sounds when you play with hands? Remap to bongos/congas (General MIDI):
+# hand_remap = { 48 = 60, 50 = 60 }   # high bongo
+
+[pads.tom2]
+type = "drum"
+notes = [45, 47]
+# hand_remap = { 45 = 63, 47 = 62 }   # open / muted high conga
+
+[pads.floor_tom]
+type = "drum"
+notes = [43, 58]
+# hand_remap = { 43 = 64, 58 = 64 }   # low conga
+
+# ---------- Cymbals ----------
+# choke.output says how to silence the cymbal in your sound engine:
+#   "aftertouch" - what EZdrummer, Superior Drummer, SSD and Addictive Drums listen for
+#   "noteoff"    - for samplers that stop a sound on note-off
+#   "note"       - play a dedicated "choke" articulation note (set choke_note)
+# soft_touch: turn on if your cymbal pad has NO choke sensor. Then a feather-light
+# touch on a ringing cymbal acts as a grab. Raise soft_touch_max_velocity if it misses.
+
+[pads.crash]
+type = "cymbal"
+notes = [49, 55]            # bow, edge
+[pads.crash.choke]
+aftertouch = true
+soft_touch = true
+soft_touch_max_velocity = 8
+output = ["aftertouch", "noteoff"]
+
+[pads.ride]
+type = "cymbal"
+notes = [51, 59, 53]        # bow, edge, bell
+[pads.ride.choke]
+aftertouch = true
+soft_touch = false          # light ride taps are real playing, don't treat them as grabs
+output = ["aftertouch", "noteoff"]
+
+[pads.crash2]
+type = "cymbal"
+notes = [57, 52]
+[pads.crash2.choke]
+aftertouch = true
+soft_touch = true
+output = ["aftertouch", "noteoff"]
+
+# Hi-hat (notes 42/46/44 and the pedal on CC4) isn't listed, so it passes through untouched.
