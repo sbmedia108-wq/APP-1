@@ -84,7 +84,7 @@ Attach `graphics/one-pager-a4.pdf`.
 > No worries at all. I'll drop you a line in the new year. If anything changes before then, just reply here.
 
 **"How much is it?"**
-> It's priced per site by size, from £399 a month, with unlimited users and free for the workers. Sign up for early access before launch and it's 25% off for your first 6 months. Want me to show you how it'd work on one of your sites?
+> It's priced per site by size, from £149 a month for a small site, with unlimited users and free for the workers. Sign up for early access before launch and it's 25% off for your first 6 months. Want me to show you how it'd work on one of your sites?
 
 **"Remove me"**
 > Done, sorry for the bother. You won't hear from me again.

@@ -79,14 +79,14 @@ Image: `site-queue-04-value.png` (only post once pricing is final)
 **Facebook**
 > Running one site on separate apps for deliveries, drawings, inductions, safety and chat can cost about £1,600 a month 😬
 >
-> Site Queue does the lot, from £399 a site. Unlimited users, and free for the lads on site.
+> Site Queue does the lot, from £149 a site. Unlimited users, and free for the lads on site.
 >
 > 👉 sitequeue.uk
 
 **LinkedIn**
 > Running a site on separate software for deliveries, drawings, inductions, programme, plant tracking, hazard reporting, alerts and site chat adds up to roughly £1,600 a month, based on the cheapest published plans.
 >
-> Site Queue does all of it in one app, from £399 per site per month. No per-user fees, no setup fee, and free for every worker on site. When the site finishes, you stop paying.
+> Site Queue does all of it in one app, from £149 per site per month, depending on site size. No per-user fees, no setup fee, and free for every worker on site. When the site finishes, you stop paying.
 >
 > sitequeue.uk
 >
