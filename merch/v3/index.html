@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will Kaven Merch</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d0d;--panel:#171515;--ink:#f3eee8;--muted:#9b928a;--red:#e8412a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+header{padding:56px 16px 28px;text-align:center}
+h1{font-family:Anton;font-weight:400;font-size:clamp(48px,10vw,110px);margin:0;line-height:.95}h1 span{color:var(--red)}
+header p{color:var(--muted);margin:10px 0 0}
+.grid{display:grid;gap:22px;padding:16px;max-width:1240px;margin:0 auto 64px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--panel);border-radius:16px;padding:22px}
+.stage{aspect-ratio:1/1;border-radius:12px;background:radial-gradient(circle at 50% 35%,#3a3634,#1f1d1c 70%);position:relative;overflow:hidden}
+.stage.light{background:radial-gradient(circle at 50% 35%,#e9e4dc,#bdb5aa 75%)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:600;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+h2{font-family:'Bebas Neue';font-weight:400;font-size:30px;letter-spacing:.03em;margin:4px 0}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.print{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.print img{width:62%;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+</style></head><body>
+<header><h1>WILL <span>KAVEN</span></h1><p>The punk collection: ransom notes, safety pins, photocopies</p></header>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <path id="tee" d="M188 70 Q250 112 312 70 L410 104 Q440 116 452 150 L478 236 L408 262 L392 214 L392 470 Q250 484 108 470 L108 214 L92 262 L22 236 L48 150 Q60 116 90 104 Z"/>
+  <path id="hood" d="M180 92 Q178 34 250 28 Q322 34 320 92 L414 124 Q442 136 450 170 L486 420 L424 432 L396 236 L396 474 Q250 488 104 474 L104 236 L76 432 L14 420 L50 170 Q58 136 86 124 Z"/>
+  <linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+  <linearGradient id="vshade" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+  <filter id="fabric"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer><feComposite in2="SourceGraphic" operator="in"/></filter>
+</defs></svg>
+
+<main class="grid" id="grid"></main>
+
+<script>
+const items=[
+ {img:'web/p1.png',g:'tee',fill:'#151414',tag:'T-shirt · Black',name:'God Save Will Kaven',text:'Photocopied portrait on a torn Union flag, ransom-note lettering and a yellow tape slogan. The flagship punk shirt.'},
+ {img:'web/p2.png',g:'tee',fill:'#f4d81c',light:true,tag:'T-shirt · Fluoro yellow',name:'No Future',text:'Hot pink block on a yellow tee, cut-out KAVEN letters and "No future for your title" on black tape.'},
+ {img:'web/p3.png',g:'tee',fill:'#efebe4',light:true,tag:'T-shirt · White',name:'Never Taps',text:'Big ransom-note NEVER TAPS held on with safety pins, pink-haired photocopy portrait and a Sharpie signature.'},
+ {img:'web/p4.png',print:true,tag:'A3 poster / gig flyer',name:'Live & Uncut',text:'Photocopied gig-flyer poster in acid yellow on black, for the merch table or for flyposting before a show.'},
+];
+const g=document.getElementById('grid');
+for(const it of items){
+  const art = it.print ? `<div class="print"><img src="${it.img}" alt=""></div>` :
+  `<svg viewBox="0 0 500 500" role="img" aria-label="${it.name} mockup">
+     <use href="#${it.g}" fill="${it.fill}"/>
+     <image href="${it.img}" x="${it.g==='hood'?140:138}" y="${it.g==='hood'?140:118}" width="${it.g==='hood'?220:224}" height="${it.g==='hood'?275:280}" />
+     <use href="#${it.g}" fill="url(#shade)"/><use href="#${it.g}" fill="url(#vshade)"/>
+     <use href="#${it.g}" fill="#888" filter="url(#fabric)"/>
+     ${it.g==='tee'?'<path d="M188 70 Q250 112 312 70" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="7"/>':'<path d="M180 92 Q250 140 320 92" fill="none" stroke="rgba(0,0,0,.5)" stroke-width="5"/>'}
+   </svg>`;
+  g.insertAdjacentHTML('beforeend',`<article class="card"><div class="stage ${it.light?'light':''}">${art}</div>
+   <span class="tag">${it.tag}</span><h2>${it.name}</h2><p>${it.text}</p></article>`);
+}
+</script></body></html>
