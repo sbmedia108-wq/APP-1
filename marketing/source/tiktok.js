@@ -11,8 +11,8 @@ const OUT = K.ROOT + '/video/site-queue-tiktok-1.mp4';
 fs.rmSync(FR, { recursive: true, force: true }); fs.mkdirSync(FR, { recursive: true });
 
 // Scene timings (seconds)
-const T = { hook: 0, fam: 3.2, built: 6.6, queue: 8.8, ind: 12.6, aid: 16.0, whole: 19.2, end: 22.4 };
-const DUR = 27.0;
+const T = { hook: 0, fam: 3.2, built: 9.6, queue: 11.8, ind: 15.6, aid: 19.0, whole: 22.2, end: 25.4 };
+const DUR = 30.0;
 // TikTok safe area: keep text inside x 60–960, y 220–1500 (right rail and bottom caption area stay clear)
 const L = 72, TW = 860;
 
@@ -22,7 +22,7 @@ body{width:${W}px;height:${H}px;background:#1F1F1F;overflow:hidden}
 .sc{position:absolute;inset:0;opacity:0}
 .it{position:absolute;opacity:0}
 .big{font-family:'Barlow Condensed';font-weight:800;line-height:.92;letter-spacing:-.5px;text-wrap:balance}
-.strike{position:absolute;left:-6px;right:auto;top:52%;height:9px;background:#80D83B;width:0;border-radius:4px}
+.strike{position:absolute;left:-6px;right:auto;top:52%;height:11px;background:#80D83B;width:0;border-radius:4px}
 .tag{display:inline-block;background:#80D83B;color:#1F1F1F;border-radius:16px;padding:10px 22px;font-weight:800;font-family:'Barlow Condensed';font-size:52px}
 </style></head><body>
 <!-- hook -->
@@ -34,7 +34,7 @@ body{width:${W}px;height:${H}px;background:#1F1F1F;overflow:hidden}
 <!-- sound familiar -->
 <div class="sc on-char" id="s-fam">
   <div class="it big" id="fm0" style="left:${L}px;top:330px;width:${TW}px;font-size:120px">Sound familiar?</div>
-  ${olds.map((o, i) => `<div class="it" id="fm${i + 1}" style="left:${L}px;top:${640 + i * 150}px;font-size:70px;font-weight:700;color:#E4E6E1"><span style="position:relative;display:inline-block">${o}<span class="strike" id="st${i}"></span></span></div>`).join('')}
+  ${olds.map((o, i) => `<div class="it" id="fm${i + 1}" style="left:${L}px;top:${620 + i * 200}px;font-size:88px;font-weight:700;color:#E4E6E1"><span style="position:relative;display:inline-block">${o}<span class="strike" id="st${i}"></span></span></div>`).join('')}
 </div>
 <!-- built -->
 <div class="sc on-lime" id="s-built">
@@ -72,7 +72,8 @@ window.render = t => { const T = __T__;
   // timer races from 0 to ~47 minutes during the hook
   const secs = Math.floor(Math.min(1, Math.max(0, (t - .5) / 2.4)) ** 1.6 * 2830); $('hk2').textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
   show('fm0', t, T.fam, T.built, { f: .2 });
-  for (let i = 0; i < 4; i++) { show('fm' + (i + 1), t, T.fam + .3 + i * .25, T.built, { dy: 30, f: .2 }); $('st' + i).style.width = (100 * e3((t - (T.fam + 1.5 + i * .4)) / .25) + 2) + '%'; }
+  // one line at a time: it lands, sits, gets struck, then the next arrives
+  for (let i = 0; i < 4; i++) { const a = T.fam + .8 + i * 1.3; show('fm' + (i + 1), t, a, T.built, { dy: 40, f: .3 }); $('st' + i).style.width = (t < a + .75 ? 0 : 100 * e3((t - (a + .75)) / .4) + 2) + '%'; }
   show('bl', t, T.built, T.queue, { s: .08, dy: 0, f: .25 });
   for (const [id, a, b] of [['queue', T.queue, T.ind], ['ind', T.ind, T.aid], ['aid', T.aid, T.whole], ['whole', T.whole, T.end]]) {
     show(id + 'h', t, a, b, { f: .25 }); show(id + 's', t, a + .35, b, { f: .25 }); show(id + 'p', t, a + .15, b, { dy: 220, f: .45 }); }
@@ -91,7 +92,7 @@ render(0);
   const A = SC + '/audio-tiktok'; fs.mkdirSync(A, { recursive: true });
   execSync(`python3 ${__dirname}/music.py ${A}/music.wav ${DUR} ${T.built} ${T.built} ${T.queue} ${T.end} ${T.end}`);
   execSync(`ffmpeg -y -loglevel error -framerate ${FPS} -i ${FR}/%04d.jpg -i ${A}/music.wav -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -af loudnorm=I=-14:TP=-1.5 -shortest -movflags +faststart ${OUT}`);
-  for (const t of [1, 2.9, 5.5, 7.5, 10.5, 14, 17.5, 20.5, 25]) execSync(`ffmpeg -y -loglevel error -ss ${t} -i ${OUT} -frames:v 1 -vf scale=360:-1 ${SC}/shots/tt-${String(t).padStart(4, '0')}.jpg`);
+  for (const t of [4.4, 5.4, 6.7, 8.0, 9.2, 10.5]) execSync(`ffmpeg -y -loglevel error -ss ${t} -i ${OUT} -frames:v 1 -vf scale=360:-1 ${SC}/shots/tt-${String(t).padStart(4, '0')}.jpg`);
   fs.rmSync(FR, { recursive: true, force: true });
   console.log('wrote', OUT, fs.statSync(OUT).size);
 })();
