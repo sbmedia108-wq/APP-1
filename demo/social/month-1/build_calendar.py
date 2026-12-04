@@ -216,6 +216,17 @@ None of us mind helping. But we're not always there, and a fix over the phone is
 
 Ask Mavis is built for exactly that gap. If you're the family tech support, I'd love to know: what's the call you get most?""",
      "#SandwichGeneration #Carers #DigitalInclusion")
+post("2026-12-04", "Fri", "Facebook", "11:00", "Friday brain teaser: the virus pop-up", "2026-12-04-brain-teaser-virus-popup.png", """
+Friday brain teaser 🧠
+
+This flashes up on your screen. What do you do?
+A) Yes, ring them
+B) No, it's a scam. Close it
+C) Only if it's in red
+
+Pop your answer in the comments. We'll share the answer later on.
+
+It's one of the three daily teasers in Ask Mavis: a tech tip, a "spot the scam" and a word puzzle, new every day.""")
 post("2026-12-04", "Fri", "Facebook", "18:30", "Feel-good Friday: tag the tech support", "2026-12-04-feel-good-family-tech-support.png", """
 Who's the family tech support in your house?
 
@@ -451,7 +462,7 @@ out = [f"""# Ask Mavis: posting calendar, 23 November to 27 December 2026
 - **Facebook** (the Ask Mavis page): late morning (around 11:00) or early evening (around 18:30). Tips and scam warnings go out at 11:00, when people are reading the news; features and Friday questions go out at 18:30, when families are home together.
 - **LinkedIn** (your own profile): weekday mornings, around 08:00. Post from your personal profile, not a company page. Add the hashtags at the very end, on their own line.
 - Upload the PNG as the image, paste the caption, then add the hashtags.
-- **Comments are the point.** Reply to every comment in the first hour, in your own words. On the Friday teasers, post the answer as a comment that evening: aeroplane is **B**, the unscramble is **TABLET**.
+- **Comments are the point.** Reply to every comment in the first hour, in your own words. On the Friday teasers, post the answer as a comment that evening: aeroplane is **B**, the virus pop-up is **B**, the unscramble is **TABLET**.
 - On scam posts, if someone says they've already paid or shared details, reply kindly and tell them to ring their bank on **159** straight away. Don't ask them to post details publicly.
 - The rhythm: **Mon** Monday Fix (yellow), **Tue** Scam Watch (red, Facebook only), **Wed** Behind the build (LinkedIn) and a feature (Facebook) in blue, **Thu** word of the week or Practise with Mavis (green, Facebook only), **Fri** Feel-good Friday. Christmas week adds Christmas Eve, Christmas Day and Boxing Day posts. Sunday 27 December is a rest day: nothing goes out.
 - Nothing here claims the app is on Google Play yet. It says "coming soon" and "coming to Android in January". If the launch date moves, update the 21, 23, 25 and 26 December captions and the 21, 23 and 26 December graphics.

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+/* Feel-good Friday: a "spot the scam" teaser from the app. The hero is a shouty fake virus pop-up, no brand on it. */
+.kicker { color:#FFC72C; } .kicker i { background:#FFC72C; }
+h1 { top:136px; }
+.pop { position:absolute; left:100px; top:330px; width:540px; border-radius:18px; overflow:hidden; background:#fff; color:#111; transform:rotate(-3deg);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.2), 0 30px 60px rgba(0,0,0,.5); }
+.pop .bar { display:flex; align-items:center; gap:14px; background:linear-gradient(#e32a44, #b40d28); color:#fff; padding:18px 22px; font-weight:800; font-size:28px; letter-spacing:.5px; }
+.pop .bar svg { width:34px; height:34px; flex:none; }
+.pop .bar em { margin-left:auto; font-style:normal; width:34px; height:34px; border-radius:8px; background:rgba(255,255,255,.22); display:grid; place-items:center; font-size:22px; }
+.pop .body { padding:30px 32px 34px; }
+.pop .big { font-size:58px; font-weight:800; color:#C8102E; line-height:1; letter-spacing:-1px; }
+.pop p { font-size:27px; line-height:1.35; margin-top:18px; }
+.scan { margin-top:22px; font-size:22px; font-weight:800; color:#C8102E; }
+.scan div { height:16px; border-radius:8px; background:#f1d5da; margin-top:8px; overflow:hidden; }
+.scan div b { display:block; width:72%; height:100%; background:repeating-linear-gradient(-45deg, #C8102E 0 14px, #e2334c 14px 28px); }
+.pop .tel { display:block; font-size:46px; font-weight:800; margin-top:14px; letter-spacing:-.5px; }
+.pop .row { display:flex; gap:14px; margin-top:22px; }
+.pop .row div { flex:1; text-align:center; padding:18px 0; border-radius:12px; font-weight:800; font-size:26px; }
+.pop .row .call { background:#C8102E; color:#fff; box-shadow:0 5px 0 #8a0a1f; }
+.pop .row .no { background:#eceef2; color:#666; box-shadow:0 5px 0 #c9cdd5; }
+.opts { position:absolute; left:680px; right:var(--m); top:380px; display:grid; gap:40px; }
+.opt { display:flex; align-items:center; gap:18px; background:#fff; color:var(--ink); border-radius:26px; padding:24px 22px; font-size:28px; font-weight:600; line-height:1.2;
+  box-shadow:0 8px 0 #b9c8e6, 0 18px 28px rgba(0,0,0,.3); }
+.opt i { font-style:normal; flex:none; width:56px; height:56px; border-radius:50%; background:#1F5FBF; color:#fff; display:grid; place-items:center; font-weight:800; font-size:30px;
+  box-shadow: inset 0 -4px 6px rgba(0,0,0,.25), inset 0 4px 4px rgba(255,255,255,.3); }
+</style></head><body>
+<section id="post" class="f-ink">
+  <div class="kicker"><i></i>Friday brain teaser</div>
+  <h1>Is this pop-up&nbsp;real?</h1>
+  <div class="pop chk">
+    <div class="bar"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2 1 21h22L12 2z"/><path fill="#C8102E" d="M11 9h2v6h-2zM11 16.5h2v2h-2z"/></svg>SECURITY ALERT<em>&times;</em></div>
+    <div class="body">
+      <div class="big">VIRUS DETECTED!</div>
+      <div class="scan">Scanning&hellip; 3 threats found<div><b></b></div></div>
+      <p>Your computer is infected. <b>Do not switch it off.</b> Call support now to fix it:</p>
+      <span class="tel">0808 157 0846</span>
+      <div class="row"><div class="call">Call now</div><div class="no">Ignore</div></div>
+    </div>
+  </div>
+  <div class="opts chk">
+    <div class="opt"><i>A</i><span class="nw">Yes, ring them</span></div>
+    <div class="opt"><i>B</i>No, it&rsquo;s a scam. Close&nbsp;it</div>
+    <div class="opt"><i>C</i>Only if it&rsquo;s in&nbsp;red</div>
+  </div>
+  <div class="say chk" style="left:var(--m); top:990px; width:920px"><div class="tile"></div><div class="bub" style="flex:1"><b>Pop your answer in the comments.</b> It&rsquo;s one of today&rsquo;s three teasers in the&nbsp;app.</div></div>
+  <div class="sig"><div class="mark"><div class="tile"></div><div><b>Ask Mavis</b><span>A new brain teaser every day</span></div></div><div class="keys"><i></i><i></i><i class="on"></i><i></i></div></div>
+</section></body></html>
