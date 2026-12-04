@@ -216,6 +216,17 @@ None of us mind helping. But we're not always there, and a fix over the phone is
 
 Ask Mavis is built for exactly that gap. If you're the family tech support, I'd love to know: what's the call you get most?""",
      "#SandwichGeneration #Carers #DigitalInclusion")
+post("2026-12-04", "Fri", "LinkedIn", "10:00", "Behind the build: practising the pause", "2026-12-04-brain-teaser-virus-popup.png", """
+Every day, Ask Mavis asks three gentle questions. One of them is always "spot the scam".
+
+Today's is in the picture. A pop-up flashes red, says your computer has a virus, and gives you a number to ring.
+
+It's an old trick and it still works, because it's built for the moment you panic. Ring the number and someone offers to "fix" your computer, for a fee, or asks to take control of it.
+
+The daily teaser is my way of practising the pause before that moment comes. A calm morning, a cup of tea, three questions. So when the real one pops up, it looks familiar.
+
+What would you pick? Answer below. No googling.""",
+     "#ScamAwareness #FraudPrevention #DigitalInclusion #BehindTheBuild")
 post("2026-12-04", "Fri", "Facebook", "11:00", "Friday brain teaser: the virus pop-up", "2026-12-04-brain-teaser-virus-popup.png", """
 Friday brain teaser 🧠
 
