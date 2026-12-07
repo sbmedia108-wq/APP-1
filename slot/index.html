@@ -31,6 +31,8 @@
       radial-gradient(45px 45px at 1110px 40px, rgba(255,255,255,.4), transparent 70%),
       radial-gradient(500px 420px at 1150px 420px, rgba(253,211,39,.35), transparent 70%),
       radial-gradient(520px 520px at 90px 380px, rgba(150,80,255,.45), transparent 70%),
+      radial-gradient(260px 700px at 330px 250px, rgba(120,60,220,.35), transparent 70%),
+      radial-gradient(260px 700px at 1010px 250px, rgba(200,150,90,.25), transparent 70%),
       radial-gradient(700px 500px at 627px 560px, #3a1470 0%, transparent 80%),
       linear-gradient(180deg, #2a0b55 0%, #1a0638 55%, #12042a 100%);
   }
@@ -41,12 +43,10 @@
     filter: blur(6px); opacity: .7;
   }
 
-  /* ---------- photo slots ---------- */
-  .photo { position: absolute; top: 0; height: 1000px; width: 470px; }
-  .photo.left  { left: 0;  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
-  .photo.right { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 70%, transparent); mask-image: linear-gradient(270deg, #000 70%, transparent); }
-  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* ---------- player photos ---------- */
+  .photo { position: absolute; top: 0; height: 1000px; }
+  .photo.left  { left: 0; width: 330px; }
+  .photo.right { left: 1006px; width: 248px; }
 
   /* ---------- headline ---------- */
   .headline {
@@ -100,7 +100,7 @@
       linear-gradient(180deg, transparent, #2a0c57);
     -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%); mask-image: linear-gradient(180deg, transparent, #000 60%);
   }
-  .emblem { position: absolute; left: 22px; bottom: 50px; width: 250px; height: 200px; }
+  .emblem { position: absolute; left: 4px; bottom: 26px; width: 266px; height: 200px; }
 
   .tagline {
     position: absolute; left: 255px; width: 820px; bottom: 26px; text-align: center;
@@ -122,22 +122,8 @@
 <body>
 <div class="slot" id="slot">
 
-  <!-- Photo slots: drop licensed photos at photos/left.jpg and photos/right.jpg.
-       Until then a jersey silhouette placeholder shows. -->
-  <div class="photo left">
-    <svg viewBox="0 0 470 1000" aria-hidden="true">
-      <use href="#player" />
-      <text x="140" y="560" text-anchor="middle" font-family="Anton" font-size="120" fill="#3a1a78" stroke="#fff" stroke-width="4" paint-order="stroke">77</text>
-    </svg>
-    <img src="photos/left.jpg" alt="" onerror="this.remove()">
-  </div>
-  <div class="photo right">
-    <svg viewBox="0 0 470 1000" aria-hidden="true">
-      <use href="#player" />
-      <text x="345" y="560" text-anchor="middle" font-family="Anton" font-size="120" fill="#3a1a78" stroke="#fff" stroke-width="4" paint-order="stroke">6</text>
-    </svg>
-    <img src="photos/right.jpg" alt="" onerror="this.remove()">
-  </div>
+  <img class="photo left"  src="photos/left.png"  alt="Luka Dončić">
+  <img class="photo right" src="photos/right.png" alt="LeBron James">
 
   <div class="headline">
     <div class="kicker">This is <span class="g">fair</span> to say <span class="g">now!</span></div>
@@ -180,15 +166,7 @@
 
   <div class="band"></div>
 
-  <svg class="emblem" viewBox="0 0 250 200" aria-hidden="true">
-    <circle cx="140" cy="100" r="92" fill="#fdb927" stroke="#2a0c57" stroke-width="5"/>
-    <g fill="none" stroke="#a8740a" stroke-width="4">
-      <path d="M140 8 V192"/><path d="M48 100 H232"/>
-      <path d="M78 32 Q120 100 78 168"/><path d="M202 32 Q160 100 202 168"/>
-    </g>
-    <text x="140" y="62" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="20" fill="#552583" letter-spacing="2">LOS ANGELES</text>
-    <text x="158" y="130" text-anchor="middle" font-family="Anton" font-size="56" fill="#552583" stroke="#fff" stroke-width="3" paint-order="stroke" transform="skewX(-14)">LAKERS</text>
-  </svg>
+  <img class="emblem" src="photos/lakers-logo.png" alt="Los Angeles Lakers logo">
 
   <div class="tagline">
     <div class="t1">Luka’s impact, leadership</div>
@@ -198,21 +176,6 @@
 
   <div class="go">Go<br>Lakers!</div>
 
-  <!-- placeholder player silhouette -->
-  <svg width="0" height="0" style="position:absolute">
-    <defs>
-      <linearGradient id="jersey" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffd23a"/><stop offset="1" stop-color="#e9a800"/>
-      </linearGradient>
-      <g id="player">
-        <ellipse cx="235" cy="210" rx="105" ry="128" fill="#2a1446" opacity=".85"/>
-        <rect x="195" y="300" width="80" height="80" fill="#2a1446" opacity=".85"/>
-        <path d="M30 1000 V520 Q40 400 150 370 L205 350 Q235 420 265 350 L320 370 Q430 400 440 520 V1000Z" fill="url(#jersey)"/>
-        <path d="M205 350 Q235 430 265 350" fill="none" stroke="#552583" stroke-width="14"/>
-        <path d="M120 380 Q150 520 120 1000 M350 380 Q320 520 350 1000" fill="none" stroke="#552583" stroke-width="10" opacity=".7"/>
-      </g>
-    </defs>
-  </svg>
 </div>
 </body>
 </html>
