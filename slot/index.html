@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Luka vs LeBron at 27 – social slot</title>
+<style>
+  @font-face { font-family: "Anton"; src: url(fonts/anton.woff) format("woff"); }
+  @font-face { font-family: "Oswald"; font-weight: 500; src: url(fonts/oswald-500.woff) format("woff"); }
+  @font-face { font-family: "Oswald"; font-weight: 700; src: url(fonts/oswald-700.woff) format("woff"); }
+  @font-face { font-family: "Kaushan"; src: url(fonts/kaushan.woff) format("woff"); }
+
+  :root {
+    --gold: #fdd327;
+    --gold-deep: #f2a900;
+    --purple: #552583;
+    --purple-hi: #6c33a8;
+    --purple-dk: #22093f;
+    --ink: #0b0613;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #111; }
+  body { display: grid; place-items: center; min-height: 100vh; }
+
+  .slot {
+    position: relative; width: 1254px; height: 1254px; overflow: hidden;
+    font-family: "Anton", Impact, sans-serif; color: #fff;
+    background:
+      radial-gradient(60px 60px at 70px 70px, rgba(255,255,255,.55), transparent 70%),
+      radial-gradient(40px 40px at 120px 150px, rgba(255,255,255,.35), transparent 70%),
+      radial-gradient(70px 70px at 1180px 90px, rgba(255,240,180,.5), transparent 70%),
+      radial-gradient(45px 45px at 1110px 40px, rgba(255,255,255,.4), transparent 70%),
+      radial-gradient(500px 420px at 1150px 420px, rgba(253,211,39,.35), transparent 70%),
+      radial-gradient(520px 520px at 90px 380px, rgba(150,80,255,.45), transparent 70%),
+      radial-gradient(700px 500px at 627px 560px, #3a1470 0%, transparent 80%),
+      linear-gradient(180deg, #2a0b55 0%, #1a0638 55%, #12042a 100%);
+  }
+  /* soft crowd blur in the middle */
+  .slot::before {
+    content: ""; position: absolute; inset: 380px 300px 300px;
+    background: repeating-radial-gradient(circle at 50% 120%, rgba(255,255,255,.05) 0 6px, transparent 6px 18px);
+    filter: blur(6px); opacity: .7;
+  }
+
+  /* ---------- photo slots ---------- */
+  .photo { position: absolute; top: 0; height: 1000px; width: 470px; }
+  .photo.left  { left: 0;  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
+  .photo.right { right: 0; -webkit-mask-image: linear-gradient(270deg, #000 70%, transparent); mask-image: linear-gradient(270deg, #000 70%, transparent); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* ---------- headline ---------- */
+  .headline {
+    position: absolute; left: 300px; width: 780px; top: 22px; text-align: center;
+    transform: skewX(-8deg); line-height: .98; text-transform: uppercase;
+    text-shadow: 0 4px 0 #000, 3px 6px 14px rgba(0,0,0,.85);
+    -webkit-text-stroke: 1.5px #000; paint-order: stroke fill;
+  }
+  .headline .g { color: var(--gold); }
+  .headline .kicker { font-size: 64px; letter-spacing: .5px; }
+  .headline .l1 { font-size: 92px; margin-top: 26px; }
+  .headline .l2 { font-size: 92px; }
+  .headline .l3 { font-size: 86px; }
+  .headline .sm { font-size: .62em; }
+  .swoosh { display: block; margin: 6px auto 0; height: 14px; }
+
+  /* ---------- table ---------- */
+  .table {
+    position: absolute; left: 230px; top: 490px; width: 792px;
+    display: grid; grid-template-columns: 290px 1fr 290px; row-gap: 5px;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,.6)); z-index: 2;
+  }
+  .cell { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .side { background: linear-gradient(180deg, var(--purple-hi), #3d1670 60%, #2b0c55); border: 1px solid rgba(255,255,255,.18); }
+  .mid  { background: linear-gradient(180deg, #1c1328, var(--ink)); border-top: 1px solid rgba(255,255,255,.08); }
+  .head { height: 92px; border-radius: 8px 8px 0 0; }
+  .head .name { font-family: "Oswald"; font-weight: 700; font-size: 31px; line-height: 1.05; }
+  .head .age  { font-family: "Oswald"; font-weight: 700; font-size: 24px; color: var(--gold); }
+  .head.mid { background: transparent; border: 0; }
+  .season { height: 76px; font-family: "Oswald"; }
+  .season b { font-weight: 700; font-size: 18px; letter-spacing: .2px; }
+  .season small { font-weight: 500; font-size: 14px; opacity: .9; margin-top: 2px; }
+  .season.mid { color: var(--gold); font-weight: 700; font-size: 18px; letter-spacing: .3px; }
+  .row { height: 66px; }
+  .row.side { font-size: 44px; text-shadow: 0 3px 0 #000; }
+  .row.mid { font-family: "Oswald"; font-weight: 700; font-size: 21px; line-height: 1.05; color: var(--gold); padding: 0 10px; }
+  .row.compact { height: 52px; }
+  .row.compact.side { font-size: 38px; }
+  .row.compact.mid  { font-size: 19px; }
+  .table > :nth-last-child(-n+3).side:first-child { border-radius: 0 0 0 8px; }
+
+  /* ---------- bottom band ---------- */
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 262px;
+    background: linear-gradient(180deg, rgba(60,20,110,.0), #2a0c57 18%, #1d0740 100%);
+  }
+  .band::before { /* brushed top edge */
+    content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 70px;
+    background:
+      repeating-linear-gradient(100deg, transparent 0 22px, rgba(108,51,168,.9) 22px 60px, transparent 60px 75px),
+      linear-gradient(180deg, transparent, #2a0c57);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 60%); mask-image: linear-gradient(180deg, transparent, #000 60%);
+  }
+  .emblem { position: absolute; left: 22px; bottom: 50px; width: 250px; height: 200px; }
+
+  .tagline {
+    position: absolute; left: 255px; width: 820px; bottom: 26px; text-align: center;
+    text-transform: uppercase; transform: skewX(-8deg); line-height: 1.0;
+    text-shadow: 0 4px 0 #000, 3px 6px 14px rgba(0,0,0,.85);
+    -webkit-text-stroke: 1.5px #000; paint-order: stroke fill;
+  }
+  .tagline .t1, .tagline .t2 { font-size: 62px; }
+  .tagline .t3 { font-size: 76px; }
+  .tagline .g  { color: var(--gold); font-size: 92px; }
+
+  .go {
+    position: absolute; right: 26px; bottom: 50px; font-family: "Kaushan", cursive;
+    color: var(--gold); font-size: 66px; line-height: .9; text-align: center;
+    transform: rotate(-14deg); text-shadow: 0 3px 0 #000, 0 0 18px rgba(0,0,0,.6);
+  }
+</style>
+</head>
+<body>
+<div class="slot" id="slot">
+
+  <!-- Photo slots: drop licensed photos at photos/left.jpg and photos/right.jpg.
+       Until then a jersey silhouette placeholder shows. -->
+  <div class="photo left">
+    <svg viewBox="0 0 470 1000" aria-hidden="true">
+      <use href="#player" />
+      <text x="140" y="560" text-anchor="middle" font-family="Anton" font-size="120" fill="#3a1a78" stroke="#fff" stroke-width="4" paint-order="stroke">77</text>
+    </svg>
+    <img src="photos/left.jpg" alt="" onerror="this.remove()">
+  </div>
+  <div class="photo right">
+    <svg viewBox="0 0 470 1000" aria-hidden="true">
+      <use href="#player" />
+      <text x="345" y="560" text-anchor="middle" font-family="Anton" font-size="120" fill="#3a1a78" stroke="#fff" stroke-width="4" paint-order="stroke">6</text>
+    </svg>
+    <img src="photos/right.jpg" alt="" onerror="this.remove()">
+  </div>
+
+  <div class="headline">
+    <div class="kicker">This is <span class="g">fair</span> to say <span class="g">now!</span></div>
+    <svg class="swoosh" width="560" viewBox="0 0 560 14"><path d="M0 10 Q280 -4 560 6 L560 10 Q280 4 0 14Z" fill="#fdd327"/></svg>
+    <div class="l1">Luka <span class="sm">at</span> <span class="g">27</span> <span class="sm">yrs old</span></div>
+    <div class="l2"><span class="sm">is</span> <span class="g">light years better</span></div>
+    <div class="l3"><span class="sm">than</span> <span class="g">27</span> <span class="sm">yr old</span> <span class="g">LeBron!</span></div>
+    <svg class="swoosh" width="600" viewBox="0 0 600 14"><path d="M0 12 Q300 -2 600 2 L600 6 Q300 6 0 14Z" fill="#fdd327"/></svg>
+  </div>
+
+  <div class="table">
+    <div class="cell side head"><span class="name">LUKA DONČIĆ</span><span class="age">(AT 27 YEARS OLD)</span></div>
+    <div class="cell mid head"></div>
+    <div class="cell side head"><span class="name">LeBRON JAMES</span><span class="age">(AT 27 YEARS OLD)</span></div>
+
+    <div class="cell side season"><b>2026–27 · LOS ANGELES LAKERS</b><small>(SEASON IN PROGRESS · THROUGH DEC 6, 2026)</small></div>
+    <div class="cell mid season">AGE-27 SEASON</div>
+    <div class="cell side season"><b>2011–12 · MIAMI HEAT</b><small>(FULL SEASON · 62 GAMES)</small></div>
+
+    <div class="cell side row">36.3</div>
+    <div class="cell mid row">Points<br>Per Game</div>
+    <div class="cell side row">27.1</div>
+
+    <div class="cell side row">7.8</div>
+    <div class="cell mid row">Assists<br>Per Game</div>
+    <div class="cell side row">6.2</div>
+
+    <div class="cell side row">6.6</div>
+    <div class="cell mid row">Rebounds<br>Per Game</div>
+    <div class="cell side row">7.9</div>
+
+    <div class="cell side row compact">2</div>
+    <div class="cell mid row compact">Career<br>Scoring Titles</div>
+    <div class="cell side row compact">1</div>
+
+    <div class="cell side row compact">0 / 0</div>
+    <div class="cell mid row compact">Career MVPs /<br>Championships</div>
+    <div class="cell side row compact">3 / 1</div>
+  </div>
+
+  <div class="band"></div>
+
+  <svg class="emblem" viewBox="0 0 250 200" aria-hidden="true">
+    <circle cx="140" cy="100" r="92" fill="#fdb927" stroke="#2a0c57" stroke-width="5"/>
+    <g fill="none" stroke="#a8740a" stroke-width="4">
+      <path d="M140 8 V192"/><path d="M48 100 H232"/>
+      <path d="M78 32 Q120 100 78 168"/><path d="M202 32 Q160 100 202 168"/>
+    </g>
+    <text x="140" y="62" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="20" fill="#552583" letter-spacing="2">LOS ANGELES</text>
+    <text x="158" y="130" text-anchor="middle" font-family="Anton" font-size="56" fill="#552583" stroke="#fff" stroke-width="3" paint-order="stroke" transform="skewX(-14)">LAKERS</text>
+  </svg>
+
+  <div class="tagline">
+    <div class="t1">Luka’s impact, leadership</div>
+    <div class="t2">and consistency at 27</div>
+    <div class="t3">are on <span class="g">another level!</span></div>
+  </div>
+
+  <div class="go">Go<br>Lakers!</div>
+
+  <!-- placeholder player silhouette -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="jersey" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffd23a"/><stop offset="1" stop-color="#e9a800"/>
+      </linearGradient>
+      <g id="player">
+        <ellipse cx="235" cy="210" rx="105" ry="128" fill="#2a1446" opacity=".85"/>
+        <rect x="195" y="300" width="80" height="80" fill="#2a1446" opacity=".85"/>
+        <path d="M30 1000 V520 Q40 400 150 370 L205 350 Q235 420 265 350 L320 370 Q430 400 440 520 V1000Z" fill="url(#jersey)"/>
+        <path d="M205 350 Q235 430 265 350" fill="none" stroke="#552583" stroke-width="14"/>
+        <path d="M120 380 Q150 520 120 1000 M350 380 Q320 520 350 1000" fill="none" stroke="#552583" stroke-width="10" opacity=".7"/>
+      </g>
+    </defs>
+  </svg>
+</div>
+</body>
+</html>
