@@ -425,7 +425,25 @@ Share with someone who has the volume on 40.
 
 ---
 
-## 27. Tue 2026-12-08, 11:00 · Facebook · Scam Watch: Christmas parcel email
+## 27. Tue 2026-12-08, 08:00 · LinkedIn · Festive: send your voice
+
+Image: `posts/2026-12-08-festive-voice-message.png`
+
+Not everyone will be round the same table this Christmas.
+
+For a lot of the people I'm building Ask Mavis for, a text message is hard work. Small keys, spelling, the worry of getting it wrong. But they can talk. That's the whole idea behind the app: say it in your own words.
+
+So one guide I keep coming back to is the plainest. How to send a WhatsApp voice message. Hold the microphone, say your piece, let go.
+
+It isn't clever. But a minute of someone's actual voice on Christmas morning is worth more than most cards.
+
+Ask Mavis is a free app for people who find tech hard. Coming to Android in January.
+
+#Christmas #DigitalInclusion #Loneliness #AgeingWell
+
+---
+
+## 28. Tue 2026-12-08, 11:00 · Facebook · Scam Watch: Christmas parcel email
 
 Image: `posts/2026-12-08-scam-watch-christmas-parcel-email.png`
 
@@ -445,7 +463,21 @@ Please share before the Christmas post gets busy.
 
 ---
 
-## 28. Wed 2026-12-09, 08:00 · LinkedIn · Behind the build: why the scam check never says "safe"
+## 29. Tue 2026-12-08, 18:30 · Facebook · Festive how-to: send a voice message
+
+Image: `posts/2026-12-08-festive-voice-message.png`
+
+Can't be there on Christmas Day? Send your voice. 🎄
+
+A voice message on WhatsApp is just you, talking. No typing, no spelling, and they can play it again whenever they like.
+
+Open WhatsApp and touch their name. Press and hold the little microphone at the bottom while you talk. Let go to send it. (Changed your mind? Slide your finger to the left before you let go.)
+
+Share this with someone who'll be far from family this year.
+
+---
+
+## 30. Wed 2026-12-09, 08:00 · LinkedIn · Behind the build: why the scam check never says "safe"
 
 Image: `posts/2026-12-09-feature-scam-check.png`
 
@@ -463,7 +495,7 @@ Better to teach the pause.
 
 ---
 
-## 29. Wed 2026-12-09, 18:30 · Facebook · Feature: scam check
+## 31. Wed 2026-12-09, 18:30 · Facebook · Feature: scam check
 
 Image: `posts/2026-12-09-feature-scam-check.png`
 
@@ -475,7 +507,7 @@ It will never tell you a message is definitely safe, because scams change all th
 
 ---
 
-## 30. Thu 2026-12-10, 11:00 · Facebook · Plain-English word of the week: one-time code
+## 32. Thu 2026-12-10, 11:00 · Facebook · Plain-English word of the week: one-time code
 
 Image: `posts/2026-12-10-word-of-the-week-one-time-code.png`
 
@@ -489,7 +521,7 @@ If you know someone learning English, these words are worth sharing with them.
 
 ---
 
-## 31. Fri 2026-12-11, 08:00 · LinkedIn · Behind the build: plain English
+## 33. Fri 2026-12-11, 08:00 · LinkedIn · Behind the build: plain English
 
 Image: `posts/2026-12-11-brain-teaser-unscramble.png`
 
@@ -505,7 +537,7 @@ So every Thursday I share one tech word, said plainly, and every day the app has
 
 ---
 
-## 32. Fri 2026-12-11, 18:30 · Facebook · Feel-good Friday: unscramble
+## 34. Fri 2026-12-11, 18:30 · Facebook · Feel-good Friday: unscramble
 
 Image: `posts/2026-12-11-brain-teaser-unscramble.png`
 
@@ -517,7 +549,7 @@ Answer in the comments, and no peeking at anyone else's first!
 
 ---
 
-## 33. Mon 2026-12-14, 08:00 · LinkedIn · The size of it: 8 million (LinkedIn only)
+## 35. Mon 2026-12-14, 08:00 · LinkedIn · The size of it: 8 million (LinkedIn only)
 
 Image: `posts/2026-12-14-linkedin-8-million.png`
 
@@ -537,7 +569,7 @@ Source: https://www.goodthingsfoundation.org/discover/our-news/our-news-2026/dig
 
 ---
 
-## 34. Mon 2026-12-14, 11:00 · Facebook · Monday Fix: family in Favourites
+## 36. Mon 2026-12-14, 11:00 · Facebook · Monday Fix: family in Favourites
 
 Image: `posts/2026-12-14-monday-fix-favourites.png`
 
@@ -551,7 +583,7 @@ Share with someone who scrolls past 200 contacts to find their daughter.
 
 ---
 
-## 35. Tue 2026-12-15, 11:00 · Facebook · Scam Watch: lookalike name
+## 37. Tue 2026-12-15, 11:00 · Facebook · Scam Watch: lookalike name
 
 Image: `posts/2026-12-15-scam-watch-lookalike-netflix.png`
 
@@ -569,7 +601,7 @@ Forward scam texts to 7726. It's free.
 
 ---
 
-## 36. Wed 2026-12-16, 08:00 · LinkedIn · Behind the build: designing with dementia in mind
+## 38. Wed 2026-12-16, 08:00 · LinkedIn · Behind the build: designing with dementia in mind
 
 Image: `posts/2026-12-16-feature-read-aloud.png`
 
@@ -585,7 +617,7 @@ If you work with people living with dementia, or care for someone who is, I'd re
 
 ---
 
-## 37. Wed 2026-12-16, 18:30 · Facebook · Feature: read out loud
+## 39. Wed 2026-12-16, 18:30 · Facebook · Feature: read out loud
 
 Image: `posts/2026-12-16-feature-read-aloud.png`
 
@@ -597,7 +629,7 @@ Know someone who'd find it easier to hear than read? Tag them.
 
 ---
 
-## 38. Thu 2026-12-17, 11:00 · Facebook · Practise with Mavis: a practice video call
+## 40. Thu 2026-12-17, 11:00 · Facebook · Practise with Mavis: a practice video call
 
 Image: `posts/2026-12-17-practise-video-call.png`
 
@@ -613,7 +645,7 @@ Tag the person you'll practise with.
 
 ---
 
-## 39. Fri 2026-12-18, 08:00 · LinkedIn · Behind the build: badges without being patronising
+## 41. Fri 2026-12-18, 08:00 · LinkedIn · Behind the build: badges without being patronising
 
 Image: `posts/2026-12-18-feel-good-badges.png`
 
@@ -629,7 +661,7 @@ Confidence is half of digital inclusion. The other half is a good guide.
 
 ---
 
-## 40. Fri 2026-12-18, 18:30 · Facebook · Feel-good Friday: which badge first?
+## 42. Fri 2026-12-18, 18:30 · Facebook · Feel-good Friday: which badge first?
 
 Image: `posts/2026-12-18-feel-good-badges.png`
 
@@ -641,7 +673,7 @@ Tell us in the comments!
 
 ---
 
-## 41. Mon 2026-12-21, 08:00 · LinkedIn · Seasonal: set it up before you wrap it
+## 43. Mon 2026-12-21, 08:00 · LinkedIn · Seasonal: set it up before you wrap it
 
 Image: `posts/2026-12-21-monday-fix-before-you-wrap.png`
 
@@ -655,7 +687,7 @@ And in January, Ask Mavis lands on Android. Free, voice first, one step at a tim
 
 ---
 
-## 42. Mon 2026-12-21, 11:00 · Facebook · Monday Fix: before you wrap a phone
+## 44. Mon 2026-12-21, 11:00 · Facebook · Monday Fix: before you wrap a phone
 
 Image: `posts/2026-12-21-monday-fix-before-you-wrap.png`
 
@@ -671,7 +703,7 @@ Then Christmas Day is for using it, not setting it up. Share with anyone wrappin
 
 ---
 
-## 43. Tue 2026-12-22, 11:00 · Facebook · Scam Watch: gift cards
+## 45. Tue 2026-12-22, 11:00 · Facebook · Scam Watch: gift cards
 
 Image: `posts/2026-12-22-scam-watch-gift-cards.png`
 
@@ -687,7 +719,7 @@ If it's already happened, contact the gift card company and your bank straight a
 
 ---
 
-## 44. Wed 2026-12-23, 08:00 · LinkedIn · Launch countdown: partners wanted
+## 46. Wed 2026-12-23, 08:00 · LinkedIn · Launch countdown: partners wanted
 
 Image: `posts/2026-12-23-launch-countdown-january.png`
 
@@ -703,7 +735,7 @@ If that's you, my messages are open. Merry Christmas when it comes.
 
 ---
 
-## 45. Wed 2026-12-23, 18:30 · Facebook · Launch countdown: coming in January
+## 47. Wed 2026-12-23, 18:30 · Facebook · Launch countdown: coming in January
 
 Image: `posts/2026-12-23-launch-countdown-january.png`
 
@@ -715,7 +747,7 @@ Follow this page to be the first to know when it's ready. And if you know someon
 
 ---
 
-## 46. Thu 2026-12-24, 11:00 · Facebook · Plain-English word of the week: network key
+## 48. Thu 2026-12-24, 11:00 · Facebook · Plain-English word of the week: network key
 
 Image: `posts/2026-12-24-word-of-the-week-network-key.png`
 
@@ -729,7 +761,7 @@ Happy Christmas Eve.
 
 ---
 
-## 47. Fri 2026-12-25, 09:00 · LinkedIn · Christmas Day
+## 49. Fri 2026-12-25, 09:00 · LinkedIn · Christmas Day
 
 Image: `posts/2026-12-25-christmas-day.png`
 
@@ -743,7 +775,7 @@ Ask Mavis arrives in January. Thank you for following along this year. Enjoy the
 
 ---
 
-## 48. Fri 2026-12-25, 10:00 · Facebook · Christmas Day
+## 50. Fri 2026-12-25, 10:00 · Facebook · Christmas Day
 
 Image: `posts/2026-12-25-christmas-day.png`
 
@@ -755,7 +787,7 @@ See you in January.
 
 ---
 
-## 49. Sat 2026-12-26, 11:00 · Facebook · Boxing Day: new phone or tablet
+## 51. Sat 2026-12-26, 11:00 · Facebook · Boxing Day: new phone or tablet
 
 Image: `posts/2026-12-26-boxing-day-new-device.png`
 

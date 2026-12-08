@@ -263,6 +263,17 @@ Most newer TVs have a setting for it. Press Menu or the cog on the remote, go to
 Put the subtitles on too and you won't miss a word of the Christmas films.
 
 Share with someone who has the volume on 40.""")
+post("2026-12-08", "Tue", "LinkedIn", "08:00", "Festive: send your voice", "2026-12-08-festive-voice-message.png", """
+Not everyone will be round the same table this Christmas.
+
+For a lot of the people I'm building Ask Mavis for, a text message is hard work. Small keys, spelling, the worry of getting it wrong. But they can talk. That's the whole idea behind the app: say it in your own words.
+
+So one guide I keep coming back to is the plainest. How to send a WhatsApp voice message. Hold the microphone, say your piece, let go.
+
+It isn't clever. But a minute of someone's actual voice on Christmas morning is worth more than most cards.
+
+Ask Mavis is a free app for people who find tech hard. Coming to Android in January.""",
+     "#Christmas #DigitalInclusion #Loneliness #AgeingWell")
 post("2026-12-08", "Tue", "Facebook", "11:00", "Scam Watch: Christmas parcel email", "2026-12-08-scam-watch-christmas-parcel-email.png", """
 Scam Watch: Christmas parcel "on hold".
 
@@ -275,6 +286,14 @@ The other signs: "Dear Customer" instead of your name, a small fee, and a big bu
 Delete it. If you're expecting something, track it on the shop's own website or app.
 
 Please share before the Christmas post gets busy.""", "#ScamAware")
+post("2026-12-08", "Tue", "Facebook", "18:30", "Festive how-to: send a voice message", "2026-12-08-festive-voice-message.png", """
+Can't be there on Christmas Day? Send your voice. 🎄
+
+A voice message on WhatsApp is just you, talking. No typing, no spelling, and they can play it again whenever they like.
+
+Open WhatsApp and touch their name. Press and hold the little microphone at the bottom while you talk. Let go to send it. (Changed your mind? Slide your finger to the left before you let go.)
+
+Share this with someone who'll be far from family this year.""")
 post("2026-12-09", "Wed", "LinkedIn", "08:00", "Behind the build: why the scam check never says \"safe\"", "2026-12-09-feature-scam-check.png", """
 A design choice I want to explain, because it took a while to get right.
 
