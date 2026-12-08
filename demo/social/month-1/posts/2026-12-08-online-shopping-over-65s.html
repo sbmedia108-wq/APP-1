@@ -1,0 +1,39 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+/* The size of it, festive: over-65s shopping online, 2008 vs 2020 (ONS). Blue introduces. The 2020 bar is wrapped like a present. */
+.chart { position:absolute; left:var(--m); top:420px; width:560px; height:470px; }
+.base { position:absolute; left:0; right:0; top:410px; height:4px; border-radius:2px; background:rgba(255,255,255,.35); }
+.bar { position:absolute; bottom:60px; width:220px; border-radius:18px 18px 6px 6px; }
+.b1 { left:0; height:89px; background:linear-gradient(#dfe8f8, #b9cbeb); box-shadow: inset 0 -6px 10px rgba(16,42,86,.15), 0 16px 28px rgba(0,0,0,.25); }
+.b2 { left:300px; height:350px; background:linear-gradient(90deg, #f4f7fd, #fff 40%, #e6edf9);
+  box-shadow: inset 0 -8px 14px rgba(16,42,86,.12), 0 24px 40px rgba(0,0,0,.32); }
+.b2::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:40px; margin-left:-20px; background:linear-gradient(90deg, #a90c26, #d81a39 50%, #a90c26); }
+.b2::after { content:""; position:absolute; left:0; right:0; top:80px; height:40px; background:linear-gradient(#a90c26, #d81a39 50%, #a90c26); }
+.bow { position:absolute; left:410px; top:-12px; width:0; height:0; }
+.bow i { position:absolute; width:74px; height:52px; border:14px solid #C8102E; border-radius:50%; top:-26px; box-shadow: 0 4px 6px rgba(0,0,0,.2); }
+.bow i:nth-child(1) { left:-76px; transform:rotate(-18deg); } .bow i:nth-child(2) { left:2px; transform:rotate(18deg); }
+.bow b { position:absolute; left:-17px; top:16px; width:34px; height:30px; border-radius:10px; background:linear-gradient(#e2334c, #a90c26); box-shadow:0 4px 8px rgba(0,0,0,.25); }
+.val { position:absolute; width:220px; text-align:center; font-weight:800; letter-spacing:-2px; line-height:1; }
+.v1 { left:0; bottom:166px; font-size:76px; }
+.v2 { left:300px; bottom:150px; font-size:76px; color:var(--ink); z-index:2; }
+.v2 span { background:#fff; padding:0 10px; border-radius:12px; }
+.yr { position:absolute; bottom:0; width:220px; text-align:center; font-size:32px; font-weight:800; }
+.note { position:absolute; left:680px; right:var(--m); top:560px; font-size:30px; line-height:1.3; }
+.note b { font-weight:800; }
+.src { position:absolute; left:680px; right:var(--m); top:800px; font-size:21px; line-height:1.35; color:#cfdcf3; }
+</style></head><body>
+<section id="post" class="f-blue">
+  <h1>Christmas shopping online? Plenty of over-65s&nbsp;do.</h1>
+  <div class="chart chk">
+    <div class="base"></div>
+    <div class="bar b1"></div><div class="bar b2"></div>
+    <div class="bow" style="top:28px"><i></i><i></i><b></b></div>
+    <div class="val v1">16%</div>
+    <div class="val v2"><span>65%</span></div>
+    <div class="yr" style="left:0">2008</div><div class="yr" style="left:300px">2020</div>
+  </div>
+  <div class="note chk">People aged <b>65 and over</b> who shopped online in the past&nbsp;year.</div>
+  <div class="src chk">Great Britain. Source: ONS, Internet access: households and individuals,&nbsp;2020.</div>
+  <div class="say chk" style="left:var(--m); top:960px; width:920px"><div class="tile"></div><div class="bub" style="flex:1">Fancy trying it? <b>Ask me.</b> I&rsquo;ll help you check the website first, then take you through it step by&nbsp;step.</div></div>
+  <div class="sig"><div class="mark"><div class="tile"></div><div><b>Ask Mavis</b><span>Free tech help, coming soon to Android</span></div></div><div class="keys"><i></i><i></i><i></i><i class="on"></i></div></div>
+</section></body></html>

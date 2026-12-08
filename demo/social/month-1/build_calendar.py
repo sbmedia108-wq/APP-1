@@ -263,7 +263,7 @@ Most newer TVs have a setting for it. Press Menu or the cog on the remote, go to
 Put the subtitles on too and you won't miss a word of the Christmas films.
 
 Share with someone who has the volume on 40.""")
-post("2026-12-08", "Tue", "LinkedIn", "08:00", "Festive: send your voice", "2026-12-08-festive-voice-message.png", """
+post("2026-12-15", "Tue", "LinkedIn", "08:00", "Festive: send your voice", "2026-12-12-festive-voice-message.png", """
 Not everyone will be round the same table this Christmas.
 
 For a lot of the people I'm building Ask Mavis for, a text message is hard work. Small keys, spelling, the worry of getting it wrong. But they can talk. That's the whole idea behind the app: say it in your own words.
@@ -286,7 +286,7 @@ The other signs: "Dear Customer" instead of your name, a small fee, and a big bu
 Delete it. If you're expecting something, track it on the shop's own website or app.
 
 Please share before the Christmas post gets busy.""", "#ScamAware")
-post("2026-12-08", "Tue", "Facebook", "18:30", "Festive how-to: send a voice message", "2026-12-08-festive-voice-message.png", """
+post("2026-12-12", "Sat", "Facebook", "11:00", "Festive how-to: send a voice message", "2026-12-12-festive-voice-message.png", """
 Can't be there on Christmas Day? Send your voice. 🎄
 
 A voice message on WhatsApp is just you, talking. No typing, no spelling, and they can play it again whenever they like.
@@ -477,7 +477,30 @@ Take it slowly. There's no rush, and most things can be changed later.
 
 Ask Mavis arrives on Android in January, ready for the trickier bits.""")
 
+ONS2020 = "https://www.ons.gov.uk/peoplepopulationandcommunity/householdcharacteristics/homeinternetandsocialmediausage/bulletins/internetaccesshouseholdsandindividuals/2020"
+post("2026-12-08", "Tue", "LinkedIn", "08:00", "The size of it: over-65s shopping online", "2026-12-08-online-shopping-over-65s.png", """
+In 2020, 65% of people aged 65 and over in Great Britain had shopped online in the past year. In 2008 it was 16%. That's from the ONS.
+
+It's a big shift, and a lot of online shopping still isn't built with them in mind. Small text, long forms, a basket icon you have to guess at, and scam sites that look just like the real thing.
+
+Ask Mavis has a guide that walks through buying something online one step at a time, and another for checking a website before you type your card details in. Neither is clever. They just say plainly what most shops assume you already know.
+
+If you work in retail or e-commerce: who's testing your checkout with a 75-year-old?""",
+     "#DigitalInclusion #Ecommerce #AgeingWell #InclusiveDesign", ONS2020)
+post("2026-12-08", "Tue", "Facebook", "18:30", "The size of it: Christmas shopping online", "2026-12-08-online-shopping-over-65s.png", """
+Christmas shopping online this year? You're in good company.
+
+In 2020, 65% of people aged 65 and over in Great Britain had shopped online in the past year. Back in 2008 it was 16%. (Source: ONS)
+
+If you're giving it a go, three things help:
+- Check the website address is spelled exactly right before you buy.
+- Pay by credit card or PayPal if you can. Never pay a shop by bank transfer.
+- Track your parcel in the shop's own app, not from a link in a text.
+
+Know someone doing their first online Christmas shop? Share this with them.""", "", ONS2020)
+
 # ---------------- write ----------------
+P.sort(key=lambda p: (p[0], p[3]))  # posting order: date, then time
 def cell(t):
     return t.replace("|", "\\|").replace("\n\n", "<br><br>").replace("\n", "<br>")
 
