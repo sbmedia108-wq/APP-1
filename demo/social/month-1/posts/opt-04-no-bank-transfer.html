@@ -1,0 +1,21 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+
+.card { position:absolute; left:var(--m); right:var(--m); top:420px; background:#fff; color:var(--ink); border-radius:34px; padding:30px 44px 20px; box-shadow:0 12px 0 #8a0a1f, 0 30px 50px rgba(0,0,0,.3); }
+.card h2 { font-size:28px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; color:#5b6b88; margin-bottom:6px; }
+.r { display:flex; align-items:center; gap:24px; height:96px; font-size:46px; font-weight:800; border-top:3px solid #eef1f6; }
+.r:first-of-type { border-top:0; }
+.r i { font-style:normal; flex:none; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:34px; }
+.ok i { background:var(--green); }
+.no { color:var(--red); } .no i { background:var(--red); } .no s { text-decoration-thickness:5px; }
+</style></head><body>
+<section id="post" class="f-red">
+  <h1>A shop wants a bank transfer? Don&rsquo;t&nbsp;pay.</h1>
+  <div class="card chk"><h2>How would you like to pay?</h2>
+    <div class="r ok"><i>&#10003;</i>Card</div>
+    <div class="r ok"><i>&#10003;</i>PayPal</div>
+    <div class="r no"><i>&#10005;</i><s>Bank transfer</s></div>
+  </div>
+  <div class="say chk" style="left:var(--m); top:920px; width:920px"><div class="tile"></div><div class="bub" style="flex:1; font-size:31px">Card or PayPal protects you better. <b>Never pay a shop by bank&nbsp;transfer.</b></div></div>
+  <div class="sig"><div class="mark"><div class="tile"></div><div><b>Ask Mavis</b><span>Scam Watch, every Tuesday</span></div></div><div class="keys"><i class="on"></i><i></i><i></i><i></i></div></div>
+</section></body></html>
