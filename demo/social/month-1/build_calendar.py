@@ -478,15 +478,17 @@ Take it slowly. There's no rush, and most things can be changed later.
 Ask Mavis arrives on Android in January, ready for the trickier bits.""")
 
 ONS2020 = "https://www.ons.gov.uk/peoplepopulationandcommunity/householdcharacteristics/homeinternetandsocialmediausage/bulletins/internetaccesshouseholdsandindividuals/2020"
-post("2026-12-08", "Tue", "LinkedIn", "08:00", "The size of it: over-65s shopping online", "2026-12-08-online-shopping-over-65s.png", """
-In 2020, 65% of people aged 65 and over in Great Britain had shopped online in the past year. In 2008 it was 16%. That's from the ONS.
+post("2026-12-08", "Tue", "LinkedIn", "08:00", "Behind the build: add to basket", "2026-12-08-add-to-basket.png", """
+If you've never shopped online, here's a worry that can stop you before you start: "What if I press the wrong button and it buys it?"
 
-It's a big shift, and a lot of online shopping still isn't built with them in mind. Small text, long forms, a basket icon you have to guess at, and scam sites that look just like the real thing.
+So here's a small thing worth saying out loud. "Add to basket" doesn't buy anything. Nothing is paid until you touch "Place order" or "Pay" at the very end.
 
-Ask Mavis has a guide that walks through buying something online one step at a time, and another for checking a website before you type your card details in. Neither is clever. They just say plainly what most shops assume you already know.
+It sounds obvious if you've done it a hundred times. If you haven't, it's the difference between having a look around and not daring to touch anything.
 
-If you work in retail or e-commerce: who's testing your checkout with a 75-year-old?""",
-     "#DigitalInclusion #Ecommerce #AgeingWell #InclusiveDesign", ONS2020)
+That's the kind of thing Ask Mavis is for. Not clever tech. Just saying the obvious bit, one step at a time, the way someone sitting next to you would.
+
+Ask Mavis is a free app for people who find tech hard. Coming to Android in January.""",
+     "#DigitalInclusion #Ecommerce #AgeingWell #InclusiveDesign")
 post("2026-12-08", "Tue", "Facebook", "18:30", "The size of it: Christmas shopping online", "2026-12-08-online-shopping-over-65s.png", """
 Christmas shopping online this year? You're in good company.
 
