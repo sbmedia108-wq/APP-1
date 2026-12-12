@@ -1,4 +1,4 @@
-# First 10 emails: ready to send
+# First outreach emails: ready to send
 
 Send these from **hello@sitequeue.uk** (or Luke's own address), signed as Luke. They land better from the founder than from an agency. If you have to send them from your own email, use the "If Sam sends it" opening further down.
 
@@ -14,22 +14,23 @@ Send these from **hello@sitequeue.uk** (or Luke's own address), signed as Luke. 
 
 These go to each company's general inbox, so the email asks reception to pass it on to the QS or a project manager. Once you have names from LinkedIn, email those people directly instead.
 
-I couldn't open their websites from here, so **check each address on the company's own "Contact us" page before you send**. Where I couldn't find an address, the contact page or the phone number is the way in. If it's "form only", paste the email into their contact form.
+Every address below is **published on the company's own website** (checked 12 December 2026).
 
-| # | Company | Email to use | Where to check, or phone |
+| # | Company | Send to | Notes |
 | --- | --- | --- | --- |
-| 1 | Bargate Homes | On their Contact page | bargatehomes.co.uk · 023 8060 2255 |
-| 2 | Foreman Homes | On their Contact page | foremanhomes.co.uk · 0330 333 7365 |
-| 3 | Drew Smith Homes | On their Contact page | drewsmith.co.uk · 01489 861400 |
-| 4 | Bewley Homes | On their Contact page | bewley.co.uk · 0118 970 8200 |
-| 5 | Thakeham | On their Contact page | thakeham.com · 01403 787300 |
-| 6 | Shanly Homes | On their Contact page | shanlyhomes.com · 01494 671331 |
-| 7 | Cala Homes (Southern) | cala.group@cala.co.uk (group inbox, listed by the Home Builders Federation), or the Southern office address on cala.co.uk/contact-southern | Winchester office |
-| 8 | Pentland Homes | On their Contact page | pentlandhomes.co.uk · 01303 864590 |
-| 9 | Millwood Designer Homes | On their Contact page | Tonbridge, Kent office |
-| 10 | Elivia Homes | info@eliviahomes.co.uk (from a business directory, check it) | eliviahomes.co.uk |
+| 1 | Bargate Homes | **info@bargatehomes.co.uk** | 023 8060 2255 |
+| 2 | Foreman Homes | **info@foremanhomes.co.uk** | Not customer.care@, that's for homebuyers |
+| 3 | Thakeham | **info@thakeham.com** | 01403 787300 |
+| 4 | Shanly Homes | **info@shanlygroup.com** | Group inbox (Shanly Homes is part of Shanly Group). 01494 671331 |
+| 5 | Cala Homes (Southern) | **cala.group@cala.co.uk** | Group inbox; ask them to pass it to the Southern office in Winchester |
+| 6 | Elivia Homes | **info@eliviahomes.co.uk** | Millwood Designer Homes is now Elivia, so this covers both |
+| 7 | Bewley Homes | **Contact form only**: bewley.co.uk/contact-us | Paste the email into the form, or ring 0118 970 8200 |
+| 8 | Pentland Homes | Check pentlandhomes.co.uk/contact | Their site blocked me. 01303 864590 |
+| 9 | Drew Smith Homes | Check their website | Their site wouldn't load. 01489 861400 |
 
-Phone numbers are from business directories, so they may be out of date. **Never guess an address** like firstname.surname@: a bounce hurts the new inbox.
+Don't use the customer care addresses: they're for people who've bought a house.
+
+**Never guess an address** like firstname.surname@: a bounce hurts the new inbox.
 
 **Quickest way to get a named person (5 minutes per company):** search LinkedIn for "[Company] quantity surveyor" or "[Company] project manager". The email address is on their website or from Hunter.io's free plan. A named email gets far more replies than info@.
 

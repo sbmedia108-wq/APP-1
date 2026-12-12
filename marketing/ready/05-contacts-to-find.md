@@ -28,7 +28,7 @@ Start with these 10 regional housebuilders in the South. For each one, find up t
 | Shanly Homes | Thames Valley | 0 / 4 |
 | Cala Homes (Southern) | South | 0 / 4 |
 | Pentland Homes | Kent | 0 / 4 |
-| Millwood Designer Homes | Kent | 0 / 4 |
+| Millwood Designer Homes | Now part of Elivia Homes, skip | - |
 | Elivia Homes | South East | 0 / 4 |
 
 ## The rules (UK GDPR and PECR)
