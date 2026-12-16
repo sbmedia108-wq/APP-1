@@ -54,7 +54,7 @@ def warm():
 
 def advertiser(co, kind, local=False):
     what = "hiring plant and forklifts" if kind == 'plant' else "ordering materials"
-    return (f"Subject: Reach site managers when they're {what}\n\nHi there,\n\nCould you pass this on to whoever looks after marketing or partnerships? Cheers.\n\nI'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.\n\nWe've got space for a small number of suppliers to advertise in the app, shown to the sites and trades {what}"
+    return (f"Subject: Reach site managers when they're {what}\n\nHi there,\n\nCould you pass this on to whoever looks after marketing or partnerships? Cheers.\n\nI'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.\n\nWe've got space for a small number of suppliers to advertise in the app, shown to the sites and trades {what}"
             + (", starting with sites around Southampton and Eastleigh" if local else ", by region and by site") + ".\n\n"
             + ("There's also room to work together on forklift and telehandler bookings, since that's where the app started.\n\n" if kind == 'plant' else "")
             + f"We launch at UK Construction Week in May 2027. If {co} would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.\n\n" + SIGN + "\n\n" + OPT)
@@ -92,7 +92,8 @@ for r in rows:
         elif 'Groundworks' in co or 'GMP' in co: e = subbie(co)
         elif 'Stepnell' in co or 'Beard' in co: e = contractor(co.split(' (')[0], local=True)
         elif 'Morris Leslie' in co: e = advertiser('Morris Leslie', 'plant', local=True)
-        elif 'Elliotts' in co or 'SCBS' in co: e = advertiser(co.split(' (')[0], 'merchant', local=True)
+        elif 'Elliotts' in co: e = advertiser('Elliotts', 'merchant', local=True)
+        elif 'SCBS' in co: e = advertiser('SCBS', 'merchant', local=True)
         else: e = housebuilder(co, local=True)
     else: continue
     to = TO.get(co, "Luke's phone contacts" if co.startswith("Luke's") else DEFAULT_TO)
@@ -122,7 +123,8 @@ with open(ROOT + 'outreach-agent/outreach.csv', 'w', newline='') as f:
         elif 'Groundworks' in co or 'GMP' in co: e = subbie(co)
         elif 'Stepnell' in co or 'Beard' in co: e = contractor(co.split(' (')[0], local=True)
         elif 'Morris Leslie' in co: e = advertiser('Morris Leslie', 'plant', local=True)
-        elif 'Elliotts' in co or 'SCBS' in co: e = advertiser(co.split(' (')[0], 'merchant', local=True)
+        elif 'Elliotts' in co: e = advertiser('Elliotts', 'merchant', local=True)
+        elif 'SCBS' in co: e = advertiser('SCBS', 'merchant', local=True)
         else: e = housebuilder(co, local=True)
         subj, bod = e.split('\n', 1)
         hint = TO.get(co, '')
@@ -132,3 +134,16 @@ with open(ROOT + 'outreach-agent/outreach.csv', 'w', newline='') as f:
                     subj.replace('Subject: ', ''), bod.strip(), 'Published by the company (checked Dec 2026)' if to else '',
                     '', '', '', '', '', (hint if not m else hint.replace(to, '').strip(' ()')) ])
 print('csv written')
+
+# ---- Overlay what has actually been sent (outreach-agent/sent-log.csv is the record) ----
+log_path = ROOT + 'outreach-agent/sent-log.csv'
+if os.path.exists(log_path):
+    sent = {r['Company']: r for r in csv.DictReader(open(log_path))}
+    rows_out = list(csv.reader(open(ROOT + 'outreach-agent/outreach.csv')))
+    for r in rows_out[1:]:
+        s = sent.get(r[0])
+        if s:
+            r[4], r[5], r[10], r[13] = s['To'], s['Status'], s['Sent on'], s['Thread ID']
+            if s['Notes']: r[14] = (r[14] + ' | ' if r[14] else '') + s['Notes']
+    csv.writer(open(ROOT + 'outreach-agent/outreach.csv', 'w', newline='')).writerows(rows_out)
+    print('tracker overlay:', len(sent), 'companies')

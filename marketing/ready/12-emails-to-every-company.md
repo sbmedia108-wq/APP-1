@@ -281,7 +281,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, starting with sites around Southampton and Eastleigh.
 
@@ -309,11 +309,11 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, starting with sites around Southampton and Eastleigh.
 
-We launch at UK Construction Week in May 2027. If Elliotts Builders Merchants would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
+We launch at UK Construction Week in May 2027. If Elliotts would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
 Sam Brown
@@ -335,11 +335,11 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, starting with sites around Southampton and Eastleigh.
 
-We launch at UK Construction Week in May 2027. If South Coast Building Supplies would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
+We launch at UK Construction Week in May 2027. If SCBS would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
 Sam Brown
@@ -1809,7 +1809,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1837,7 +1837,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1865,7 +1865,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1893,7 +1893,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1921,7 +1921,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1949,7 +1949,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1977,7 +1977,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2005,7 +2005,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2033,7 +2033,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2061,7 +2061,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2089,7 +2089,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2117,7 +2117,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2150,7 +2150,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2176,7 +2176,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2202,7 +2202,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2228,7 +2228,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2254,7 +2254,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2280,7 +2280,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2306,7 +2306,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2332,7 +2332,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2358,7 +2358,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2384,7 +2384,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2410,7 +2410,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2436,7 +2436,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2462,7 +2462,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2488,7 +2488,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2514,7 +2514,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2540,7 +2540,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
@@ -2566,7 +2566,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, a new app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings and safety. Site managers and trades will have it open all day, every day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
