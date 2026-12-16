@@ -15,7 +15,7 @@ Marketing for Site Queue (sitequeue.uk), the all-in-one construction site app la
 | `website/site-queue-demo-form-guide.pdf` | 2-page guide for Luke: how the demo form looks, what it asks, what happens after, go-live checklist |
 | `ready/` | **Everything drafted and ready to send, evening by evening.** Start with `ready/00-START-HERE.md` |
 | `site-queue-launch-action-plan.pdf` | 10-page client action plan: every step to launch with owner, due date and tick box |
-| `site-queue-outreach-targets.xlsx` | 112 target organisations in 10 segments, roles, pitch angle, wave and status tracker |
+| `site-queue-outreach-targets.xlsx` | 124 target organisations in 11 segments (incl. local Southampton and Eastleigh), roles, pitch angle, wave and status tracker |
 | `graphics/linkedin-banner.png`, `og-image.png`, `email-header.png` | LinkedIn cover, website share image, email header |
 | `graphics/post-01…12-*.png` | 12 social posts (1080 × 1080) covering every feature, the founding-site offer and advertisers |
 | `graphics/one-pager-a4.pdf` | A4 sales sheet (contact email still to add) |
