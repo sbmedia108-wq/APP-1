@@ -1,6 +1,6 @@
 # Emails to every company
 
-One email per company, ready to paste. They're written from Sam Brown, Marketing Lead at Site Queue, to send from **hello@sitequeue.uk** or Sam's Site Queue email.
+One email per company, ready to paste. They're written from Sam Brown, Marketing Lead at Site Queue, sent from Sam's own email (Luke's request).
 
 **How to send:** one email per company, never CC'd together. Weekday mornings, 7:30 to 9am. Log each one in HubSpot or the tracker. Follow up once after 4 working days if there's no reply, then stop.
 

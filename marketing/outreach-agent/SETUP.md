@@ -15,9 +15,9 @@ A small agent that lives in a Google Sheet and works in the Gmail account you se
 
 ## Set it up (about 20 minutes, on a computer)
 
-**Before you start:** the hello@sitequeue.uk inbox should be set up with its email authentication settings (SPF, DKIM and DMARC). Otherwise, cold emails from a brand-new domain land in spam. That's step 7 of START-HERE.
+**Sending from your own email:** Luke asked for the emails to come from Sam's own address, so install it in that Gmail account. The script only touches the drafts it makes and the threads it's tracking, and it only reads replies to those.
 
-1. **Sign in to Google as the account you'll send from** (e.g. hello@sitequeue.uk).
+1. **Sign in to Google as the account you'll send from** (your own email).
 2. **Make the sheet.** In Google Drive, go to **New → Google Sheets**. Then **File → Import → Upload**, choose `outreach.csv`, and pick **"Replace current sheet"**. Name the sheet "Site Queue outreach".
 3. **Add the script.** In the sheet, go to **Extensions → Apps Script**. Delete what's there, paste in everything from `Code.gs`, and press **Save**.
 4. **Add the Claude key (for the AI parts).** You can skip this, and the agent still drafts, tracks and follows up. It just won't find addresses or suggest replies.

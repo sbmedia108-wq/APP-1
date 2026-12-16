@@ -66,7 +66,7 @@ def press(co):
     return (f"Subject: Story idea: contractor builds the site app he always wanted\n\nHi,\n\nA possible story for {co}: Luke Valvona, a fencing and decking contractor from Hampshire, got fed up with waiting for the forklift and working off old drawings, so he built Site Queue, an app that runs the whole site from one phone. It covers forklift and delivery booking, inductions, drawings and safety alerts, and it's free for every worker on site.\n\nIt launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.\n\n" + SIGN)
 
 out = ["# Emails to every company\n",
-       "One email per company, ready to paste. They're written from Sam Brown, Marketing Lead at Site Queue, to send from **hello@sitequeue.uk** or Sam's Site Queue email.\n",
+       "One email per company, ready to paste. They're written from Sam Brown, Marketing Lead at Site Queue, sent from Sam's own email (Luke's request).\n",
        "**How to send:** one email per company, never CC'd together. Weekday mornings, 7:30 to 9am. Log each one in HubSpot or the tracker. Follow up once after 4 working days if there's no reply, then stop.\n",
        "**The \"To\" line:** an address is only given where the company publishes it. Everywhere else it says where to find one. Never guess addresses like firstname.surname@, because bounces hurt the new inbox.\n",
        "**Order:** Local and Wave 1 now. Nationals, contractors and subbies from February. Advertisers from April. Press nearer the launch.\n"]

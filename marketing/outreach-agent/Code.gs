@@ -2,7 +2,7 @@
  * Site Queue outreach agent (Google Apps Script).
  *
  * Lives inside the Google Sheet that holds the outreach list, and runs as the
- * Gmail account the emails go from (e.g. hello@sitequeue.uk). It never sends
+ * Gmail account the emails go from (Sam's own email). It never sends
  * an email itself: everything it writes is a Gmail DRAFT for a person to check
  * and send.
  *
