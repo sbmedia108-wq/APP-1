@@ -26,7 +26,7 @@ Every address below is **published on the company's own website** (checked 12 De
 | 6 | Elivia Homes | **info@eliviahomes.co.uk** | Millwood Designer Homes is now Elivia, so this covers both |
 | 7 | Bewley Homes | **Contact form only**: bewley.co.uk/contact-us | Paste the email into the form, or ring 0118 970 8200 |
 | 8 | Pentland Homes | Check pentlandhomes.co.uk/contact | Their site blocked me. 01303 864590 |
-| 9 | Drew Smith Homes | Check their website | Their site wouldn't load. 01489 861400 |
+| 9 | ~~Drew Smith Homes~~ | Skip | Now part of Vistry (trades as Countryside Partnerships Southern); Vistry is in Wave 2 |
 
 Don't use the customer care addresses: they're for people who've bought a house.
 

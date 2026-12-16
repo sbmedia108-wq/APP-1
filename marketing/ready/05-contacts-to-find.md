@@ -22,7 +22,7 @@ Start with these 10 regional housebuilders in the South. For each one, find up t
 | --- | --- | --- |
 | Bargate Homes | Hampshire | 0 / 4 |
 | Foreman Homes | Hampshire | 0 / 4 |
-| Drew Smith Homes | Hampshire | 0 / 4 |
+| Drew Smith Homes | Now part of Vistry, skip | - |
 | Bewley Homes | Berkshire, Hampshire | 0 / 4 |
 | Thakeham | Sussex, Surrey | 0 / 4 |
 | Shanly Homes | Thames Valley | 0 / 4 |

@@ -55,7 +55,7 @@ He's a fencing and decking contractor who has stood on sites waiting for the for
 | `video/site-queue-1x1.mp4`, `video/site-queue-16x9.mp4` | 59-second video with voiceover and music | Him, social, website |
 | Pitch deck (export to PDF from its Share menu) | 17 slides covering the plan | Him |
 | `sb-media-evening-plan.pdf` | Your weekly routine and setup list | You only |
-| `site-queue-outreach-targets.xlsx` | 124 companies to go after (incl. local), with a tracker | You |
+| `site-queue-outreach-targets.xlsx` | 121 companies to go after (incl. local), with a tracker | You |
 | `graphics/` | 12 social posts, banner, one-pager, pull-up banner | Ready to use |
 | `brand/` | Logo, brand basics sheet, dashboard screenshots | Reference |
 
