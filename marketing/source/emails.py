@@ -100,3 +100,35 @@ for r in rows:
     n += 1
 open(ROOT + 'ready/12-emails-to-every-company.md', 'w').write('\n'.join(out))
 print(n, 'emails')
+
+# ---- Sheet for the Gmail outreach agent (outreach-agent/outreach.csv) ----
+import csv, re, os
+os.makedirs(ROOT + 'outreach-agent', exist_ok=True)
+WAVE = lambda seg: ('1 - now' if seg.startswith(('11.', '1.')) else '2 - Feb' if seg.startswith(('2.', '3.', '7.')) else '3 - Apr' if seg.startswith(('5.', '6.')) else '4 - before launch')
+with open(ROOT + 'outreach-agent/outreach.csv', 'w', newline='') as f:
+    w = csv.writer(f)
+    w.writerow(['Company', 'Group', 'Wave', 'Who to reach', 'To', 'Status', 'Subject', 'Body', 'Address source',
+                'Drafted on', 'Sent on', 'Follow-up on', 'Replied on', 'Thread ID', 'Notes'])
+    for r in rows:
+        seg, co, who = r[0], r[1], r[3]
+        if seg.startswith(skip_seg) or co.startswith("Luke's"): continue
+        if seg.startswith('1.'): e = housebuilder(co)
+        elif seg.startswith('2.'): e = housebuilder(co, pilot=False)
+        elif seg.startswith('3.'): e = contractor(co)
+        elif seg.startswith('5.'): e = advertiser(co, 'plant')
+        elif seg.startswith('6.'): e = advertiser(co, 'merchant')
+        elif seg.startswith('7.'): e = body(co)
+        elif seg.startswith('8.'): e = press(co)
+        elif 'Groundworks' in co or 'GMP' in co: e = subbie(co)
+        elif 'Stepnell' in co or 'Beard' in co: e = contractor(co.split(' (')[0], local=True)
+        elif 'Morris Leslie' in co: e = advertiser('Morris Leslie', 'plant', local=True)
+        elif 'Elliotts' in co or 'SCBS' in co: e = advertiser(co.split(' (')[0], 'merchant', local=True)
+        else: e = housebuilder(co, local=True)
+        subj, bod = e.split('\n', 1)
+        hint = TO.get(co, '')
+        m = re.search(r'[\w.+-]+@[\w-]+\.[\w.]+', hint)
+        to = m.group(0) if m else ''
+        w.writerow([co, seg.split('. ', 1)[-1], WAVE(seg), who, to, 'Ready' if to else 'Needs address',
+                    subj.replace('Subject: ', ''), bod.strip(), 'Published by the company (checked Dec 2026)' if to else '',
+                    '', '', '', '', '', (hint if not m else hint.replace(to, '').strip(' ()')) ])
+print('csv written')

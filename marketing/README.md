@@ -16,6 +16,7 @@ Marketing for Site Queue (sitequeue.uk), the all-in-one construction site app la
 | `ready/` | **Everything drafted and ready to send, evening by evening.** Start with `ready/00-START-HERE.md` |
 | `site-queue-launch-action-plan.pdf` | 10-page client action plan: every step to launch with owner, due date and tick box |
 | `site-queue-outreach-targets.xlsx` | 121 target organisations in 11 segments, all checked on Companies House 16 Dec 2026 (incl. local Southampton and Eastleigh), roles, pitch angle, wave and status tracker |
+| `outreach-agent/` | Gmail outreach agent: `outreach.csv` (the sheet), `Code.gs` (the Apps Script), `SETUP.md`. Drafts emails, tracks sends and replies, writes follow-ups, finds addresses with Claude |
 | `graphics/linkedin-banner.png`, `og-image.png`, `email-header.png` | LinkedIn cover, website share image, email header |
 | `graphics/post-01…12-*.png` | 12 social posts (1080 × 1080) covering every feature, the founding-site offer and advertisers |
 | `graphics/one-pager-a4.pdf` | A4 sales sheet (contact email still to add) |
