@@ -25,7 +25,7 @@ const SHEET_NAME = 'Outreach';            // the tab with the list
 const NEW_DRAFTS_PER_DAY = 8;             // keep low for a new inbox; raise slowly after a few weeks
 const ADDRESS_LOOKUPS_PER_DAY = 6;        // Claude web lookups per run (each takes ~20-40s)
 const FOLLOW_UP_AFTER_WORKING_DAYS = 4;
-const SENDER_NAME = 'Luke Valvona';
+const SENDER_NAME = 'Sam Brown';
 const SUMMARY_TO = '';                    // where the morning summary goes; blank = this Gmail account
 const RUN_HOUR = 6;                       // daily run time (the sheet's time zone)
 const MODEL = 'claude-opus-5-5';
@@ -38,7 +38,7 @@ const S = { NEEDS: 'Needs address', CHECK: 'Check address', READY: 'Ready', DRAF
   FU_DRAFTED: 'Follow-up drafted', FOLLOWED: 'Followed up', REPLIED: 'Replied', OPTED_OUT: 'Opted out',
   BOUNCED: 'Bounced', SKIP: 'Skip', NO_ADDRESS: 'No address found' };
 
-const FOLLOW_UP_BODY = "Hi there, just bumping this in case it got buried. If whoever runs your sites fancies a quick look at Site Queue, they can book a demo at sitequeue.uk and I'll send over a login.\n\nCheers,\nLuke";
+const FOLLOW_UP_BODY = "Hi there, just bumping this in case it got buried. If whoever runs your sites fancies a quick look at Site Queue, they can book a demo at sitequeue.uk and we'll send over a login.\n\nCheers,\nSam";
 
 const ABOUT_SITE_QUEUE = `Site Queue (sitequeue.uk, demo at demo.sitequeue.uk) is an all-in-one app for UK construction sites:
 forklift and delivery queue, live site map, digital inductions, programme and plots, drawings and RAMS,
@@ -240,13 +240,13 @@ Reply with ONLY a JSON object, no other text:
 
 // ---------- Suggested replies ----------
 function suggestReply_(r, replyText) {
-  const prompt = `You write email replies for Luke Valvona, founder of Site Queue.
+  const prompt = `You write email replies for Sam Brown, Marketing Lead at Site Queue. (Luke Valvona is the founder.)
 
 About Site Queue:
 ${ABOUT_SITE_QUEUE}
 
-Luke's voice: plain, friendly British, like a tradesman who is good at business. "Cheers", not "Best regards". Short: 3 to 6 sentences. No corporate phrases, no exclamation marks overload. Sign off "Cheers,\\nLuke".
-Rules: only state facts from "About Site Queue". If they ask something not covered, say Luke will come back to them on it. Always end with one clear next step (usually: book a demo at sitequeue.uk, or suggest a time for a call or a site visit). If it's an out-of-office, write no reply.
+Sam's voice: plain, friendly British, professional but not corporate. "Cheers", not "Best regards". Short: 3 to 6 sentences. No corporate phrases, no exclamation marks overload. Sign off "Cheers,\\nSam".
+Rules: only state facts from "About Site Queue". If they ask something not covered, say you'll check with Luke and come back to them. Always end with one clear next step (usually: book a demo at sitequeue.uk, or suggest a time for a call or a site visit). If it's an out-of-office, write no reply.
 
 The email we sent to ${r.company}:
 """

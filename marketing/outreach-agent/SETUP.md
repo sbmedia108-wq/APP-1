@@ -5,7 +5,7 @@ A small agent that lives in a Google Sheet and works in the Gmail account you se
 ## What it does every morning (about 6am)
 
 1. **Spots what you've sent**, and marks it in the sheet.
-2. **Spots replies.** It labels them "Site Queue/Replied" in Gmail, and Claude writes a suggested answer in Luke's voice as a draft in the same thread.
+2. **Spots replies.** It labels them "Site Queue/Replied" in Gmail, and Claude writes a suggested answer in your voice, signed from you as a draft in the same thread.
 3. **Spots "no thanks"**, marks the company "Opted out", and never drafts to them again.
 4. **Spots bounces**, and marks them so you can find a better address.
 5. **Writes follow-ups.** If nobody replies after 4 working days, it drafts one short follow-up in the same thread. After that, it stops.

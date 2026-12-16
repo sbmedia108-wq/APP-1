@@ -1,6 +1,6 @@
 # Emails to every company
 
-One email per company, ready to paste. They're written from Luke, so send them from **hello@sitequeue.uk** or Luke's own email. To send from your own email, swap the first lines for "I'm Sam, and I help Luke Valvona with Site Queue".
+One email per company, ready to paste. They're written from Sam Brown, Marketing Lead at Site Queue, to send from **hello@sitequeue.uk** or Sam's Site Queue email.
 
 **How to send:** one email per company, never CC'd together. Weekday mornings, 7:30 to 9am. Log each one in HubSpot or the tracker. Follow up once after 4 working days if there's no reply, then stop.
 
@@ -25,7 +25,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -33,17 +33,17 @@ I'm Luke. I've worked on sites for years as a fencing and decking contractor, an
 - Everyone works from the current drawings and RAMS
 - First aid and hazards get flagged on a live map of the site
 
-I'm local, so I can come and show you it working on a site near you.
+We're local, so Luke or I can come and show you it working on a site near you.
 
 We're looking for one housebuilder to run a pilot site free for 8 weeks before we launch in May 2027. If that's not you, companies who join early access get 25% off for their first 6 months.
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -61,7 +61,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -69,17 +69,17 @@ I'm Luke. I've worked on sites for years as a fencing and decking contractor, an
 - Everyone works from the current drawings and RAMS
 - First aid and hazards get flagged on a live map of the site
 
-I'm local, so I can come and show you it working on a site near you.
+We're local, so Luke or I can come and show you it working on a site near you.
 
 We're looking for one housebuilder to run a pilot site free for 8 weeks before we launch in May 2027. If that's not you, companies who join early access get 25% off for their first 6 months.
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -97,7 +97,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -105,17 +105,17 @@ I'm Luke. I've worked on sites for years as a fencing and decking contractor, an
 - Everyone works from the current drawings and RAMS
 - First aid and hazards get flagged on a live map of the site
 
-I'm local, so I can come and show you it working on a site near you.
+We're local, so Luke or I can come and show you it working on a site near you.
 
 We're looking for one housebuilder to run a pilot site free for 8 weeks before we launch in May 2027. If that's not you, companies who join early access get 25% off for their first 6 months.
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -133,7 +133,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -141,17 +141,17 @@ I'm Luke. I've worked on sites for years as a fencing and decking contractor, an
 - Everyone works from the current drawings and RAMS
 - First aid and hazards get flagged on a live map of the site
 
-I'm local, so I can come and show you it working on a site near you.
+We're local, so Luke or I can come and show you it working on a site near you.
 
 We're looking for one housebuilder to run a pilot site free for 8 weeks before we launch in May 2027. If that's not you, companies who join early access get 25% off for their first 6 months.
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -169,7 +169,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -179,15 +179,15 @@ I'm Luke. I've worked on sites for years as a fencing and decking contractor, an
 
 There's also an office web dashboard showing every site live.
 
-I'm based locally, so I can show your Southern team it working in person.
+We're based locally, so we can show your Southern team it working in person.
 
 It's free for everyone on site, with one price per site and no per-user fees. We launch at UK Construction Week in May 2027, and early access gets 25% off for the first 6 months.
 
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -203,7 +203,7 @@ Subject: Book the forklift from your phone
 
 Alright,
 
-I'm Luke, a fencing and decking contractor from round here. I've built an app called Site Queue for the stuff that winds every subbie up: waiting for the forklift, chasing the site office and working off old drawings.
+I'm Sam from Site Queue. It's an app built by Luke Valvona, a fencing and decking contractor from round here, for the stuff that winds every subbie up: waiting for the forklift, chasing the site office and working off old drawings.
 
 On Site Queue your lads can:
 - Book the forklift and see their place in the queue
@@ -212,11 +212,11 @@ On Site Queue your lads can:
 
 It's free for every worker. If Roselynn Groundworks wants its own company dashboard with reports and snagging, it's £100 a site.
 
-If you fancy a look, have a go on the demo at sitequeue.uk or just reply and I'll show you on site.
+If you fancy a look, have a go on the demo at sitequeue.uk or just reply and we'll show you on site.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -232,7 +232,7 @@ Subject: Book the forklift from your phone
 
 Alright,
 
-I'm Luke, a fencing and decking contractor from round here. I've built an app called Site Queue for the stuff that winds every subbie up: waiting for the forklift, chasing the site office and working off old drawings.
+I'm Sam from Site Queue. It's an app built by Luke Valvona, a fencing and decking contractor from round here, for the stuff that winds every subbie up: waiting for the forklift, chasing the site office and working off old drawings.
 
 On Site Queue your lads can:
 - Book the forklift and see their place in the queue
@@ -241,11 +241,11 @@ On Site Queue your lads can:
 
 It's free for every worker. If GMP Contractors wants its own company dashboard with reports and snagging, it's £100 a site.
 
-If you fancy a look, have a go on the demo at sitequeue.uk or just reply and I'll show you on site.
+If you fancy a look, have a go on the demo at sitequeue.uk or just reply and we'll show you on site.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -281,7 +281,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, starting with sites around Southampton and Eastleigh.
 
@@ -290,8 +290,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Morris Leslie would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -309,15 +309,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, starting with sites around Southampton and Eastleigh.
 
 We launch at UK Construction Week in May 2027. If Elliotts Builders Merchants would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -335,15 +335,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, starting with sites around Southampton and Eastleigh.
 
 We launch at UK Construction Week in May 2027. If South Coast Building Supplies would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -366,7 +366,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -378,11 +378,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -400,7 +400,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -412,11 +412,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -434,7 +434,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -446,11 +446,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -468,7 +468,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -480,11 +480,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -502,7 +502,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -514,11 +514,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -536,7 +536,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -548,11 +548,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -570,7 +570,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -582,11 +582,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -604,7 +604,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -616,11 +616,11 @@ We're looking for one housebuilder to run a pilot site free for 8 weeks before w
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -643,7 +643,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -655,11 +655,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -677,7 +677,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -689,11 +689,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -711,7 +711,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -723,11 +723,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -745,7 +745,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -757,11 +757,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -779,7 +779,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -791,11 +791,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -813,7 +813,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -825,11 +825,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -847,7 +847,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -859,11 +859,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -881,7 +881,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -893,11 +893,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -915,7 +915,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -927,11 +927,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -949,7 +949,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -961,11 +961,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -983,7 +983,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -995,11 +995,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1017,7 +1017,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1029,11 +1029,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1051,7 +1051,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1063,11 +1063,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1085,7 +1085,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1097,11 +1097,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1119,7 +1119,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1131,11 +1131,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1153,7 +1153,7 @@ Hi there,
 
 Could you pass this on to whoever looks after your sites, like a construction director or project manager? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1165,11 +1165,11 @@ We launch at UK Construction Week in May 2027. Companies who join early access b
 
 It's free for everyone working on site, and you pay per site from £149 a month, based on the number of plots.
 
-If it's worth a 20-minute look, book a demo at sitequeue.uk and I'll send you a login to try it.
+If it's worth a 20-minute look, book a demo at sitequeue.uk and we'll send you a login to try it.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1192,7 +1192,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1207,8 +1207,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1226,7 +1226,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1241,8 +1241,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1260,7 +1260,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1275,8 +1275,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1294,7 +1294,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1309,8 +1309,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1328,7 +1328,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1343,8 +1343,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1362,7 +1362,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1377,8 +1377,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1396,7 +1396,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1411,8 +1411,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1430,7 +1430,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1445,8 +1445,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1464,7 +1464,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1479,8 +1479,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1498,7 +1498,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1513,8 +1513,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1532,7 +1532,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1547,8 +1547,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1566,7 +1566,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1581,8 +1581,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1600,7 +1600,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1615,8 +1615,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1634,7 +1634,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1649,8 +1649,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1668,7 +1668,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1683,8 +1683,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1702,7 +1702,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1717,8 +1717,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1736,7 +1736,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1751,8 +1751,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1770,7 +1770,7 @@ Hi there,
 
 Could you pass this on to whoever looks after site operations or digital construction? Cheers.
 
-I'm Luke. I've worked on sites for years as a fencing and decking contractor, and I got fed up with the time wasted waiting for the forklift, chasing the site office and working off old drawings. So I built Site Queue. It puts the whole site in one app:
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor who got fed up with the time wasted on site waiting for the forklift, chasing the site office and working off old drawings. Site Queue puts the whole site in one app:
 
 - Trades book the forklift from their phone and see how long they'll wait
 - Deliveries book a slot, so nothing turns up unannounced
@@ -1785,8 +1785,8 @@ It's free for everyone on site, with one price per site and no per-user fees. We
 Worth a 20-minute demo? Book one at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1809,7 +1809,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1818,8 +1818,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Sunbelt Rentals UK would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1837,7 +1837,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1846,8 +1846,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Speedy Hire would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1865,7 +1865,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1874,8 +1874,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If GAP Group would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1893,7 +1893,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1902,8 +1902,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Flannery Plant Hire would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1921,7 +1921,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1930,8 +1930,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If HSS Hire would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1949,7 +1949,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1958,8 +1958,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Lynch Plant Hire would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -1977,7 +1977,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -1986,8 +1986,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Kelling Group would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2005,7 +2005,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2014,8 +2014,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Ainscough Crane Hire would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2033,7 +2033,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2042,8 +2042,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Briggs Equipment would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2061,7 +2061,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2070,8 +2070,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If JCB (telehandlers) would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2089,7 +2089,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2098,8 +2098,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Manitou UK would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2117,7 +2117,7 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades hiring plant and forklifts, by region and by site.
 
@@ -2126,8 +2126,8 @@ There's also room to work together on forklift and telehandler bookings, since t
 We launch at UK Construction Week in May 2027. If Merlo UK would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2150,15 +2150,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Travis Perkins would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2176,15 +2176,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Jewson would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2202,15 +2202,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If MKM Building Supplies would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2228,15 +2228,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Selco would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2254,15 +2254,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Huws Gray would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2280,15 +2280,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Bradfords would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2306,15 +2306,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Ridgeons would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2332,15 +2332,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Keyline would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2358,15 +2358,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Covers would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2384,15 +2384,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Wolseley would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2410,15 +2410,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If CEF would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2436,15 +2436,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Marshalls would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2462,15 +2462,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Ibstock would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2488,15 +2488,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Forterra would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2514,15 +2514,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Kingspan would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2540,15 +2540,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If British Gypsum would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2566,15 +2566,15 @@ Hi there,
 
 Could you pass this on to whoever looks after marketing or partnerships? Cheers.
 
-I'm Luke, founder of Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
+I'm Sam, and I lead marketing at Site Queue, an app UK construction sites use to run the whole site: forklift and delivery booking, inductions, drawings and safety. Site managers and trades open it many times a day.
 
 We've got space for a small number of suppliers to advertise in the app, shown to the sites and trades ordering materials, by region and by site.
 
 We launch at UK Construction Week in May 2027. If Knauf would like to be one of the first advertisers, reply and I'll send over the details, or see the demo at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 
 Not for you? Just reply "no thanks" and I won't email again.
@@ -2595,15 +2595,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell Home Builders Federation (HBF)'s members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2617,15 +2617,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell Federation of Master Builders (FMB)'s members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2639,15 +2639,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell Build UK's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2661,15 +2661,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell CITB's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2683,15 +2683,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell NHBC's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2705,15 +2705,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell Premier Guarantee's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2727,15 +2727,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell CSCS's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2749,15 +2749,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell Considerate Constructors Scheme's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2771,15 +2771,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell CIOB's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2793,15 +2793,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell Constructionline's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2815,15 +2815,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell CHAS's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2837,15 +2837,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell Construction Plant-hire Association (CPA)'s members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2859,15 +2859,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell NFRC's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2881,15 +2881,15 @@ Subject: New site app launching at UK Construction Week
 
 Hi there,
 
-I'm Luke, founder of Site Queue. I'm a fencing and decking contractor, and I've built an app that runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
+I'm Sam, and I lead marketing at Site Queue. It was built by Luke Valvona, a fencing and decking contractor, and it runs the whole construction site from one place: forklift and delivery booking, inductions, drawings, programme and safety alerts.
 
 We launch at UK Construction Week in May 2027. I'd love to tell NASC's members about it, whether that's a member offer, a short article for your newsletter or a case study from our pilot site.
 
 Would you be up for a quick chat? You can see the app at sitequeue.uk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2913,8 +2913,8 @@ A possible story for Construction Enquirer: Luke Valvona, a fencing and decking 
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2933,8 +2933,8 @@ A possible story for Construction News: Luke Valvona, a fencing and decking cont
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2953,8 +2953,8 @@ A possible story for Building: Luke Valvona, a fencing and decking contractor fr
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2973,8 +2973,8 @@ A possible story for Housing Today: Luke Valvona, a fencing and decking contract
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -2993,8 +2993,8 @@ A possible story for PBC Today: Luke Valvona, a fencing and decking contractor f
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -3013,8 +3013,8 @@ A possible story for Construction Manager (CIOB): Luke Valvona, a fencing and de
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -3033,8 +3033,8 @@ A possible story for Housebuilder & Developer (HBD): Luke Valvona, a fencing and
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -3053,8 +3053,8 @@ A possible story for Show House: Luke Valvona, a fencing and decking contractor 
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -3073,8 +3073,8 @@ A possible story for The Construction Index: Luke Valvona, a fencing and decking
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -3093,8 +3093,8 @@ A possible story for Plant Hire UK: Luke Valvona, a fencing and decking contract
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -3113,8 +3113,8 @@ A possible story for Southern Daily Echo (local): Luke Valvona, a fencing and de
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
 
@@ -3133,7 +3133,7 @@ A possible story for BBC South (local business): Luke Valvona, a fencing and dec
 It launches at UK Construction Week London in May 2027, after a pilot on a live housing site. I can send pictures, the press release and pilot results when they're in, and Luke's happy to talk.
 
 Cheers,
-Luke Valvona
-Founder, Site Queue
+Sam Brown
+Marketing Lead, Site Queue
 sitequeue.uk
 ```
