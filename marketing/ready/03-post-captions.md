@@ -116,7 +116,7 @@ Image: `site-queue-05-early-access.png`
 ---
 
 ## Post 6: Always the latest drawing.
-Image: `site-queue-06-drawings.png`
+Image: `site-queue-06-drawings-v2.png` (stamped "Superseded" version; the plain one is `site-queue-06-drawings.png`)
 
 **Facebook**
 > Ever built off an old drawing because nobody told you there was a new revision? 🤦‍♂️
