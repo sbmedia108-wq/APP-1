@@ -133,3 +133,24 @@ Image: `site-queue-06-drawings-v2.png` (stamped "Superseded" version; the plain 
 > Early access is open, with 25% off for your first 6 months: sitequeue.uk
 >
 > #construction #housebuilding #sitemanagement
+
+---
+
+## Post 7: Back in 5 mins? (forklift)
+Image: `site-queue-02-queue-v2.png`
+
+**Facebook**
+> We've all seen the sign. "Back in 5 mins." An hour later you're still stood there with a pallet of blocks 😂
+>
+> With Site Queue you book the forklift from your phone and see exactly where you are in the queue and how long you'll wait. So you can crack on with something else instead of standing about.
+>
+> 👉 sitequeue.uk
+
+**LinkedIn**
+> "Back in 5 mins" is one of the most expensive signs on a building site.
+>
+> Every minute a trade stands waiting for the forklift is a minute they're not building. With Site Queue, trades book the forklift from their phone and see their place in the queue with a live wait time. Drivers work through the jobs in order, and the site manager sees the whole queue on one screen.
+>
+> Less waiting about. More getting on. Early access is open with 25% off for your first 6 months: sitequeue.uk
+>
+> #construction #housebuilding #sitemanagement
