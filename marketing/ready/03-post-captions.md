@@ -112,3 +112,24 @@ Image: `site-queue-05-early-access.png`
 > Join the list: sitequeue.uk
 >
 > #construction #housebuilding #sitemanagement
+
+---
+
+## Post 6: Always the latest drawing.
+Image: `site-queue-06-drawings.png`
+
+**Facebook**
+> Ever built off an old drawing because nobody told you there was a new revision? 🤦‍♂️
+>
+> With Site Queue, the site uploads the new revision and everyone on site has it on their phone in seconds. Drawings and RAMS, all in one place.
+>
+> 👉 sitequeue.uk
+
+**LinkedIn**
+> Working off an out-of-date drawing is one of the most expensive mistakes on site, and one of the easiest to avoid.
+>
+> With Site Queue, the site team uploads a new revision once and every trade has it on their phone straight away, with the new revision clearly marked. Drawings and RAMS sit in one place, so nobody's digging through emails or the cabin for the right version.
+>
+> Early access is open, with 25% off for your first 6 months: sitequeue.uk
+>
+> #construction #housebuilding #sitemanagement
