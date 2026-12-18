@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#000;font-family:Oswald,sans-serif;color:#fff}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden}
+.layer{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.logo{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:330px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.95))}
+.kicker{position:absolute;top:132px;left:0;right:0;text-align:center;font-weight:600;font-size:17px;letter-spacing:12px;color:#e8e8ee;text-indent:12px}
+.kicker:before,.kicker:after{content:"";display:inline-block;width:70px;height:2px;background:linear-gradient(90deg,transparent,#e0162b);vertical-align:middle;margin:0 18px}
+.kicker:after{background:linear-gradient(90deg,#2f7bff,transparent)}
+.title{position:absolute;top:150px;left:0;right:0;text-align:center;font-family:Anton;font-size:172px;line-height:1.02;letter-spacing:3px}
+.title .t{position:relative;display:inline-block;
+ background:linear-gradient(180deg,#ffffff 0%,#e9edf2 30%,#9ba4b0 47%,#3b4250 50%,#c9d0d9 53%,#f6f8fa 72%,#8d96a3 100%);
+ -webkit-background-clip:text;color:transparent;
+ filter:drop-shadow(0 0 1px #000) drop-shadow(0 3px 0 #1a0d10) drop-shadow(-3px 0 18px rgba(224,22,43,.55)) drop-shadow(3px 0 18px rgba(47,123,255,.55))}
+.plate{position:absolute;left:14px;top:496px;width:318px;height:94px;background:linear-gradient(180deg,rgba(18,10,14,.97),rgba(8,6,10,.97));border-left:6px solid #e0162b;box-shadow:0 14px 30px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.08);padding:12px 16px 0 18px}
+.plate:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#ffcc33,rgba(255,204,51,0))}
+.plate .k{position:absolute;left:-6px;top:-26px;height:26px;padding:0 12px;display:flex;align-items:center;background:#e0162b;font-size:13px;font-weight:700;letter-spacing:3px;color:#fff;white-space:nowrap}
+.plate .n{font-family:Anton;font-size:46px;line-height:1;letter-spacing:.5px;margin-top:0;white-space:nowrap;
+ background:linear-gradient(180deg,#fff 0%,#e6e9ee 55%,#a9b1bc 100%);-webkit-background-clip:text;color:transparent}
+.plate .s{font-size:16px;font-weight:600;letter-spacing:5px;color:#ffcc33;margin-top:8px;white-space:nowrap}
+.shade{position:absolute;left:0;right:0;top:1040px;bottom:0;background:linear-gradient(180deg,rgba(5,4,7,.6),rgba(5,4,7,.92) 60px)}
+.band{position:absolute;left:0;right:0;top:968px;height:84px;display:flex;align-items:center;justify-content:center;gap:26px;
+ background:linear-gradient(90deg,rgba(224,22,43,0) 0%,rgba(150,8,22,.95) 18%,#d3132a 50%,rgba(150,8,22,.95) 82%,rgba(224,22,43,0) 100%);
+ border-top:1px solid rgba(255,120,120,.55);border-bottom:1px solid rgba(255,120,120,.55)}
+.band span{font-family:Anton;font-size:44px;letter-spacing:2px;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.band .dot{width:11px;height:11px;background:#ffcc33;transform:rotate(45deg)}
+.info{position:absolute;left:44px;right:44px;top:1080px;display:grid;grid-template-columns:1fr 150px;gap:26px}
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.c{border:1px solid rgba(255,255,255,.16);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));padding:10px 12px 9px}
+.c b{display:block;font-family:Anton;font-size:40px;line-height:1;color:#ffcc33}
+.c i{font-style:normal;font-size:15px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#d9dce2}
+.c.wide{grid-column:span 4;display:flex;align-items:center;gap:16px;border-color:rgba(224,22,43,.8);background:linear-gradient(90deg,rgba(224,22,43,.38),rgba(224,22,43,.06))}
+.c.wide i{color:#fff}
+.times{margin-top:14px;font-size:20px;font-weight:600;letter-spacing:2px}
+.times em{font-style:normal;color:#ffcc33}
+.qr{background:#fff;padding:8px;width:150px}
+.qr img{width:100%;display:block}
+.qrcap{font-size:12px;letter-spacing:3px;text-align:center;margin-top:7px;color:#d0d0d6;font-weight:600}
+.foot{position:absolute;left:44px;right:44px;bottom:26px;display:flex;justify-content:space-between;font-size:16px;letter-spacing:1.5px;font-weight:600;color:#a9adb5;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.foot strong{color:#fff}
+</style></head><body>
+<div class="p">
+ <img class="layer" src="L_bg.png">
+ <img class="logo" src="logo_cut.png">
+ <div class="kicker">LIVE IN</div>
+ <div class="title"><span class="t">PORTSMOUTH</span></div>
+ <img class="layer" src="L_fg.png">
+ <img class="layer" src="L_fog.png">
+ <img class="layer" src="L_sparks.png">
+ <div class="plate"><div class="k">SPECIAL APPEARANCE</div><div class="n">CHRIS MASTERS</div><div class="s">AS SEEN ON WWE</div></div>
+ <div class="shade"></div>
+ <div class="band"><span>THURSDAY 18 FEBRUARY 2027</span><i class="dot"></i><span>PORTSMOUTH GUILDHALL</span></div>
+ <div class="info">
+  <div>
+   <div class="prices">
+    <div class="c"><b>£25</b><i>Front row</i></div>
+    <div class="c"><b>£20</b><i>Ringside</i></div>
+    <div class="c"><b>£18</b><i>Adult</i></div>
+    <div class="c"><b>£15</b><i>Concessions</i></div>
+    <div class="c wide"><b>£20</b><i>Chris Masters interval meet &amp; greet</i></div>
+   </div>
+   <div class="times">DOORS <em>6:30PM</em> &nbsp;·&nbsp; SHOW STARTS <em>7:30PM</em></div>
+  </div>
+  <div><div class="qr"><img src="qr.png"></div><div class="qrcap">SCAN TO BOOK</div></div>
+ </div>
+ <div class="foot"><span><strong>PORTSMOUTHGUILDHALL.ORG.UK</strong> &nbsp;·&nbsp; Guildhall Square, Portsmouth PO1 2AB</span><span>Subject to venue restoration &amp; booking fees</span></div>
+</div>
+</body></html>
