@@ -70,24 +70,24 @@ palA=[('#d4141d','#fff'),('#111','#fbf8f0'),('#1f7a3a','#fff'),('#fbf8f0','#111'
 palB=[('#111','#fbf8f0'),('#d4141d','#fff'),('#fbf8f0','#d4141d'),('#1f7a3a','#ffcc00'),('#ffcc00','#d4141d'),('#fff','#111'),('#d4141d','#111')]
 css=""".bg{inset:0;background:#ece6d6}
 .tex{inset:0;opacity:.5;mix-blend-mode:multiply}
-.wrap1{left:-30px;top:70px;width:940px;height:640px;transform:rotate(-3deg);
+.wrap1{left:-30px;top:70px;width:940px;height:760px;transform:rotate(-3deg);
  background:radial-gradient(circle at 25% 25%,rgba(255,255,255,.95) 0 5px,transparent 6px),radial-gradient(circle at 75% 75%,rgba(255,255,255,.7) 0 3px,transparent 4px),#c8141d;background-size:70px 70px,70px 70px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.wrap2{left:1010px;top:90px;width:950px;height:620px;transform:rotate(2.5deg);
+.wrap2{left:1010px;top:90px;width:950px;height:740px;transform:rotate(2.5deg);
  background:repeating-linear-gradient(45deg,#1b6e36 0 34px,#f4efe2 34px 44px,#c8141d 44px 60px,#f4efe2 60px 70px);box-shadow:0 8px 18px rgba(0,0,0,.3)}
 .fig{filter:drop-shadow(4px 8px 6px rgba(0,0,0,.35))}
 .tape{width:180px;height:48px;background:rgba(240,230,190,.78);box-shadow:0 2px 4px rgba(0,0,0,.15)}
-.band{left:-20px;top:640px;width:1960px;height:460px;background:#fbf8f0;transform:rotate(-1.2deg);box-shadow:0 -6px 16px rgba(0,0,0,.25)}
+.band{left:-20px;top:806px;width:1960px;height:300px;background:#fbf8f0;transform:rotate(-1.2deg);box-shadow:0 -6px 16px rgba(0,0,0,.25)}
 .rn{display:inline-block;margin:0 3px;padding:4px 12px 0;line-height:1;vertical-align:middle;box-shadow:3px 4px 0 rgba(0,0,0,.25)}
 .lbl{background:#111;color:#f5f1e6;font-family:SE;padding:8px 18px 6px;font-size:30px;letter-spacing:.06em}
 .mk{font-family:MK;color:#111;line-height:.9}
 .vs{left:770px;top:270px;font-family:MK;font-size:150px;color:#d4141d;transform:rotate(-10deg);text-shadow:3px 3px 0 #fbf8f0}
 .ring{left:740px;top:265px;width:240px;height:210px;border:8px solid #111;border-radius:50%;transform:rotate(-12deg)}
 .lg{left:870px;top:80px;width:180px;transform:rotate(-6deg);filter:drop-shadow(3px 6px 6px rgba(0,0,0,.35))}
-.sb{right:50px;bottom:30px;width:130px;filter:invert(1)}
+.sb{right:40px;bottom:16px;width:110px;filter:invert(1)}
 """
 body=('<div class="a bg"></div>'
  '<svg class="a tex" width="1920" height="1080"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1920" height="1080" filter="url(#n)"/></svg>'
- f'<div class="a wrap1" style="clip-path:{torn(940,640,16)}"></div><div class="a wrap2" style="clip-path:{torn(950,620,16)}"></div>'
+ f'<div class="a wrap1" style="clip-path:{torn(940,760,16)}"></div><div class="a wrap2" style="clip-path:{torn(950,740,16)}"></div>'
  f'<div class="a" style="left:722px;top:262px;width:280px;height:230px;background:#fbf8f0;transform:rotate(5deg);box-shadow:0 6px 12px rgba(0,0,0,.3);clip-path:{torn(280,230,12,30)}"></div>'
  '<div class="a tape" style="left:860px;top:250px;transform:rotate(18deg);width:110px"></div>'
  f'<svg class="a" width="1920" height="1080" style="left:0;top:0">{spl}{dood}</svg>'
@@ -97,15 +97,14 @@ body=('<div class="a bg"></div>'
  '<div class="a vs">VS</div>'
  '<img class="a lg" src="opw_logo.png"><div class="a tape" style="left:900px;top:70px;transform:rotate(-24deg);width:120px"></div>'
  f'<svg class="a" width="1920" height="1080" style="left:0;top:0">{lights}</svg>'
- f'<div class="a band" style="clip-path:{torn(1960,460,18,90)}"></div>'
- '<div class="a tape" style="left:40px;top:628px;transform:rotate(-14deg)"></div><div class="a tape" style="left:1700px;top:612px;transform:rotate(12deg)"></div>'
- '<div class="a mk" style="left:70px;top:696px;font-size:70px;transform:rotate(-3deg)">COREY ACE <span style="color:#d4141d">(C)</span></div>'
- '<div class="a mk" style="right:70px;top:690px;font-size:70px;transform:rotate(2deg)">JACOB KNOX</div>'
- '<div class="a lbl" style="left:0;right:0;margin:auto;width:580px;top:690px;font-size:27px;transform:rotate(-1.5deg);text-align:center">OPW HEAVYWEIGHT CHAMPIONSHIP</div>'
- '<div class="a" style="left:0;right:0;top:762px;text-align:center">'+ransom('CHRISTMAS',[62,68,74],4,palA)+'</div>'
- '<div class="a" style="left:0;right:0;top:846px;text-align:center">'+ransom('CARNAGE',[118,128,138],8,palB)+'</div>'
- '<div class="a lbl" style="left:0;right:0;margin:auto;width:1120px;top:1010px;transform:rotate(-.8deg);font-size:26px;background:#d4141d;text-align:center">SAT 19TH DECEMBER 2026 / RYDE ACADEMY / OUTCASTPROWRESTLING.COM</div>'
- f'<svg class="a" width="1920" height="1080" style="left:0;top:0">{star(250,960,26,"#111","#ffcc00")+holly(1640,930,1,10)+flake(470,880,26,"#1f7a3a")+star(1440,820,20,"#111","#d4141d")}</svg>'
+ f'<div class="a band" style="clip-path:{torn(1960,300,18,90)}"></div>'
+ '<div class="a tape" style="left:40px;top:792px;transform:rotate(-14deg)"></div><div class="a tape" style="left:1700px;top:778px;transform:rotate(12deg)"></div>'
+ '<div class="a mk" style="left:60px;top:858px;font-size:62px;transform:rotate(-3deg)">COREY<br>ACE <span style="color:#d4141d">(C)</span></div>'
+ '<div class="a mk" style="right:60px;top:850px;font-size:62px;transform:rotate(2deg);text-align:right">JACOB<br>KNOX</div>'
+ '<div class="a lbl" style="left:0;right:0;margin:auto;width:540px;top:830px;font-size:25px;transform:rotate(-1.5deg);text-align:center">OPW HEAVYWEIGHT CHAMPIONSHIP</div>'
+ '<div class="a" style="left:0;right:0;top:888px;text-align:center;white-space:nowrap">'+ransom('CHRISTMAS',[52,56,60],4,palA)+'<span style="display:inline-block;width:22px"></span>'+ransom('CARNAGE',[84,90,96],6,palB)+'</div>'
+ '<div class="a lbl" style="left:0;right:0;margin:auto;width:1060px;top:1022px;transform:rotate(-.8deg);font-size:23px;padding:5px 16px 3px;background:#d4141d;text-align:center">SAT 19TH DECEMBER 2026 / RYDE ACADEMY / OUTCASTPROWRESTLING.COM</div>'
+ f'<svg class="a" width="1920" height="1080" style="left:0;top:0">{star(380,1000,22,"#111","#ffcc00")+holly(1560,1010,.8,10)+star(1460,860,18,"#111","#d4141d")}</svg>'
  '<img class="a sb" src="sb-media-white.png">')
 page(css,body,'v7_zine.html')
 print('ok')
