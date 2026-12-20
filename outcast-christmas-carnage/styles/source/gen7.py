@@ -58,9 +58,10 @@ for cx,cy,R in [(880,360,80),(240,640,50),(1690,660,55)]:
         spl+=f'<circle cx="{cx+d*math.cos(a):.0f}" cy="{cy+d*math.sin(a):.0f}" r="{r:.1f}" fill="#d4141d" opacity=".8"/>'
     spl+=f'<circle cx="{cx}" cy="{cy}" r="{R*.4:.0f}" fill="#d4141d" opacity=".8"/>'
 def ransom(word,sizes,yoff,pal):
-    fonts=['AN','BG','PF','SE','RM','CZ','MK','BC']; out=''
+    fonts=['AN','BG','RM','BC']; out=''
     for i,ch in enumerate(word):
         f=random.choice(fonts); bg,fgc=pal[i%len(pal)]; sz=random.choice(sizes); r=random.uniform(-7,7)
+        if ch in 'IS': f='AN'; sz=max(sizes)+4
         st=f'font-family:{f};font-size:{sz}px;background:{bg};color:{fgc};transform:rotate({r:.1f}deg) translateY({random.uniform(-yoff,yoff):.0f}px);'
         if f=='PF': st+='font-style:italic;'
         if f=='BC': st+='font-weight:900;'
@@ -78,7 +79,7 @@ css=""".bg{inset:0;background:#ece6d6}
 .tape{width:180px;height:48px;background:rgba(240,230,190,.78);box-shadow:0 2px 4px rgba(0,0,0,.15)}
 .band{left:-20px;top:806px;width:1960px;height:300px;background:#fbf8f0;transform:rotate(-1.2deg);box-shadow:0 -6px 16px rgba(0,0,0,.25)}
 .rn{display:inline-block;margin:0 3px;padding:4px 12px 0;line-height:1;vertical-align:middle;box-shadow:3px 4px 0 rgba(0,0,0,.25)}
-.lbl{background:#111;color:#f5f1e6;font-family:SE;padding:8px 18px 6px;font-size:30px;letter-spacing:.06em}
+.lbl{background:#111;color:#f5f1e6;font-family:BC;font-weight:900;padding:6px 18px 4px;font-size:30px;letter-spacing:.12em}
 .mk{font-family:MK;color:#111;line-height:.9}
 .vs{left:770px;top:270px;font-family:MK;font-size:150px;color:#d4141d;transform:rotate(-10deg);text-shadow:3px 3px 0 #fbf8f0}
 .ring{left:740px;top:265px;width:240px;height:210px;border:8px solid #111;border-radius:50%;transform:rotate(-12deg)}
@@ -101,9 +102,9 @@ body=('<div class="a bg"></div>'
  '<div class="a tape" style="left:40px;top:792px;transform:rotate(-14deg)"></div><div class="a tape" style="left:1700px;top:778px;transform:rotate(12deg)"></div>'
  '<div class="a mk" style="left:60px;top:858px;font-size:62px;transform:rotate(-3deg)">COREY<br>ACE <span style="color:#d4141d">(C)</span></div>'
  '<div class="a mk" style="right:60px;top:850px;font-size:62px;transform:rotate(2deg);text-align:right">JACOB<br>KNOX</div>'
- '<div class="a lbl" style="left:0;right:0;margin:auto;width:540px;top:830px;font-size:25px;transform:rotate(-1.5deg);text-align:center">OPW HEAVYWEIGHT CHAMPIONSHIP</div>'
+ '<div class="a lbl" style="left:0;right:0;margin:auto;width:560px;top:826px;font-size:30px;transform:rotate(-1.5deg);text-align:center">OPW HEAVYWEIGHT CHAMPIONSHIP</div>'
  '<div class="a" style="left:0;right:0;top:888px;text-align:center;white-space:nowrap">'+ransom('CHRISTMAS',[52,56,60],4,palA)+'<span style="display:inline-block;width:22px"></span>'+ransom('CARNAGE',[84,90,96],6,palB)+'</div>'
- '<div class="a lbl" style="left:0;right:0;margin:auto;width:1060px;top:1022px;transform:rotate(-.8deg);font-size:23px;padding:5px 16px 3px;background:#d4141d;text-align:center">SAT 19TH DECEMBER 2026 / RYDE ACADEMY / OUTCASTPROWRESTLING.COM</div>'
+ '<div class="a lbl" style="left:0;right:0;margin:auto;width:1100px;top:1016px;transform:rotate(-.8deg);font-size:30px;padding:4px 16px 2px;background:#d4141d;text-align:center">SAT 19TH DECEMBER 2026 / RYDE ACADEMY / OUTCASTPROWRESTLING.COM</div>'
  f'<svg class="a" width="1920" height="1080" style="left:0;top:0">{star(380,1000,22,"#111","#ffcc00")+holly(1560,1010,.8,10)+star(1460,860,18,"#111","#d4141d")}</svg>'
  '<img class="a sb" src="sb-media-white.png">')
 page(css,body,'v7_zine.html')
