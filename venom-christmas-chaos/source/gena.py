@@ -42,7 +42,7 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{FONTS}
 .grp{{left:-35px;top:262px;width:1150px;filter:drop-shadow(0 0 3px rgba(190,255,120,.9)) drop-shadow(0 0 18px rgba(120,255,40,.45)) drop-shadow(0 12px 20px rgba(0,0,0,.6))}}
 .dk{{left:0;top:600px;width:1080px;height:480px;background:linear-gradient(180deg,transparent,rgba(12,3,24,.88) 38%,#0b0216)}}
 .lg{{left:310px;top:44px;width:460px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.8))}}
-.sb{{right:30px;top:204px;width:110px;opacity:.9;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}}
+.sb{{right:22px;top:1022px;width:92px;opacity:.85;z-index:5}}
 .xm{{left:0;right:0;top:694px;text-align:center;font-family:KS;font-size:104px;line-height:1;color:#fff;transform:rotate(-4deg);
  text-shadow:0 4px 0 #5b1aa6,0 0 22px rgba(170,90,255,.9),0 8px 18px rgba(0,0,0,.8)}}
 .ch{{left:0;right:0;top:790px;text-align:center;font-family:AN;font-size:200px;line-height:.9;letter-spacing:.04em;
@@ -58,9 +58,9 @@ html=f'''<!DOCTYPE html><html><head><meta charset="utf-8"><style>{FONTS}
 <img class="a grp" src="grp.png">
 <div class="a dk"></div>
 <svg class="a" width="1080" height="1080" style="left:0;top:0">{defs}{baubs}{drips}</svg>
-<img class="a lg" src="venom_logo.png"><img class="a sb" src="sb-media-white.png">
+<img class="a lg" src="venom_logo.png">
 <div class="a xm">Christmas</div><div class="a ch">CHAOS</div>
 <svg class="a" width="1080" height="1080" style="left:0;top:0">{snowf}</svg>
-<div class="a bar">SATURDAY<b>19TH DECEMBER</b>2026</div>
+<div class="a bar">SATURDAY<b>19TH DECEMBER</b>2026</div><img class="a sb" src="sb-media-white.png">
 </div></body></html>'''
 open('va.html','w').write(html); print('ok')
