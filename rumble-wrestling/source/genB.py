@@ -45,7 +45,7 @@ stk=[Image.open(f'n{i}_stk.png').size for i in range(5)]
 figs=''; tapes=''
 for i in range(5):
     cx=40+slot*(i+.5)-8; w,h=stk[i]; hh=455; ww=w*hh/h; rot=[-3,2,-2,3,-1][i]; top=[330,340,325,345,332][i]
-    figs+=f'<img class="a stk" src="n{i}_stk.png" style="left:{cx-ww/2:.0f}px;top:{top}px;height:{hh}px;transform:rotate({rot}deg)">'
+    dx=[0,0,-6,0,22][i]; figs+=f'<img class="a stk" src="n{i}_stk.png" style="left:{cx-ww/2+dx:.0f}px;top:{top}px;height:{hh}px;transform:rotate({rot}deg);z-index:{[1,2,1,4,2][i]}">'
     tapes+=f'<div class="a nm" style="{"font-size:32px;" if i==4 else ""}left:{cx-150:.0f}px;top:{top+hh-40}px;transform:rotate({-rot*1.3:.1f}deg);background:{[K,PK,K,R,K][i]}">{names[i]}</div>'
 dood=star(1590,60,28,K,Y)+star(40,880,24,K,PK)+star(1600,880,22,K,R)+sk([(720,290),(1150,284)],PK,6)
 css2=f""".bg{{inset:0;background:#ebe3cf}}
