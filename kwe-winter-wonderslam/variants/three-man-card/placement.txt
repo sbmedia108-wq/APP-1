@@ -1,1 +1,3 @@
-# placement used: jack [330,128,170], kelly [760,118,170], karl [1110,112,190]; cw 1520 ch 700 fade 690/110
+placement: jack [385,128,170], kelly [760,118,170], karl [1135,112,190]; cw 1520 ch 700 fade 690/110
+group centred on Kelly; left edge alpha ramp 220px
+scene_v: feed -190 350 1460 / poster -460 988 3400
