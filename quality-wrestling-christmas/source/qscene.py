@@ -19,7 +19,7 @@ TH={'green':dict(top=(10,44,28),bot=(3,12,8),cg=(40,150,90),warm=(255,200,120),s
  'gold':dict(top=(22,17,10),bot=(3,3,2),cg=(125,92,30),warm=(255,205,115),side=(150,30,20),smoke=(110,85,40),rim=(255,200,90),tint=(15,10,3))}[os.environ.get('THEME','green')]
 T={k:C(*v) for k,v in TH.items()}; P=os.environ.get('OUT','q')
 # ---- figures: (file, x, y, height, fade start, fade end, rim side)
-figs=[('group_cut.png',490,264,None,548,636,0,940),('rishi_cut.png',30,292,480,700,772,-1,None),('archie_cut.png',1530,300,470,712,782,1,None)]
+figs=[('group_cut.png',490,264,None,548,636,0,940),('rishi_cut.png',30,256,516,700,772,-1,None),('archie_cut.png',1530,300,470,712,782,1,None)]
 fg=np.zeros((H,W,4),f32)
 for fn,X0,Y0,ht,f0,f1,side,wd in figs:
     im=Image.open(fn)
