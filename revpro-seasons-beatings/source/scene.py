@@ -1,0 +1,116 @@
+import numpy as np, math
+from PIL import Image, ImageFilter, ImageDraw
+from scipy import ndimage as nd
+W,H=1920,1080; f32=np.float32; rng=np.random.default_rng(7)
+yy,xx=np.mgrid[0:H,0:W].astype(f32)
+def C(*c): return np.array(c,f32)/255
+def screen(a,b): return 1-(1-a)*(1-b)
+def noise(scale,oct=4):
+    o=np.zeros((H,W),f32);amp=1;tot=0
+    for _ in range(oct):
+        s=max(2,int(scale)); n=rng.random((H//s+2,W//s+2)).astype(f32)
+        o+=np.asarray(Image.fromarray(n).resize((W+s,H+s),Image.BICUBIC),f32)[:H,:W]*amp; tot+=amp; amp*=.5; scale/=2
+    return o/tot
+F=160; FT=132; FADE0,FADE1=600,770
+fig={'jj':('jj_cut.png',(865,305,308),560,-1),'sha':('sha_cut.png',(705,83,316),1362,1)}
+fg=np.zeros((H,W,4),f32)
+for k,(fn,(fx,fy,fs),cx,side) in fig.items():
+    im=Image.open(fn)
+    if k=='jj':
+        a=im.getchannel('A').filter(ImageFilter.MinFilter(11)).filter(ImageFilter.GaussianBlur(2)); im.putalpha(a)
+    s=F/fs
+    im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS)
+    G=np.asarray(im,f32)/255; gh,gw=G.shape[:2]
+    X0=round(cx-(fx+fs/2)*s); Y0=round(FT-fy*s)
+    rgb,A=G[...,:3],G[...,3]
+    # grade: contrast + red-tinted shadows
+    lum=rgb.mean(2,keepdims=True)
+    rgb=np.clip((rgb-.5)*1.12+.5,0,1); rgb=rgb*(1-.10*(1-lum))+C(90,10,15)*.10*(1-lum); g_=rgb.mean(2,keepdims=True); rgb=g_+(rgb-g_)*.88
+    # rim light: red on the outer side, warm white from top
+    r=5; Ab=nd.gaussian_filter(A,r); edge=np.clip(A*(1-Ab)*3,0,1)
+    gx=nd.sobel(Ab,1); gyv=nd.sobel(Ab,0)
+    outer=np.clip(-side*gx*8,0,1); top=np.clip(gyv*8,0,1)   # edge facing outward / upward
+    rim=nd.gaussian_filter(edge,1.2)
+    yv=(np.arange(gh,dtype=f32)/gh)[:,None]
+    vf=np.clip(1.1-1.3*yv,.1,1)
+    rgb=screen(rgb,C(255,40,30)*(rim*np.clip(outer*1.5+.25,0,1)*.95*vf)[...,None])
+    rgb=screen(rgb,C(255,235,215)*(rim*top*.55*vf)[...,None])
+    # paste
+    ya,yb=max(0,Y0),min(H,Y0+gh); xa,xb=max(0,X0),min(W,X0+gw)
+    sl=(slice(ya-Y0,yb-Y0),slice(xa-X0,xb-X0))
+    a_=A[sl]; prev=fg[ya:yb,xa:xb]
+    na=a_+prev[...,3]*(1-a_)
+    prev[...,:3]=(rgb[sl]*a_[...,None]+prev[...,:3]*prev[...,3:4]*(1-a_[...,None]))/np.maximum(na[...,None],1e-4)
+    prev[...,3]=na
+# bottom fade of both figures
+fy_=np.clip((yy-FADE0)/(FADE1-FADE0),0,1); fg[...,3]*=(1-fy_**1.4)
+Image.fromarray((np.clip(fg,0,1)*255).astype(np.uint8)).save('L_fg.png')
+Af=fg[...,3].copy(); halo=nd.gaussian_filter(Af**3,30)
+# ---- background
+gy=(yy/H)[...,None]
+bg=C(52,4,8)*(1-gy)+C(10,2,4)*gy
+for cx in (560,1362):
+    d=((xx-cx)/520)**2+((yy-430)/430)**2; bg=screen(bg,C(220,25,25)*(np.exp(-d*2)*.42)[...,None])
+d=((xx-960)/300)**2+((yy-380)/420)**2; bg=screen(bg,C(255,70,50)*(np.exp(-d*2.5)*.35)[...,None])
+# arena hint: tiers of seats (dark horizontal bands with faint lights)
+tiers=np.zeros((H,W),f32)
+for i,yc in enumerate(range(300,720,46)):
+    tiers+=np.exp(-((yy-yc-np.abs(xx-960)*.08)/5)**2)*.10
+tiers*=np.clip(np.abs(xx-960)/700,0,1)*(noise(40,3)*.8+.4)
+bg=screen(bg,C(255,90,80)*tiers[...,None])
+# smoke at the sides and floor
+sm=noise(260,5); sm2=noise(120,4)
+smoke=np.clip((sm*0.7+sm2*.5-.40)*3.0,0,1)
+smoke*=np.clip(np.abs(xx-960)/960*1.3+(yy/H)**2*.8,0,1.2)
+bg=bg*(1-.35*(1-smoke[...,None]))
+bg=screen(bg,C(240,60,45)*(smoke*.75)[...,None])
+# spotlights in the top corners with beams
+beams=np.zeros((H,W),f32); lamps=[(340,150,560,700),(1580,150,1362,700)]
+for sx,sy,tx,ty in lamps:
+    vx,vy=tx-sx,ty-sy;L=math.hypot(vx,vy);vx/=L;vy/=L
+    for off in (-.18,0,.18):
+        cs,sn=math.cos(off),math.sin(off); ux,uy=vx*cs-vy*sn,vx*sn+vy*cs
+        px,py=xx-sx,yy-sy; al=px*ux+py*uy; pe=np.abs(-px*uy+py*ux)
+        beams+=np.exp(-(pe/(np.maximum(al,1)*.11))**2)*(al>0)*np.clip(1.1-al/1100,0,1)*(.55 if off==0 else .3)
+beams*=.6+.6*noise(200,3)
+bg=screen(bg,C(255,225,215)*(beams*.32)[...,None])
+for sx,sy,_,_ in lamps:
+    d=np.hypot(xx-sx,yy-sy)
+    bg=screen(bg,C(255,250,245)*(np.exp(-(d/38)**2)*1.0+np.exp(-(d/150)**2)*.35)[...,None])
+    flare=np.exp(-((yy-sy)/3)**2)*np.exp(-((xx-sx)/420)**2)*.5
+    bg=screen(bg,C(255,200,190)*flare[...,None])
+# truss bars
+tr=Image.new('L',(W,H),0); td=ImageDraw.Draw(tr)
+for (a,b) in [((0,95),(560,95)),((1360,95),(1920,95)),((150,40),(330,250)),((1770,40),(1590,250))]:
+    td.line([a,b],fill=110,width=14)
+tr=np.asarray(tr.filter(ImageFilter.GaussianBlur(2)),f32)/255
+bg=bg*(1-tr[...,None]*.85)+C(70,60,62)*tr[...,None]*.85*.6
+# halo behind figures
+bg=screen(bg,C(255,60,45)*(halo*.40)[...,None])
+# vignette + floor darkness
+v=((xx-960)/1150)**2+((yy-470)/760)**2
+bg*=np.clip(1.15-v*.8,.25,1)[...,None]
+bg*=(1-np.clip((yy-760)/260,0,1)*.55)[...,None]
+Image.fromarray((np.clip(bg,0,1)*255).astype(np.uint8)).save('L_bg.png')
+# ---- front: embers + snow + floor smoke
+front=np.zeros((H,W,4),f32)
+def dots(n,rmin,rmax,col,amin,amax,avoid=True,elong=1.0):
+    lay=np.zeros((H,W),f32);cl=np.zeros((H,W,3),f32)
+    for _ in range(n):
+        x,y=rng.uniform(0,W),rng.uniform(0,H);r=rng.uniform(rmin,rmax)
+        if avoid and Af[int(min(H-1,y)),int(min(W-1,x))]>.05: continue
+        R=int(r*4*elong+3);xa,xb,ya,yb=int(max(0,x-R)),int(min(W,x+R)),int(max(0,y-R)),int(min(H,y+R))
+        if xa>=xb or ya>=yb: continue
+        dd=np.sqrt(((xx[ya:yb,xa:xb]-x)/elong)**2+(yy[ya:yb,xa:xb]-y)**2)
+        v=np.clip((r-dd)/max(1,r*.8),0,1)*rng.uniform(amin,amax)
+        m=v>lay[ya:yb,xa:xb]; lay[ya:yb,xa:xb]=np.where(m,v,lay[ya:yb,xa:xb]); cl[ya:yb,xa:xb][m]=col
+    return lay,cl
+e,ec=dots(260,1,2.6,C(255,140,70),.5,1)
+s,sc=dots(220,1.5,4.5,C(255,250,250),.35,.85)
+for lay,cl in [(e,ec),(s,sc)]:
+    front[...,:3]=front[...,:3]*(1-lay[...,None])+cl*lay[...,None]; front[...,3]=np.maximum(front[...,3],lay)
+fl=np.clip((noise(180,4)-.35)*2,0,1)*np.clip((yy-640)/260,0,1)*.45
+a0=front[...,3:4];fa=fl[...,None]
+front[...,:3]=(front[...,:3]*a0*(1-fa)+C(200,40,40)*fa)/np.maximum(a0*(1-fa)+fa,1e-4); front[...,3:4]=a0*(1-fa)+fa
+Image.fromarray((np.clip(front,0,1)*255).astype(np.uint8)).save('L_front.png')
+print('ok')
