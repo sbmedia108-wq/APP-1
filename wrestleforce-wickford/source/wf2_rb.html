@@ -1,0 +1,54 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:BC;font-weight:900;src:url(fonts/BC900.ttf)}@font-face{font-family:BC;font-weight:600;src:url(fonts/BC600.ttf)}@font-face{font-family:AN;src:url(fonts/Anton.woff2)}
+:root{--A:#ff2a36;--Ad:#4a0207;--B:#2f8cff;--Bd:#03124a;--hi:#ffd21f}
+*{margin:0;padding:0;box-sizing:border-box}body{background:#000;font-family:BC;color:#fff;overflow:hidden}
+.c{position:relative;width:1200px;height:1000px;overflow:hidden}.L{position:absolute;left:0;top:0;width:100%;height:100%}.a{position:absolute}
+.ghost{font-family:AN;font-size:250px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.24);white-space:nowrap;letter-spacing:.02em}
+.g1{left:-14px;top:40px;writing-mode:vertical-rl;transform:rotate(180deg)}
+.g2{right:-14px;top:40px;writing-mode:vertical-rl}
+.logo{left:50%;top:22px;width:300px;transform:translateX(-50%);filter:drop-shadow(0 4px 0 rgba(0,0,0,.6)) drop-shadow(0 6px 18px rgba(0,0,0,.85))}
+.chip{left:50%;top:140px;transform:translateX(-50%) skewX(-14deg);background:#fff;color:#0b0b0b;padding:5px 22px 4px;font-weight:900;font-size:24px;letter-spacing:.26em;white-space:nowrap;box-shadow:-6px 6px 0 var(--A),6px 6px 0 var(--B)}
+.chip span{display:inline-block;transform:skewX(14deg)}
+.sb{right:22px;top:20px;width:120px;opacity:.95;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+.vs{left:520px;top:470px;width:200px;text-align:center;font-family:AN;font-size:170px;line-height:1;font-style:italic;transform:skewX(-10deg) rotate(-6deg);color:#fff;
+ text-shadow:-7px 6px 0 var(--A),7px 6px 0 var(--B),0 12px 30px rgba(0,0,0,.9)}
+.nm{top:648px;line-height:.86;filter:drop-shadow(0 6px 10px rgba(0,0,0,.9))}
+.nm .f{font-weight:900;font-size:40px;letter-spacing:.3em;text-transform:uppercase;display:block;margin-bottom:4px}
+.nm .s{font-family:AN;font-size:118px;letter-spacing:.01em;display:block;-webkit-text-stroke:0}
+.n1{left:34px;transform:skewX(-8deg)}.n1 .f{color:var(--A)}
+.n1 .s{background:linear-gradient(180deg,#fff 0 55%,#ffe0e2 56%,#ff9aa0 100%);-webkit-background-clip:text;color:transparent}
+.n2{right:34px;text-align:right;transform:skewX(-8deg)}.n2 .f{color:var(--B)}
+.n2 .s{background:linear-gradient(180deg,#fff 0 55%,#e0ecff 56%,#9cc4ff 100%);-webkit-background-clip:text;color:transparent}
+.bar1,.bar2{height:8px;width:300px;margin-top:8px}.bar1{background:linear-gradient(90deg,var(--A),transparent)}.bar2{margin-left:auto;background:linear-gradient(270deg,var(--B),transparent)}
+.panel{left:-20px;right:-20px;top:800px;height:220px;background:linear-gradient(180deg,#0d0d10,#050507);clip-path:polygon(0 26px,100% 0,100% 100%,0 100%);}
+.edge{left:-20px;right:-20px;top:790px;height:40px;clip-path:polygon(0 30px,100% 4px,100% 12px,0 38px);background:linear-gradient(90deg,var(--A) 0 50%,var(--B) 50% 100%)}
+.date{left:40px;top:830px;font-family:AN;font-size:52px;line-height:1;font-style:italic;letter-spacing:.01em}
+.date em{font-style:normal;color:var(--hi)}
+.venue{left:42px;top:886px;font-weight:600;font-size:21px;letter-spacing:.12em;color:#cfd3da}
+.venue b{color:#fff;font-weight:900}
+.times{right:40px;top:826px;display:flex;gap:26px;text-align:center}
+.times div{font-weight:600;font-size:17px;letter-spacing:.25em;color:#9aa0aa;text-transform:uppercase}
+.times b{display:block;font-family:AN;font-size:40px;letter-spacing:.02em;color:#fff;line-height:1.05}
+.tix{left:40px;right:40px;top:916px;display:flex;gap:10px}
+.tix div{flex:1;background:#1a1b20;border-left:5px solid var(--A);padding:2px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:#d6d9df}
+.tix div:nth-child(n+3){border-left-color:var(--B)}
+.tix b{font-family:AN;font-size:26px;color:#fff;letter-spacing:.02em;font-weight:400}
+.strip{left:40px;right:40px;top:962px;display:flex;justify-content:space-between;font-weight:900;font-size:19px;letter-spacing:.22em;text-transform:uppercase}
+.strip span:first-child{color:var(--hi)}
+</style></head><body><div class="c">
+<img class="L" src="rb_bg.png">
+<div class="a ghost g1">O'REILLY</div><div class="a ghost g2">MARLEY</div>
+<img class="L" src="rb_fg.png">
+<img class="a logo" src="wf_logo.png">
+<div class="a chip"><span>LIVE IN WICKFORD</span></div>
+<img class="a sb" src="sb-media-white.png">
+<div class="a vs">VS</div>
+<div class="a nm n1"><span class="f">Raymond</span><span class="s">O'REILLY</span><div class="bar1"></div></div>
+<div class="a nm n2"><span class="f">Charlie</span><span class="s">MARLEY</span><div class="bar2"></div></div>
+<div class="a panel"></div><div class="a edge"></div>
+<div class="a date">SATURDAY <em>12TH</em> DECEMBER</div>
+<div class="a venue"><b>WICKFORD COMMUNITY ASSOCIATION</b> &middot; NEVENDON CENTRE &middot; SS12 0QG</div>
+<div class="a times"><div>Doors<b>4:30PM</b></div><div>Starts<b>5PM</b></div><div>Ends<b>7PM</b></div></div>
+<div class="a tix"><div>Adults<b>£14</b></div><div>Kids / OAPs<b>£12</b></div><div>Family of 4<b>£45</b></div><div>Front Row<b>£25</b></div></div>
+<div class="a strip"><span>Book online &amp; save 10%</span><span>www.wrestleforce.com</span></div>
+</div></body></html>
