@@ -1,6 +1,6 @@
 import re
 K='/tmp/claude-0/s/014316874707/scratchpad/kwe/'
-FX=[('Jack','Lumber',.260),('Kelly','Sixx',.499),('Karl','Atlas',.741)]
+FX=[('Jack','Lumber',.260),('Kelly','Sixx',.499),('Karl','Atlas',.694)]
 CSS=""".nm{position:absolute;transform:translateX(-50%);text-align:center;text-transform:uppercase;line-height:.9;white-space:nowrap}
 .nm b,.nm u{display:block;text-decoration:none;font-weight:900;letter-spacing:.02em;
  background:linear-gradient(180deg,#fff 0%,#eaf6ff 45%,#9fd3ff 75%,#e8f5ff 100%);-webkit-background-clip:text;color:transparent;

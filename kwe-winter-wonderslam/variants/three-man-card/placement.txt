@@ -1,0 +1,1 @@
+# placement used: jack [330,128,170], kelly [760,118,170], karl [1110,112,190]; cw 1520 ch 700 fade 690/110
