@@ -18,7 +18,7 @@ def noise(scale,oct=4):
         o+=np.asarray(Image.fromarray(n).resize((W+s,H+s),Image.BICUBIC),f32)[:H,:W]*amp; tot+=amp; amp*=.5; scale/=2
     return o/tot
 FADE0,FADE1=600,770
-fig={'jj':('jj_cut.png',(865,305,308),575,-1,150,140),'sha':('sha_cut.png',(705,83,316),1350,1,174,118)}
+fig={'jj':('jj_cut.png',(865,305,308),555,-1,150,140),'sha':('sha_cut.png',(705,83,316),1418,1,174,118)}
 fg=np.zeros((H,W,4),f32)
 for k,(fn,(fx,fy,fs),cx,side,F,FT) in fig.items():
     im=Image.open(fn)
