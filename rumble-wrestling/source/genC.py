@@ -41,7 +41,7 @@ css1=f"""
 .foot span{{color:{C}}}
 .f2{{left:0;right:0;top:1240px;text-align:center;font:900 34px/1 BC;color:#ffe14a;letter-spacing:.06em}}
 .fine{{left:0;right:0;top:1282px;text-align:center;font:600 20px/1 BC;color:#9fb3d9;letter-spacing:.12em}}
-.sb{{right:18px;top:1272px;width:66px;opacity:.75}}
+.sb{{right:22px;top:1266px;width:96px}}
 """
 body1=('<div class="a bg"></div><div class="a grid"></div>'+noise(W,H,.12,'overlay')+
  '<img class="a lg" src="logo_blue.png"><div class="a h1">CYBER MONDAY</div><div class="a h2"><span>BEST EVER TICKET DEAL</span></div>'
@@ -77,7 +77,7 @@ css2=f""".bg{{inset:0;background:#ebe3cf}}
 .row{{display:flex;font:30px/38px MK;color:{K}}}
 .row b{{width:54px;color:{R};font-weight:400}}
 .foot{{left:-20px;top:1196px;width:1240px;height:140px;background:{K};transform:rotate(-1deg)}}
-.sb{{right:26px;top:1262px;width:80px}}
+.sb{{right:24px;top:1254px;width:100px}}
 """
 body2=('<div class="a bg"></div>'+noise(W,H,.45)+f'<div class="a blk" style="clip-path:{torn(400,290,14,44)}"></div><img class="a lg" src="logo_blue.png">'
  '<div class="a tape" style="left:290px;top:12px;transform:rotate(30deg)"></div>'

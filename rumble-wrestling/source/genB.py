@@ -26,7 +26,7 @@ css1=f"""
 .nom{{left:300px;right:0;top:240px;text-align:center;font:600 28px BC;letter-spacing:.5em;color:#fff;padding-left:.5em}}
 .vote{{left:0;right:0;margin:auto;top:888px;width:470px;height:66px;background:{GOLD};color:#150d02;font:54px/68px AN;text-align:center;letter-spacing:.06em;transform:skewX(-10deg);box-shadow:0 0 40px rgba(245,197,66,.5),0 10px 20px rgba(0,0,0,.7);z-index:6}}
 .chev{{top:892px;font:900 64px/58px BC;color:#f5c542;z-index:6}}
-.sb{{right:22px;bottom:18px;width:82px;opacity:.85}}
+.sb{{right:24px;bottom:22px;width:110px}}
 .lam{{top:40px;font-size:0}}
 """
 laurel=lambda x,flip: f'<svg class="a" style="left:{x}px;top:60px;transform:scaleX({flip})" width="110" height="160" viewBox="0 0 110 160">'+''.join(f'<ellipse cx="{55+40*math.cos(a):.0f}" cy="{80+70*math.sin(a):.0f}" rx="9" ry="20" transform="rotate({math.degrees(a)+90:.0f} {55+40*math.cos(a):.0f} {80+70*math.sin(a):.0f})" fill="#f5c542"/>' for a in [math.pi*(0.6+k*0.11) for k in range(8)])+'</svg>'
@@ -58,7 +58,7 @@ css2=f""".bg{{inset:0;background:#ebe3cf}}
 .tape{{width:130px;height:38px;background:rgba(240,230,190,.8);box-shadow:0 2px 4px rgba(0,0,0,.15)}}
 .hand{{font:44px MK;color:{K};white-space:nowrap}}
 .stamp{{left:0;right:0;margin:auto;top:866px;width:420px;text-align:center;font:66px/1 AN;color:{R};border:8px solid {R};padding:6px 0 0;transform:rotate(-3deg);letter-spacing:.06em;background:rgba(251,248,240,.85);z-index:6}}
-.sb{{right:30px;bottom:22px;width:90px;filter:brightness(0)}}
+.sb{{right:30px;bottom:24px;width:116px;filter:brightness(0)}}
 """
 body2=('<div class="a bg"></div>'+noise(W,H,.45)+f'<div class="a blk" style="clip-path:{torn(400,290,14,44)}"></div><img class="a lg" src="logo.png">'
  '<div class="a tape" style="left:300px;top:20px;transform:rotate(30deg)"></div>'

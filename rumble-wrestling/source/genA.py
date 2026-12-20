@@ -25,10 +25,10 @@ css1=f"""
 .num{{font:130px/1 AN}}
 .mon{{flex:1;background:rgba(10,4,5,.88);border:3px solid #e3141d;border-left:0;color:#fff;font:88px/1 AN;padding:28px 0 0 28px;letter-spacing:.02em}}
 .sub{{white-space:nowrap;font:600 30px BC;letter-spacing:.16em;color:#ff5a60;margin-top:8px}}
-.bar{{left:0;right:0;bottom:0;height:120px;background:#fff;display:flex;align-items:center;justify-content:center;gap:34px;color:#0b0405;font:900 52px/1 BC;letter-spacing:.05em}}
+.bar{{left:0;right:0;bottom:0;height:120px;background:#fff;display:flex;align-items:center;justify-content:center;gap:34px;padding-right:110px;color:#0b0405;font:900 52px/1 BC;letter-spacing:.05em}}
 .bar b{{background:#e3141d;color:#fff;padding:10px 20px 6px;transform:skewX(-10deg);display:inline-block;font-weight:900}}
 .redl{{left:0;right:0;bottom:120px;height:8px;background:#e3141d}}
-.sb{{right:24px;bottom:22px;width:78px;filter:invert(1);opacity:.8}}
+.sb{{right:26px;bottom:26px;width:108px;filter:invert(1)}}
 """
 body1=('<div class="a bg"></div><img class="a ven" src="venue_c_x4.png"><div class="a tint"></div>'+beams+bricks(br)+noise(W,H,.12,'overlay')+
  '<img class="a lg" src="logo.png"><div class="a kick">DATES FOR YOUR DIARY</div><div class="a t1">RUMBLE WRESTLING AT</div><div class="a t2">ADDLESTONE</div><div class="a t3">THE CENTRE</div>'+cards+
@@ -63,7 +63,7 @@ css2=f""".bg{{inset:0;background:#ebe3cf}}
 .hand{{font:46px MK;color:{K};white-space:nowrap}}
 .lbl{{background:{K};color:#f5f1e6;font:900 40px BC;letter-spacing:.1em;padding:8px 20px 4px}}
 .foot{{left:-20px;top:930px;width:1480px;height:170px;background:{K};transform:rotate(-1deg)}}
-.sb{{right:34px;top:1000px;width:96px}}
+.sb{{right:34px;top:992px;width:112px}}
 """
 body2=('<div class="a bg"></div>'+noise(W,H,.45)+f'<div class="a blk" style="clip-path:{torn(560,330,14,50)}"></div><img class="a lg" src="logo.png">'
  '<div class="a tape" style="left:20px;top:250px;transform:rotate(-20deg)"></div>'
