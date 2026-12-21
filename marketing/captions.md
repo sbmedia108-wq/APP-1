@@ -1,60 +1,87 @@
-# Stage Two Trading: ready-to-post captions
+# Stage Two Trading: voice and captions
 
-Swap anything in [brackets] before posting. Keep the hashtags to 5–10 per post. More than that tends to look spammy.
+## The voice in one line
+**Your mate who knows cards, never rips you off, and gets a bit too excited about holos.**
+
+**Tagline:** *Evolve your collection.* (Stage Two is the top evolution stage, so lean into it.)
+
+| We are | We aren't |
+|---|---|
+| Cheeky, warm, a bit nerdy | Salesy or shouty ("BEST PRICES!!!") |
+| Honest about condition and prices | Hype that oversells a card |
+| Fluent in collector talk: pulls, chase cards, binders, slabs, "crispy" | Using official logos, character art or names in our graphics |
+| Friendly to kids and first-timers | Gatekeepy or snobby about "real collectors" |
+
+**Words and phrases we use:** evolve, level up, chase, crispy, binder, pull, glow-up, "no judgement, just offers", "dig for gold", "the damage" (for prices), "fully evolved".
+
+**Emojis:** keep to a small set and use 1–3 a post: ✨ 🔁 👀 🔥 💳 🃏
 
 ---
 
-## 1. Teaser (post 3–7 days before): `ig-post-1-see-you-at-the-show.png`
+## 1. Teaser (3–7 days before): `ig-post-1-see-you-at-the-show.png`
 
-> We're bringing the binders 👀
+> Binders packed. Sleeves on. Willpower… questionable. 👀
 >
-> Stage Two Trading will be at **[EVENT NAME]** on **[DAY, DATE]**, table **[#]**.
-> Singles, graded slabs, sealed product and a bargain bulk bin. And yes, we buy and trade too.
+> Stage Two Trading is levelling up to **[EVENT NAME]** on **[DAY, DATE]**, table **[#]**.
+> Crispy slabs, chase cards, sealed stuff and a bulk bin that's honestly a bit dangerous.
 >
-> Come say hi 👋
+> Bring your wishlist. We'll bring the shiny. ✨
 >
 > #pokemontcg #pokemoncards #cardshow #pokemoncollector #tcg #[yourtown]cardshow
 
-## 2. What we do (post the day before): `ig-post-2-buy-sell-trade.png`
+## 2. How it works (day before): `ig-post-2-buy-sell-trade.png`
 
-> Buy. Sell. Trade. 🔁
+> Three ways to evolve your collection tomorrow 🔁
 >
-> Got a binder of cards you don't use? Bring it to **[EVENT NAME]** tomorrow. We'll make you an offer or help you trade up for the card you actually want.
+> **Buy:** that binder gathering dust under your bed? We want to see it.
+> **Sell:** chase cards, slabs, sealed and a £1 bulk bin for the treasure hunters.
+> **Trade:** got doubles? Swap up for the card you've been hunting since forever.
 >
-> Card and cash accepted 💳
+> No judgement, just offers. Card and cash 💳
 >
 > #pokemontcg #pokemontrade #cardshow #pokemoncards #tcgcommunity
 
-## 3. Guess the price (engagement post, any time): `ig-post-3-guess-the-price.png`
+## 3. Guess the price (any time, works as a carousel): `ig-post-3-guess-the-price.png`
 
-Post it as a carousel: slide 1 is this graphic, slide 2 a close-up photo of the card. Reveal the answer in your stories 24 hours later.
-
-> Guess the price 🤔💰
+> Guess the price 🤔
 >
-> Drop your guess in the comments. Closest guess gets a shout-out (and maybe a pack 👀). Answer in our stories tomorrow.
+> Swipe for the card. Closest guess in the comments wins eternal glory (and maybe a pack 👀).
+> Wrong answers welcome too, we need the laughs.
+>
+> Answer in our stories tomorrow.
 >
 > #pokemontcg #guesstheprice #pokemoncards #pokemoncollector
 
 ## 4. Story, morning of the show: `ig-story-we-are-set-up.png`
+Write the table number in with Instagram's text tool, then add a location sticker for the venue.
+> Lights on. Sleeves on. Doors open at [time]. Come say hi 👋
 
-Write the table number in with Instagram's text tool before posting. Add a **location sticker** for the venue and a **countdown** or **link** sticker.
-
-> We're set up! Table [#] 🙌 Come find us.
+## 5. Card show bingo story (post on the day): `ig-story-card-show-bingo.png`
+Add the "Add Yours" sticker so people can repost it with their own crosses.
+> Screenshot it, play it, tag us. Get a line and show us at the table for a little something 🎁
 
 ---
 
-## Same-day stories (film these on the day)
-1. Setup timelapse: "Setting up 🛠️"
-2. Slow pan of the finished table: "Doors open at [time]"
-3. Best card on the table: "Who's taking this home? 👀"
-4. A deal or trade (with permission): "Trade of the day 🔁"
-5. End of day: "Thank you [EVENT NAME]! See you next time ❤️"
+## Same-day story lines (film and post as you go)
+1. Setup timelapse: "From empty table to fully evolved in 60 seconds ⚡"
+2. Table pan: "Doors open at [time]. Your wallet has been warned."
+3. Best card: "Who's taking this home? 👀 Table [#]."
+4. A trade (with permission): "Trade of the day 🔁 Both sides happy, as it should be."
+5. Bulk bin find: "Someone just found THIS in the £1 bin. Dig for gold, people."
+6. Close: "That's a wrap, [EVENT NAME]! Thanks for every trade, chat and 'I had this as a kid!' ❤️"
 
-## Recap reel (post that evening)
-> What a day at **[EVENT NAME]** 🔥 Thank you to everyone who stopped by, bought, sold and traded with us.
-> Next show: **[DATE/EVENT]**. Follow so you don't miss it.
+## Recap reel (that evening)
+> A day of pulls, trades and at least six "is this one rare?"s 🔥
+>
+> Huge thanks to everyone who came to the table at **[EVENT NAME]**. Next stop: **[DATE/EVENT]**.
+> Follow so you don't miss the next glow-up ✨
 >
 > #pokemontcg #cardshow #vendorlife #pokemoncards #cardshowvlog
+
+## Bio ideas (pick one)
+- `Evolve your collection ✨ Pokémon TCG · Buy · Sell · Trade · Catch us at [area] card shows`
+- `Crispy slabs, fair trades, dangerous bulk bins 🃏 UK card show vendor`
+- `Your binder's glow-up starts here 🔁 Buy · Sell · Trade`
 
 ---
 
@@ -64,5 +91,5 @@ Write the table number in with Instagram's text tool before posting. Add a **loc
 | `banner-6x2ft.pdf` | 6 × 2 ft vinyl, with eyelets | Ask the printer to add bleed if they need it |
 | `business-card-front.pdf` + `business-card-back.pdf` | 85 × 55 mm | Matt or soft-touch finish suits the dark design |
 | `sticker-round-60mm.pdf` | 60 mm circle | Ask for a "kiss-cut round" or "die-cut circle" |
-| `sign-a4-we-buy-and-trade.pdf` | A4 | Put it in a clear acrylic stand on the table |
-| `sign-a4-price-board.pdf` | A4 | Change the binder colours and prices to match Harry's setup |
+| `sign-a4-we-buy-and-trade.pdf` | A4 | "Got doubles?" sign. Put it in a clear acrylic stand. |
+| `sign-a4-price-board.pdf` | A4 | "The damage" price board. Change the binder colours and prices to match Harry's setup. |
