@@ -92,14 +92,14 @@ function hero(t){const tilt=IO(t,5.5,2.1);
 let LG,LR;function logo(img,x,y,w,t,a,b){const k=IO(t,a,1.3),o=b?IO(t,b,.6):0;if(k<=0||o>=1)return;const h=w*img.height/img.width;c.save();c.globalAlpha*=(1-o);c.beginPath();c.rect(x,y-50,w*k,h+100);c.clip();c.imageSmoothingQuality='high';c.drawImage(img,x,y-o*40,w,h);c.restore()}
 // ---- scenes
 function s1(t){eclipse(BX,520,mix(400,412,cl(t/6)),P(t,0,1.6),IO(t,.1,3.4));if(t<7)hero(t);
- const e=5.35;rise('Every great building',X,430,84,t,.7,e);rise('starts with',X,528,84,t,.82,e+.04);rise('a clear plan',X,626,84,t,2.35,e+.08,{col:VD});rise('and a clear cost.',X,724,84,t,3.55,e+.12,{col:VD})}
-const SV=[['Quantity surveying',['Independent cost advice and bills of quantities,','from feasibility to final account.'],11.2],['Project management',['Delivered on time, on budget','and to the required quality.'],12.9],['Development management',['Strategy for developers and investors,','from site acquisition to completion.'],14.4],['Contract administration',["Employer's agent services across JCT, NEC",'and bespoke contract forms.'],15.9],['Facilities management',['Planned and reactive maintenance','across the life of your building.'],17.8]];
+ const e=5.35;rise('Every great building',X,430,84,t,.7,e);rise('starts with',X,528,84,t,.82,e+.04);rise('a clear plan',X,626,84,t,2.35,e+.08,{col:VD});rise('and a clear cost.',X,724,84,t,3.75,e+.12,{col:VD})}
+const SV=[['Quantity surveying',['Independent cost advice and bills of quantities,','from feasibility to final account.'],11.2],['Project management',['Delivered on time, on budget','and to the required quality.'],12.72],['Development management',['Strategy for developers and investors,','from site acquisition to completion.'],14.22],['Contract administration',["Employer's agent services across JCT, NEC",'and bespoke contract forms.'],15.82],['Facilities management',['Planned and reactive maintenance','across the life of your building.'],17.8]];
 function s23(t){hero(t);const e=10.45;
  logo(LG,X-12,330,800,t,6.2,e);
  rise('Specialist consultants',X,645,38,t,7.7,e+.1,{font:IN(38),col:T.sub,ls:-.4});rise('for the built environment, across the UK.',X,695,38,t,7.82,e+.13,{font:IN(38),col:T.sub,ls:-.4});
  const o=IO(t,19.95,.8);let w=SV.map((s,i)=>cl(IO(t,s[2]-.25,.75)-(i<4?IO(t,SV[i+1][2]-.25,.75):0)));let y=275;
  SV.forEach((s,i)=>{if(i)y+=24*w[i];const a=P(t,10.95+i*.07,.9);A(a*(1-o),()=>{const yy=y+(1-a)*40-o*30,z=mix(40,58,w[i]);c.fillStyle=V;c.fillRect(X,yy-z*.72,5*w[i],(z*.8+98)*w[i]);txt(s[0],X+30*w[i],yy,SG(z),lerpC('#7b8992',T.ink,w[i]),'left',-z*.02);A(cl(w[i]*2-1),()=>s[1].forEach((l,j)=>txt(l,X+30,yy+52+j*40,IN(29),T.sub)))});y+=mix(76,190,w[i])})}
-const ST=[['Feasibility',['Cost advice','and viability']],['Design',['Cost planning and','value engineering']],['Tender',['Bills of quantities','and procurement']],['Construction',['Valuations and','cost reporting']],['Final account',['Cost advice','through to close']]],SX=[250,605,960,1315,1670],TT=[20.75,22.1,23.2,24.35,25.5];
+const ST=[['Feasibility',['Cost advice','and viability']],['Design',['Cost planning and','value engineering']],['Tender',['Bills of quantities','and procurement']],['Construction',['Valuations and','cost reporting']],['Final account',['Cost advice','through to close']]],SX=[250,605,960,1315,1670],TT=[20.75,22.1,22.9,23.85,24.85];
 function s4(t){const go=IO(t,20.0,1.5),base=665;
  // hero tower dismantles and travels to the first station
  const at=(i,s=37)=>setCam(SX[i],base,s,.7+(t-20)*.012,.5);
@@ -111,16 +111,16 @@ function s4(t){const go=IO(t,20.0,1.5),base=665;
   if(i==1){wire(k,P(t,TT[1]+.2,1.3),V,2);floorLines(P(t,TT[1]+.5,1.2),1)}
   if(i==2){MASS.forEach((m,j)=>{const h=m.n*FH*P(t,TT[2]+.1*j,1.2);shadow(...m.f,h);box(m.f[0],m.f[1],0,m.f[2],m.f[3],h,'#fff8ea','#f3d9a6','#dfb668')})}
   if(i==3){craneBack(-1.2,-2.05,7,k);tower(5.6*P(t,TT[3],1.7,io));craneTop(-1.2,-2.05,7,cl(k*2-1),.25-.6*IO(t,TT[3]+.6,4),1)}
-  if(i==4){tower(9*P(t,TT[4],1.6,io),{lit:q=>cl((t-26.6)*1.1-q*.1)});[[-1.4,3.1],[.6,3.1],[2.6,3.1]].forEach((p,j)=>tree(...p,P(t,26+j*.12,.9)))}}
+  if(i==4){tower(9*P(t,TT[4],1.6,io),{lit:q=>cl((t-26.0)*1.1-q*.1)});[[-1.4,3.1],[.6,3.1],[2.6,3.1]].forEach((p,j)=>tree(...p,P(t,26+j*.12,.9)))}}
   const d=P(t,TT[i],.6);c.fillStyle=i<=0||d>0?V:'#d3dade';A(go,()=>{c.fillStyle=T.bg;c.beginPath();c.arc(SX[i],y0,17,0,7);c.fill();c.strokeStyle=d>0?V:'#c5ced3';c.lineWidth=4;c.stroke();c.fillStyle=V;c.beginPath();c.arc(SX[i],y0,9*d,0,7);c.fill()});
   rise(ST[i][0],SX[i],885,40,t,TT[i],0,{al:'center'});ST[i][1].forEach((l,j)=>rise(l,SX[i],932+j*36,27,t,TT[i]+.12+j*.06,0,{font:IN(27),col:T.sub,al:'center',ls:0}))}
  if(t<21.2){const b=9*(1-IO(t,19.95,1.0));setCam(mix(BX,SX[0],go),mix(815,base,go),mix(92,37,go),mix(.79,.7,go),.5);if(b>.05)tower(b,{lit:i=>1})}
- rise('From first idea to final account,',W/2,165,68,t,20.7,0,{al:'center'});rise('your costs stay under control.',W/2,250,68,t,27.0,0,{al:'center',col:VT})}
+ rise('From first idea to final account,',W/2,165,68,t,20.7,0,{al:'center'});rise('your costs stay under control.',W/2,250,68,t,26.15,0,{al:'center',col:VT})}
 function gable(x0,y0,z,x1,y1,h,roof,rx){const ym=(y0+y1)/2,o=.08;poly([pr(x1,y0,z),pr(x1,y1,z),pr(x1,ym,z+h)],T.sx,T.sx);poly([pr(x0-o,ym,z+h),pr(x1+o,ym,z+h),pr(x1+o,y1+o,z-.04),pr(x0-o,y1+o,z-.04)],roof,roof);poly([pr(x0-o,ym,z+h),pr(x1+o,ym,z+h),pr(x1+o,y0-o,z-.04),pr(x0-o,y0-o,z-.04)].slice(0,0).length?[]:[pr(x1+o,ym,z+h),pr(x1+o,y1+o,z-.04),pr(x1+o,y1+o,z-.12),pr(x1+o,ym,z+h-.09)],rx,rx)}
 function win(f,u0,z0,u1,z1,p,col='#435a68'){const q=(u,z)=>f?pr(p,u,z):pr(u,p,z);poly([q(u0,z0),q(u1,z0),q(u1,z1),q(u0,z1)],col)}
 function house(x,y,k){if(k<=0)return;const e=out(cl(k)),h=1.15*e;shadow(x,y,x+1.5,y+1.6,1.7*e);box(x,y,0,x+1.5,y+1.6,h);gable(x,y,h,x+1.5,y+1.6,.8*e,'#e8a02a','#b87510');if(k>.35)A(cl((k-.35)*3),()=>{win(0,x+.18,.62,x+.55,.95,y+1.6);win(0,x+.95,.62,x+1.32,.95,y+1.6,WARM);win(0,x+.6,0,x+.9,.52,y+1.6,V);win(1,y+.3,.5,y+.7,.9,x+1.5,'#2c3f4b');win(1,y+.95,.5,y+1.35,.9,x+1.5,'#2c3f4b')})}
 function flr(m,n,k,seed,lit=.25){A(cl(k*3),()=>shadow(...m,n*FH*cl(k)));const b=n*io(cl(k));for(let i=0;i<n;i++){const p=cl(b-i);if(p<=0)break;A(cl(p*2.5),()=>{const z=i*FH+(1-out(p))*1.2;floor(m,i,z,lit,seed);if(i+1>=b||i==n-1)cap(m,z+FH)})}}
-const S5=[['Residential',31.65],['Commercial',32.66],['Education',33.51],['Leisure & hospitality',34.54]],S5X=[265,725,1190,1655];
+const S5=[['Residential',31.35],['Commercial',32.25],['Education',33.22],['Leisure & hospitality',34.45]],S5X=[265,725,1190,1655];
 function s5(t){rise('Working across every kind of space.',W/2,190,68,t,30.4,0,{al:'center'});
  S5.forEach(([n,s],i)=>{const k=cl((t-s+.35)/1.5);setCam(S5X[i],650,50,.72+(t-30)*.012,.5);const p=P(t,29.7+i*.1,1.3),q=[[-2.9,-2.5],[2.9,-2.5],[2.9,2.6],[-2.9,2.6]].map(p=>pr(...p,0));A(p,()=>{poly(q,'#e4e9ec');});trace([...q,q[0]],P(t,s-.3,1.2),V,2.5);
  const tr=(a)=>a.forEach((p,j)=>tree(...p,k*1.6-.6-j*.1,1));
@@ -140,12 +140,12 @@ function s6(t){endCam(t);grid(1);const join=IO(t,40.0,.95);
  MASS.forEach(m=>shadow(...m.f,m.n*FH*q[0]));
  // sections bottom to top so upper blocks overlap correctly
  for(let s=0;s<3;s++)A(cl(q[s]*1.8),()=>MASS.forEach((m,j)=>{for(let i=s*3;i<Math.min(m.n,s*3+3);i++){const z=i*FH+of(i);floor(m.f,i,z,.35*join,j);if(i==m.n-1)cap(m.f,z+FH);else if(i%3==2&&join<1)cap(m.f,z+FH-.03)}}));
- rise('One group,',X,235,72,t,37.05,0);rise('from first estimate to finished build.',X,312,52,t,37.9,0,{col:VT});
+ rise('One group,',X,235,72,t,37.05,0);rise('from first estimate to finished build.',X,312,52,t,38.25,0,{col:VT});
  GR.forEach((g,s)=>{const y=[790,640,490][s],k=P(t,g[2],1);rise(g[0],X,y,42,t,g[2],0);rise(g[1],X,y+44,28,t,g[2]+.1,0,{font:IN(28),col:T.sub,ls:0});
   const a=pr(-2.1,s==0?2.7:1.5,(s*3+1.5)*FH+s*.75*(1-join));const lx=850;trace([[lx,y-14],[Math.min(a[0]-60,960),y-14],[a[0]-8,a[1]]],k,V,2);A(k,()=>{c.fillStyle=V;c.beginPath();c.arc(a[0]-8,a[1],6,0,7);c.fill()})})}
 function s7(t){eclipse(BX,470,mix(395,410,cl((t-41)/8)),P(t,41,1),IO(t,41.2,3));endCam(t);grid(1);tower(9,{lit:i=>cl((t-41.5)*1.3-i*.16)});[[-1.5,3.4],[.2,3.4],[1.9,3.4],[3.8,2.2],[3.8,.7]].forEach((p,i)=>tree(...p,P(t,41.8+i*.1,1)));
  logo(LR,X-10,150,640,t,41.9,0);
- rise('Planning a project?',X,470,76,t,42.05,0);rise('Let’s talk.',X,560,76,t,43.0,0,{col:VD});
+ rise('Planning a project?',X,470,76,t,42.05,0);rise('Let’s talk.',X,560,76,t,43.35,0,{col:VD});
  rise('02381 550430',X,700,60,t,43.8,0);rise('contact@eklipseconstructiongroup.com',X,764,32,t,43.95,0,{font:IN(32),ls:0});rise('eklipseconstructiongroup.com',X,814,32,t,44.07,0,{font:IN(32),col:T.sub,ls:0})}
 const ambient=()=>{const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,T===L?'#fcfdfd':'#080d11');g.addColorStop(1,T===L?'#e6eaed':'#101a21');c.fillStyle=g;c.fillRect(0,0,W,H)};
 const layer=(th,f)=>{T=th;ambient();f()};

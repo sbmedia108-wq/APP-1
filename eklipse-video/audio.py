@@ -31,7 +31,7 @@ def whoosh(L,lo,hi):
     n=int(L*SR); F=np.fft.rfft(rng.standard_normal(n)); q=np.fft.rfftfreq(n,1/SR); s=np.fft.irfft(F*np.exp(-((np.log(q+1)-np.log((lo*hi)**.5))/.75)**2),n); return s/abs(s).max()*np.sin(np.linspace(0,np.pi,n))**2
 for t,L,g in [(5.2,1.9,.13),(19.8,1.6,.08),(29.5,1.4,.10),(36.1,1.3,.09),(40.8,1.8,.13)]: add(sfx,whoosh(L,250,1400),t,0,g)
 def tick(m): x=np.arange(int(.5*SR))/SR; return np.sin(2*np.pi*f(m)*x)*np.exp(-x*16)*np.minimum(1,x/.003)
-for i,t in enumerate([11.2,12.9,14.4,15.9,17.8,20.75,22.1,23.2,24.35,25.5,31.65,32.66,33.51,34.54,37.25,38.05,38.85]): add(sfx,tick([86,90,93][i%3]),t,0,.035)
+for i,t in enumerate([11.2,12.72,14.22,15.82,17.8,20.75,22.1,22.9,23.85,24.85,31.35,32.25,33.22,34.45,37.25,38.05,38.85]): add(sfx,tick([86,90,93][i%3]),t,0,.035)
 add(sfx,tick(38)*1.0,40.75,0,.25)
 ir=rng.standard_normal((int(2.4*SR),2))*np.exp(-np.arange(int(2.4*SR))/SR*2.6)[:,None]; ir/=np.sqrt((ir**2).sum(0))
 M=2**int(np.ceil(np.log2(N+len(ir)))); dry=mus+sfx
