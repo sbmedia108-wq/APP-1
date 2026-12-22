@@ -137,6 +137,7 @@ crane(70,1); crane(1850,-1)
 _p=np.asarray(Image.open('skyline.jpg').convert('RGB'),f32)/255; _L=_p@np.array([.3,.59,.11],f32)
 _cl=nd.binary_closing(_L<0.30,structure=np.ones((9,5))); _lab,_=nd.label(_cl); WL=432
 _k=np.unique(_lab[WL-6,:]); _m=nd.binary_fill_holes(np.isin(_lab,_k[_k>0])); _m[WL:]=True
+_m[:,:6]=_m[:,6:7]; _m[:,-6:]=_m[:,-7:-6]   # closing leaves a gap at the photo edges, which showed as a vertical line
 _x2=np.asarray(Image.open('skyline_x2.png').convert('RGB'),f32)/255; _L2=_x2@np.array([.3,.59,.11],f32)
 SC=1.7; OX=960-710*SC; OY=140-58*SC
 def place(arr,src_scale):
