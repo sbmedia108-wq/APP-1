@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Not Tonight</title>
+<meta name="claude:search" content="Not Tonight is a 3D home invasion comedy game with cartoon gore. You play a kid home alone who grabs junk, sets traps and fends off two clumsy burglars across four houses. It has XP, skills, unlockable traps, a customisable kid and touch or keyboard controls.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#18264f">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="bubbles"></div>
+<div id="hud" hidden>
+  <div id="hearts" role="img"></div>
+  <div id="clock"><b id="clockBig"></b><span id="clockSmall"></span><button id="ready" class="mini">Ready, let them in</button></div>
+  <div id="right"><div id="lootLeft"></div><button id="pause" class="round" aria-label="Pause"></button></div>
+  <div id="toast" role="status"></div>
+  <div id="stick"><i></i></div>
+  <div id="tray"></div>
+  <div id="btns"><button id="act" class="act" hidden></button><button id="shoe" class="round big" aria-label="Throw shoe"></button><button id="place" class="round huge" aria-label="Place trap"></button></div>
+</div>
+<div id="flash"></div>
+<main id="screen"></main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
