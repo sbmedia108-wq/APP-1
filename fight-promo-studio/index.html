@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fight promo studio</title>
+<meta name="claude:search" content="A studio app for making wrestling show promo. Pick a show from the 2027 calendar or read an existing poster, add two wrestlers, and it makes match posters, fighter spotlights, show day and winner posts in four sizes, plus an animated video intro cut to music. Dark red and black, with a live preview. Also known as a match graphic maker or fight card generator.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css"></head><body>
+<header><h1>Fight promo studio</h1><p id="saveState" role="status">Opening</p></header>
+<main>
+<section id="stage" aria-label="Preview">
+ <div id="screen"><canvas id="cv" width="960" height="540" role="img" aria-label="Preview of the current design"></canvas><button id="play" class="play" aria-label="Play the video intro"><svg viewBox="0 0 24 24" width="34" height="34"><path id="playIcon" d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button><div id="busy" hidden><b id="busyT"></b><i><u id="busyB"></u></i><button id="busyX" class="ghost">Stop</button></div></div>
+ <div class="row fmts" id="fmts" role="group" aria-label="Size"></div>
+ <div class="thumbs" id="kinds" role="group" aria-label="What to make"></div>
+ <div class="row acts"><button id="saveOne" class="main">Save this image</button><button id="saveAll">Save the full pack</button><button id="saveVid">Save the video</button></div>
+ <p id="note" class="note" role="status"></p>
+</section>
+<section id="side">
+ <nav id="tabs" role="tablist"></nav>
+ <div class="tab" id="t-shows">
+  <div class="drop"><h2>Start from a poster</h2><p>Give it a promoter's poster. It reads the match, date and venue, lifts the wrestlers off, and tells you what it would improve.</p><label class="btn main">Choose a poster<input type="file" id="posterIn" accept="image/*"></label><div id="review" hidden></div></div>
+  <div id="mineBox" hidden><h2>Your matches</h2><ul id="mine" class="list"></ul></div>
+  <h2>Pick a show</h2><div class="row chips" id="cities"></div><ul id="shows" class="list"></ul>
+  <button id="blank" class="wide">Another promotion's show</button>
+ </div>
+ <div class="tab" id="t-fighters" hidden><div id="fA"></div><div id="fB"></div><button id="swap" class="wide">Swap sides</button></div>
+ <div class="tab" id="t-words" hidden><div id="words"></div></div>
+ <div class="tab" id="t-look" hidden>
+  <h2>Style</h2><div class="opts" id="looks"></div>
+  <h2>Theme</h2><div class="opts" id="motifs"></div>
+  <h2>Colour</h2><div class="row sw" id="sw"></div><div class="two"><label>Main colour<input type="color" id="c1" data-k="c1"></label><label>Second colour<input type="color" id="c2" data-k="c2"></label></div><p class="hint">The second colour is used by Red corner, blue corner.</p>
+  <h2>City behind them</h2><div class="opts" id="cityOpts"></div><label class="btn">Use my own city photo<input type="file" id="cityIn" accept="image/*"></label><p class="hint">Works best with clear sky above the buildings. It becomes a dark silhouette.</p>
+  <h2>Title lettering</h2><div class="opts" id="tst"></div>
+  <h2>Logos and extras</h2><label class="btn">Add the promotion's logo<input type="file" id="logoIn" accept="image/*"></label><button id="logoX" hidden>Remove that logo</button>
+  <label class="tick"><input type="checkbox" id="sb" data-k="sb">SB Media logo</label><label class="tick"><input type="checkbox" id="wire" data-k="wire">Barbed wire across the top</label>
+ </div>
+ <div class="tab" id="t-music" hidden>
+  <h2>Music</h2><div class="opts" id="mus"></div><label class="btn main">Add a track<input type="file" id="trackIn" accept="audio/*,.m4a,.mp3,.wav"></label>
+  <div id="trk" hidden><p id="trkName"></p><canvas id="wave" width="640" height="90" role="img" aria-label="Track waveform with the part used in the video"></canvas><label>Where the video starts<input type="range" id="start" min="0" max="100" step="1"></label><div class="row"><button id="useEnd">End on the final hit</button><button id="useTop">Start from the top</button></div><div class="two"><label>Speed, BPM<input type="number" id="bpm" min="60" max="180" step="0.01" inputmode="decimal"></label><span></span></div></div>
+  <p class="hint">The track stays on this device. Check you have permission before you post anyone's music.</p>
+  <h2>Effects</h2><label>Impact sounds<input type="range" id="fx" data-k="fx" min="0" max="1" step="0.02"></label><label class="tick"><input type="checkbox" id="soft" data-k="soft">Softer flashes</label>
+  <label>Video smoothness<select id="fps"><option value="30">30 frames a second, quicker to save</option><option value="60">60 frames a second, smoothest</option></select></label>
+ </div>
+ <div class="tab" id="t-post" hidden>
+  <h2>Captions</h2><p>Written from this match's details. Check them before you post.</p><button id="cap" class="main">Write the captions</button><div id="capOut" class="outs"></div>
+  <h2>Message to the promoter</h2><p>A short note to send with the designs, signed Sam, SB Media.</p><button id="msg" class="main">Write the message</button><div id="msgOut" class="outs"></div>
+ </div>
+</section></main>
+<dialog id="ed"><h2 id="edT">Touch up</h2><div class="opts" id="edM"></div><div id="edW"><canvas id="edC"></canvas></div><label id="edSL">Brush size<input type="range" id="edS" min="6" max="160" value="50"></label><p class="hint" id="edH"></p><div class="row"><button id="edU">Undo</button><button id="edX">Cancel</button><button id="edOK" class="main">Done</button></div></dialog>
+<script src="engine.js"></script><script src="shows.js"></script><script src="audio.js"></script><script src="cutout.js"></script><script src="export.js"></script><script src="app.js"></script>
+</body></html>
