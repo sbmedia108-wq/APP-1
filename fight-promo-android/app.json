@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Fight Promo Studio",
+    "slug": "fight-promo-studio",
+    "version": "1.0.0",
+    "platforms": [
+      "android"
+    ],
+    "android": {
+      "package": "uk.sbmedia.fightpromo"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "737968f1-b278-4405-ada4-de2de94215cf"
+      }
+    }
+  }
+}

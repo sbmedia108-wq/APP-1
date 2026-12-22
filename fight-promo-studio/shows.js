@@ -26,7 +26,7 @@ function projectFor(s){ // a new project, filled in from a show (or empty for an
   const x=s?s.x:{},m=x.motif||'grit',C=s?COLOURS[s.city]:['#e3121d','#2356d8'];
   const p={v:1,showId:s?s.id:'',showName:s?s.name:'',promo:s?'revpro':'other',top:x.top||(s?'Pro Wrestling At Its Best':''),title:x.title||(s?s.name:'Your show title'),kick:x.kick||'',type:'',date:s?longDate(s.date):'',iso:s?s.date:'',venue:s?s.venue:'',web:s?'revolutionprowrestling.com':'',web2:s?'www.revproondemand.com':'',
    card1:draw.MOTIF[m].cards[0],card2:draw.MOTIF[m].cards[1],day:s?'This '+new Date(s.date+'T12:00').toLocaleDateString('en-GB',{weekday:'long'}):'Tonight',win:0,a:blankFighter(x.a),b:blankFighter(x.b),
-   look:'city',c1:x.c1||C[0],c2:x.c2||C[1],motif:m,city:s?s.city:'City',cityImg:'',tstyle:x.tstyle||'block',logoImg:'',sb:true,wire:true,soft:false,music:'built',bpm:99,start:0,fx:.42};
+   look:'city',c1:x.c1||C[0],c2:x.c2||C[1],motif:m,city:s?s.city:'City',cityImg:'',bgImg:'',bgMode:'mood',styleId:'',tstyle:x.tstyle||'block',logoImg:'',sb:true,wire:true,soft:false,music:'built',bpm:99,start:0,fx:.42};
   if(x.demo){Object.assign(p.a,{img:'jj',s:1.03,x:0,y:.012});Object.assign(p.b,{img:'sha',s:1,x:0,y:.005})}
   return p}
 const FONTS=['900 40px BC','600 40px BC','40px KS','40px Anton','40px Marker','40px Elite'];

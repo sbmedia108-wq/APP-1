@@ -1,0 +1,8 @@
+android/app/src/main/assets/www/
+android/.gradle/
+android/local.properties
+build/
+node_modules/
+*.jks
+*.keystore
+credentials.json

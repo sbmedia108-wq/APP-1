@@ -3,7 +3,7 @@
 <title>Fight promo studio</title>
 <meta name="claude:search" content="A studio app for making wrestling show promo. Pick a show from the 2027 calendar or read an existing poster, add two wrestlers, and it makes match posters, fighter spotlights, show day and winner posts in four sizes, plus an animated video intro cut to music. Dark red and black, with a live preview. Also known as a match graphic maker or fight card generator.">
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css"></head><body>
-<header><h1>Fight promo studio</h1><p id="saveState" role="status">Opening</p></header>
+<header><h1>Fight promo studio</h1><div class="hr"><button id="install" hidden></button><p id="saveState" role="status">Opening</p></div></header>
 <main>
 <section id="stage" aria-label="Preview">
  <div id="screen"><canvas id="cv" width="960" height="540" role="img" aria-label="Preview of the current design"></canvas><button id="play" class="play" aria-label="Play the video intro"><svg viewBox="0 0 24 24" width="34" height="34"><path id="playIcon" d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button><div id="busy" hidden><b id="busyT"></b><i><u id="busyB"></u></i><button id="busyX" class="ghost">Stop</button></div></div>
@@ -15,7 +15,7 @@
 <section id="side">
  <nav id="tabs" role="tablist"></nav>
  <div class="tab" id="t-shows">
-  <div class="drop"><h2>Start from a poster</h2><p>Give it a promoter's poster. It reads the match, date and venue, lifts the wrestlers off, and tells you what it would improve.</p><label class="btn main">Choose a poster<input type="file" id="posterIn" accept="image/*"></label><div id="review" hidden></div></div>
+  <div class="drop"><h2>Start from a poster</h2><p id="posterHelp">Give it a promoter's poster. It reads the match, date and venue, lifts the wrestlers off, and tells you what it would improve.</p><label class="btn main">Choose a poster<input type="file" id="posterIn" accept="image/*"></label><div id="review" hidden></div></div>
   <div id="mineBox" hidden><h2>Your matches</h2><ul id="mine" class="list"></ul></div>
   <h2>Pick a show</h2><div class="row chips" id="cities"></div><ul id="shows" class="list"></ul>
   <button id="blank" class="wide">Another promotion's show</button>
@@ -23,10 +23,13 @@
  <div class="tab" id="t-fighters" hidden><div id="fA"></div><div id="fB"></div><button id="swap" class="wide">Swap sides</button></div>
  <div class="tab" id="t-words" hidden><div id="words"></div></div>
  <div class="tab" id="t-look" hidden>
+  <h2>The promoter's styles</h2><p>Add posters they've already used for a city. The app picks up the colours and feel, and uses them each time you choose a show there.</p>
+  <label class="btn main">Add their posters<input type="file" id="styleIn" accept="image/*" multiple></label><div id="styles"></div>
   <h2>Style</h2><div class="opts" id="looks"></div>
   <h2>Theme</h2><div class="opts" id="motifs"></div>
   <h2>Colour</h2><div class="row sw" id="sw"></div><div class="two"><label>Main colour<input type="color" id="c1" data-k="c1"></label><label>Second colour<input type="color" id="c2" data-k="c2"></label></div><p class="hint">The second colour is used by Red corner, blue corner.</p>
   <h2>City behind them</h2><div class="opts" id="cityOpts"></div><label class="btn">Use my own city photo<input type="file" id="cityIn" accept="image/*"></label><p class="hint">Works best with clear sky above the buildings. It becomes a dark silhouette.</p>
+  <h2>Their artwork in the background</h2><label class="btn">Choose a background<input type="file" id="bgIn" accept="image/*"></label><p class="hint">Use a picture with no wrestlers or words on it to show it in full.</p><div id="bgBox" hidden><div class="opts" id="bgM"></div></div>
   <h2>Title lettering</h2><div class="opts" id="tst"></div>
   <h2>Logos and extras</h2><label class="btn">Add the promotion's logo<input type="file" id="logoIn" accept="image/*"></label><button id="logoX" hidden>Remove that logo</button>
   <label class="tick"><input type="checkbox" id="sb" data-k="sb">SB Media logo</label><label class="tick"><input type="checkbox" id="wire" data-k="wire">Barbed wire across the top</label>
