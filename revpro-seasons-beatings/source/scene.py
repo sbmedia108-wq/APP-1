@@ -133,8 +133,25 @@ def crane(x0,d):
     Ln((x0-d*200,290),(x0-d*200,360),2); Rr(x0-d*200-18,360,x0-d*200+18,380)   # hanging spreader
     cd_.ellipse([(ap[0]-5)*SS,(ap[1]-12)*SS,(ap[0]+5)*SS,(ap[1]-2)*SS],fill=255)  # warning light
 crane(70,1); crane(1850,-1)
-sk=np.asarray(sk.resize((W,H),Image.LANCZOS),f32)/255
-wl=np.asarray(wl.resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(.6)),f32)/255*sk
+# real Southampton skyline (photo) as the silhouette, its lit windows as the lights
+_p=np.asarray(Image.open('skyline.jpg').convert('RGB'),f32)/255; _L=_p@np.array([.3,.59,.11],f32)
+_cl=nd.binary_closing(_L<0.30,structure=np.ones((9,5))); _lab,_=nd.label(_cl); WL=432
+_k=np.unique(_lab[WL-6,:]); _m=nd.binary_fill_holes(np.isin(_lab,_k[_k>0])); _m[WL:]=True
+_x2=np.asarray(Image.open('skyline_x2.png').convert('RGB'),f32)/255; _L2=_x2@np.array([.3,.59,.11],f32)
+SC=1.7; OX=960-710*SC; OY=140-58*SC
+def place(arr,src_scale):
+    im=Image.fromarray((np.clip(arr,0,1)*255).astype(np.uint8))
+    im=im.resize((round(1200*SC),round(800*SC)),Image.LANCZOS); a_=np.asarray(im,f32)/255; ph,pw=a_.shape
+    cols=np.arange(W)-round(OX); cols=np.clip(np.where(cols>=pw,2*pw-1-cols,cols),0,pw-1)
+    rows=np.clip(np.arange(H)-round(OY),0,ph-1); out=a_[rows][:,cols]
+    out[:max(0,round(OY))]=out[max(0,round(OY))]*0 if src_scale else out[:max(0,round(OY))]
+    return out
+sk=place(_m.astype(f32),1)
+_M2=np.asarray(Image.fromarray((_m*255).astype(np.uint8)).resize(_L2.shape[::-1],Image.LANCZOS),f32)/255
+_lw=np.clip((_L2-.22)*2.4,0,1)*_M2
+_rows=np.arange(_L2.shape[0])[:,None]; _lw=_lw*np.where(_rows>WL*2,.35,1)
+wl=place(_lw,1)
+wl=np.asarray(Image.fromarray((wl*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.6)),f32)/255*sk
 skc=T['bot']*1.4+T['glow']*.05
 bg=bg*(1-sk[...,None]*.88)+skc*(sk[...,None]*.88)
 top_edge=np.clip(sk-np.roll(sk,6,0),0,1)
