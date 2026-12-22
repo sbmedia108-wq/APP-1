@@ -2,7 +2,7 @@
 import numpy as np
 from scipy.signal import butter,sosfilt
 from scipy.io import wavfile
-sr=48000;D=12;n=sr*D;rng=np.random.default_rng(3);mix=np.zeros((n,2));B=.66
+sr=48000;D=13.4;n=int(sr*D);rng=np.random.default_rng(3);mix=np.zeros((n,2));B=.66
 def put(x,t,g=1,pan=0):
     i=int(t*sr); x=x[:max(0,n-i)]; mix[i:i+len(x),0]+=x*g*(1-max(0,pan)); mix[i:i+len(x),1]+=x*g*(1+min(0,pan))
 T=lambda d:np.arange(int(sr*d))/sr
@@ -24,27 +24,17 @@ def glass():
         a=int(rng.uniform(0,.55)*sr);tt=T(.35);x[a:a+len(tt)]+=(np.sin(2*np.pi*rng.uniform(2600,8800)*tt)*np.exp(-tt*rng.uniform(14,40))*.13)[:len(x)-a]
     return x
 def sleigh(): t=T(.16);return sum(np.sin(2*np.pi*f*t) for f in(5210,6130,7420,8350))*.08*np.exp(-t*26)+filt(nz(.16),'high',6000)*np.exp(-t*32)*.16
-Bb,A,G=932.33,880.,783.99
-for b in range(17):                                   # ostinato, 3/4 bar = .66s
-    t0=.33+b*B
-    if t0>11.2:break
-    for o,f in[(0,Bb),(B/3,A),(B/2,Bb),(B*2/3,G)]:
-        put(bell(f),t0+o,.17,.25*(-1)**b); put(bell(f/2),t0+o,.08)
-    for k in range(6):put(sleigh(),t0+k*B/6,.55 if k%2==0 else .3,-.3)
-root=[98.0,87.31,77.78,73.42]
-for b in range(14):
-    t0=1.98+b*B
-    if t0>10.6:break
-    r=root[b%4]/1; put(gtr(r/1,B*.47),t0,.11); put(gtr(r,B*.16),t0+B/2,.1); put(gtr(r,B*.3),t0+B*2/3,.1)
-    put(kick(),t0,.55); put(kick(),t0+B/2,.35); put(snare(),t0+B*2/3,.42)
-put(gtr(98,1.5)*np.exp(-T(1.5)*1.6),11.22-.0,.13);put(bell(G,.7),11.22,.2)
-C=dict(card1=.33,card2=1.155,city=1.98,jj=2.64,sha=3.96,face=5.28,vs=5.94,title=6.6)
-for k,g in dict(card1=.6,card2=.75,city=.7,jj=.8,sha=.8,face=.6,vs=1.1,title=.85).items():
-    put(boom(),C[k],g*.75)
-    if k in('jj','sha','face','vs','title'):put(whoosh(),C[k]-.45,.4,{'jj':-.6,'sha':.6}.get(k,0))
-put(glass(),C['vs'],.75);put(glass(),C['card2'],.35);put(whoosh(.35),7.25,.18)
-mix[int(5.72*sr):int(5.93*sr)]*=.25                      # breath before the VS smash
-e=np.ones(n);k=int(.5*sr);e[-k:]=np.linspace(1,0,k);mix*=e[:,None]
-mix=np.tanh(mix*1.15);mix*=.89/np.abs(mix).max()
-wavfile.write('score.wav',sr,(mix*32767).astype(np.int16))
-print('rms per s',[round(float(20*np.log10(np.sqrt((mix[i*sr:(i+1)*sr]**2).mean()))),1) for i in range(D)])
+# Impact FX laid under Rev Pro's own intro music
+BT=60/99;bt=lambda k:.12+k*BT
+H=dict(card1=bt(0),card2=bt(2),city=bt(4),jj=bt(6),sha=bt(8),face=bt(10),vs=bt(12),title=bt(14),bars=bt(15))
+for k,g in dict(card1=.5,card2=.6,city=.6,jj=.7,sha=.7,face=.55,vs=1.1,title=.6,bars=1.).items():
+    put(boom(),H[k],g)
+    if k in('jj','sha','face','vs'):put(whoosh(),H[k]-.45,.5,{'jj':-.6,'sha':.6}.get(k,0))
+put(glass(),H['vs'],.8);put(glass(),H['card2'],.4);put(glass(),H['bars'],.25)
+_,x=wavfile.read('intro.wav');s0=int((87.443-.12)*sr);mu=x[s0:s0+n]/32768.
+k=int(.03*sr);mu[:k]*=np.linspace(0,1,k)[:,None]
+mu/=np.abs(mu).max();fx=mix/np.abs(mix).max()
+db=lambda v:20*np.log10(np.sqrt((v**2).mean()))
+print('music rms %.1f fx rms %.1f'%(db(mu),db(fx*.42)))
+o=mu*.8+fx*.42;e=np.ones(n);k=int(.4*sr);e[-k:]=np.linspace(1,0,k)
+o=np.tanh(o*e[:,None]*1.05)*.93;wavfile.write('score.wav',sr,(o*32767).astype(np.int16))
