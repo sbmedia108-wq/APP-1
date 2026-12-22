@@ -501,6 +501,26 @@ If you're giving it a go, three things help:
 
 Know someone doing their first online Christmas shop? Share this with them.""", "", ONS2020)
 
+post("2026-12-22", "Tue", "LinkedIn", "08:00", "Behind the build: make the real way easy", "2026-12-22-wheres-my-parcel.png", """
+This is the week for "where's my parcel?"
+
+For a lot of people, tracking a delivery means finding their way round an app they've barely opened. So they wait for a text instead. And this time of year, the text that arrives is often a scam: a parcel held, a small fee, a link.
+
+Ask Mavis has a guide that does the boring bit plainly. Open the shop's own app, find your orders, touch track. It also says, in plain words, that a text asking for a delivery fee is usually a scam.
+
+The best scam protection isn't always a warning. Sometimes it's making the real way easy enough that people use it.
+
+Ask Mavis is a free app for people who find tech hard. Coming to Android in January.""",
+     "#ScamAwareness #DigitalInclusion #Christmas #AgeingWell")
+post("2026-12-22", "Tue", "Facebook", "18:30", "Christmas: where's my parcel?", "2026-12-22-wheres-my-parcel.png", """
+Waiting on a Christmas parcel? Check where it is in the shop's own app or website.
+
+Sign in, touch "Your orders" or "My orders", then "Track package" or "Track delivery". It shows where it is and when it should arrive.
+
+If a text says your parcel is held until you pay a small fee, don't tap the link. It's usually a scam. You can forward scam texts to 7726 for free.
+
+Share this with someone waiting on a delivery this week.""")
+
 # ---------------- write ----------------
 P.sort(key=lambda p: (p[0], p[3]))  # posting order: date, then time
 def cell(t):

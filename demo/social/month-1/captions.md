@@ -740,7 +740,25 @@ Then Christmas Day is for using it, not setting it up. Share with anyone wrappin
 
 ---
 
-## 47. Tue 2026-12-22, 11:00 · Facebook · Scam Watch: gift cards
+## 47. Tue 2026-12-22, 08:00 · LinkedIn · Behind the build: make the real way easy
+
+Image: `posts/2026-12-22-wheres-my-parcel.png`
+
+This is the week for "where's my parcel?"
+
+For a lot of people, tracking a delivery means finding their way round an app they've barely opened. So they wait for a text instead. And this time of year, the text that arrives is often a scam: a parcel held, a small fee, a link.
+
+Ask Mavis has a guide that does the boring bit plainly. Open the shop's own app, find your orders, touch track. It also says, in plain words, that a text asking for a delivery fee is usually a scam.
+
+The best scam protection isn't always a warning. Sometimes it's making the real way easy enough that people use it.
+
+Ask Mavis is a free app for people who find tech hard. Coming to Android in January.
+
+#ScamAwareness #DigitalInclusion #Christmas #AgeingWell
+
+---
+
+## 48. Tue 2026-12-22, 11:00 · Facebook · Scam Watch: gift cards
 
 Image: `posts/2026-12-22-scam-watch-gift-cards.png`
 
@@ -756,7 +774,21 @@ If it's already happened, contact the gift card company and your bank straight a
 
 ---
 
-## 48. Wed 2026-12-23, 08:00 · LinkedIn · Launch countdown: partners wanted
+## 49. Tue 2026-12-22, 18:30 · Facebook · Christmas: where's my parcel?
+
+Image: `posts/2026-12-22-wheres-my-parcel.png`
+
+Waiting on a Christmas parcel? Check where it is in the shop's own app or website.
+
+Sign in, touch "Your orders" or "My orders", then "Track package" or "Track delivery". It shows where it is and when it should arrive.
+
+If a text says your parcel is held until you pay a small fee, don't tap the link. It's usually a scam. You can forward scam texts to 7726 for free.
+
+Share this with someone waiting on a delivery this week.
+
+---
+
+## 50. Wed 2026-12-23, 08:00 · LinkedIn · Launch countdown: partners wanted
 
 Image: `posts/2026-12-23-launch-countdown-january.png`
 
@@ -772,7 +804,7 @@ If that's you, my messages are open. Merry Christmas when it comes.
 
 ---
 
-## 49. Wed 2026-12-23, 18:30 · Facebook · Launch countdown: coming in January
+## 51. Wed 2026-12-23, 18:30 · Facebook · Launch countdown: coming in January
 
 Image: `posts/2026-12-23-launch-countdown-january.png`
 
@@ -784,7 +816,7 @@ Follow this page to be the first to know when it's ready. And if you know someon
 
 ---
 
-## 50. Thu 2026-12-24, 11:00 · Facebook · Plain-English word of the week: network key
+## 52. Thu 2026-12-24, 11:00 · Facebook · Plain-English word of the week: network key
 
 Image: `posts/2026-12-24-word-of-the-week-network-key.png`
 
@@ -798,7 +830,7 @@ Happy Christmas Eve.
 
 ---
 
-## 51. Fri 2026-12-25, 09:00 · LinkedIn · Christmas Day
+## 53. Fri 2026-12-25, 09:00 · LinkedIn · Christmas Day
 
 Image: `posts/2026-12-25-christmas-day.png`
 
@@ -812,7 +844,7 @@ Ask Mavis arrives in January. Thank you for following along this year. Enjoy the
 
 ---
 
-## 52. Fri 2026-12-25, 10:00 · Facebook · Christmas Day
+## 54. Fri 2026-12-25, 10:00 · Facebook · Christmas Day
 
 Image: `posts/2026-12-25-christmas-day.png`
 
@@ -824,7 +856,7 @@ See you in January.
 
 ---
 
-## 53. Sat 2026-12-26, 11:00 · Facebook · Boxing Day: new phone or tablet
+## 55. Sat 2026-12-26, 11:00 · Facebook · Boxing Day: new phone or tablet
 
 Image: `posts/2026-12-26-boxing-day-new-device.png`
 
