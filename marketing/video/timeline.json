@@ -1,0 +1,95 @@
+{
+"lines": [
+{
+"id": "c1",
+"text": "’Twas the night before Christmas, and all down the road,",
+"a": 0.25,
+"b": 3.087
+},
+{
+"id": "c2",
+"text": "every rooftop was sparkling, every front window glowed.",
+"a": 3.207,
+"b": 6.322
+},
+{
+"id": "c3",
+"text": "But behind number nine stood a sorrowful sight:",
+"a": 6.622,
+"b": 9.248
+},
+{
+"id": "c4",
+"text": "a fence that was praying to last through the night.",
+"a": 9.368,
+"b": 11.821
+},
+{
+"id": "c5",
+"text": "Then the wind gave a blow,",
+"a": 12.321,
+"b": 14.168
+},
+{
+"id": "c6",
+"text": "and the fence gave a crack…",
+"a": 14.368,
+"b": 15.931
+},
+{
+"id": "c7",
+"text": "And next door’s blow-up snowman?",
+"a": 17.681,
+"b": 19.45
+},
+{
+"id": "c8",
+"text": "He’s not coming back.",
+"a": 19.7,
+"b": 20.931
+},
+{
+"id": "c9",
+"text": "Now the whole street can see, and they can’t help but stare,",
+"a": 21.431,
+"b": 24.475
+},
+{
+"id": "c10",
+"text": "at your dad’s extra-large Christmas underwear.",
+"a": 24.625,
+"b": 27.588
+},
+{
+"id": "c11",
+"text": "But a fence won’t fit down the chimney, you see.",
+"a": 28.188,
+"b": 30.774
+},
+{
+"id": "c12",
+"text": "So call the Boundary Boys,",
+"a": 31.124,
+"b": 33.011
+},
+{
+"id": "c13",
+"text": "and leave it to me.",
+"a": 33.131,
+"b": 34.231
+},
+{
+"id": "c14",
+"text": "Merry Christmas from the Boundary Boys!",
+"a": 35.231,
+"b": 37.568
+},
+{
+"id": "c15",
+"text": "Oh. He’s back.",
+"a": 38.568,
+"b": 39.616
+}
+],
+"dur": 40.92
+}

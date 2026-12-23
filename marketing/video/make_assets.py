@@ -53,11 +53,8 @@ def panel(W, H, old, seed, missing=()):
         rgb = ImageEnhance.Color(rgb).enhance(1.12)
     rgb.putalpha(al); return rgb
 
-for s, miss in ((1, ()), (2, ()), (3, ())): panel(720, 900, True, s, miss).save(out / f"old{s}.png")
-panel(720, 900, True, 2, (1,)).save(out / "old2gap.png")
-b = panel(720, 900, True, 2); b.crop((120, 0, 240, 900)).save(out / "plank.png")
-for s in (4, 5, 6): panel(720, 900, False, s).save(out / f"new{s-3}.png")
-for s in (4, 5, 6): panel(720, 1300, False, s).save(out / f"tall{s-3}.png")
+for s, miss in ((1, ()), (2, ()), (3, ())): panel(720, 1120, True, s, miss).save(out / f"old{s}.png")
+for s in (4, 5, 6): panel(720, 1120, False, s).save(out / f"new{s-3}.png")
 
 # cut-outs: harden soft fringe, wipe leftover wall behind the neck
 def clean(n, boxes):
@@ -67,7 +64,6 @@ def clean(n, boxes):
     al = np.clip((al - 70) / 150, 0, 1) * 255
     m = Image.fromarray(al.astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.8))
     im.putalpha(m); im.save(out / f"me-{n}.png")
-clean("nailgun", [(652,168,700,206),(672,60,700,170)])
 clean("level", [(556,160,600,200),(572,60,600,170)])
 Image.open(src / "sb-media.png").save(out / "sb-media.png")
 print("ok")
