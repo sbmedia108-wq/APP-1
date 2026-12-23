@@ -72,7 +72,7 @@ export function refreshKid() { if (!G.menu) return; const old = G.menu.k, k = ne
 
 export function startNight(house, night) {
   const R = nightRules(house, night); G.R = R; G.night = night; showHouse(house, R.dark); clearRun(); G.menu = null;
-  G.phase = 'prep'; G.t = R.prep; G.refill = R.refill; G.over = 0;
+  G.phase = 'prep'; G.refill = R.refill; G.over = 0;
   G.stats = { hits: 0, combos: 0, kos: 0, drops: 0, caught: 0, lost: 0, xp: 0, bestHit: 0 };
   const c = newKid(); dyn.add(c.root); if (save.big) c.head.scale.setScalar(1.8);
   const mid = L.H.entries.front, start = L.standBy(mid[1], mid[2] - 2);
@@ -264,8 +264,8 @@ export function step(dt) {
     k.inv = Math.max(0, k.inv - dt); k.shoeCd = Math.max(0, k.shoeCd - dt); G.radioCd -= dt; G.radioOn -= dt;
     for (let i = G.junk.length - 1; i >= 0; i--) { const j = G.junk[i]; if (!k.hide && dist(j, k) < 0.75) { G.inv[j.id] = (G.inv[j.id] || 0) + 1; if (!G.inv[G.sel]) G.sel = j.id; free(j.g); G.junk.splice(i, 1); sfx.pickup(); burst(j.x, 0.6, j.z, ['#ffd84a', '#ffffff'], 8, 2, 3); ui.xp(0, j.x, j.z, TRAPS[j.id].name); } }
     for (const l of G.loot) if (l.state === 'dropped' && !k.hide && dist(l, k) < 0.8) { l.state = 'home'; l.x = l.home.x; l.z = l.home.z; l.m.position.set(l.home.x, l.home.y, l.home.z); sfx.pickup(); gain(15, k.x, k.z, 'Rescued!'); }
-    if (G.phase === 'prep') { const w = Math.ceil(G.t); G.t -= dt; if (Math.ceil(G.t) !== w && w <= 6) sfx.tick(); if (G.t <= 0) startBreakIn(); }
-    else { G.refill -= dt; if (G.refill <= 0) { G.refill = G.R.refill; if (G.junk.length < 8) spawnJunk(); } for (const b of G.burglars) { think(b, dt); if (G.phase !== 'night') break; } }
+    if (G.phase === 'night') { // no clock while setting up: they come when the player says so
+      G.refill -= dt; if (G.refill <= 0) { G.refill = G.R.refill; if (G.junk.length < 8) spawnJunk(); } for (const b of G.burglars) { think(b, dt); if (G.phase !== 'night') break; } }
   } else if (G.phase === 'done') { G.over -= dt; for (const b of G.burglars) animate(b.ch, b.state === 'ko' ? 'ko' : 'stuck', dt, b.state === 'ko' ? 1 : 0.6); if (G.over <= 0) { G.phase = 'end'; ui.end(); } }
   // shoe
   if (shoe) { const s = shoe, v = SHOE.speed * dt; s.x += s.dx * v; s.z += s.dz * v; s.d += v; s.g.position.set(s.x, s.y + Math.sin((s.d / SHOE.range) * 3.14) * 0.4, s.z); s.g.rotation.x += dt * 18; s.g.rotation.y = Math.atan2(s.dx, s.dz);

@@ -20,7 +20,7 @@ svg{display:block}
 #hearts svg{width:34px;height:34px;filter:drop-shadow(0 3px 0 #0005)}#hearts .off{opacity:.3;filter:grayscale(1)}
 #clock{position:absolute;left:50%;top:calc(10px + var(--t));transform:translateX(-50%);text-align:center;color:#fff;text-shadow:0 2px 0 #0007,0 0 12px #0008;display:grid;justify-items:center}
 #clockBig{font-size:34px;line-height:1}#clockSmall{font-size:15px}
-.mini{font-size:16px;margin-top:6px;background:var(--sun)}
+.mini{font-size:22px;min-height:52px;padding:8px 26px;margin-top:6px;background:var(--sun)}
 #right{position:absolute;right:calc(14px + var(--r));top:calc(12px + var(--t));display:flex;gap:10px;align-items:center}
 #lootLeft{display:flex;gap:5px}#lootLeft i{width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:0 2px 0 #0006}#lootLeft .taken{background:var(--red)}#lootLeft .gone{background:#0008}
 .round{border-radius:50%;padding:0;width:48px;height:48px;display:grid;place-items:center;position:relative}

@@ -19,6 +19,7 @@ const rows = await Promise.all([0, 1, 2, 3].map(async (h) => {
         n.begin(h, night); let path = [], goal = null, think = 0, t = 0; const still = new Map();
         const go = (to) => { path = L.findPath(G.kid, to) || []; };
         while (G.phase !== 'end' && t < 420) {
+          if (G.phase === 'prep' && t > 55) n.startBreakIn(); // the game itself waits forever
           const k = G.kid, dt = 1 / 30; t += dt; think -= dt;
           const live = G.burglars.filter((q) => q.state !== 'ko' && q.state !== 'away'), foe = near(live, k), hunted = live.find((q) => q.state === 'chase' && q.stun <= 0);
           if (think <= 0 && ['prep', 'night'].includes(G.phase)) {

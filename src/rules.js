@@ -38,7 +38,7 @@ export const NIGHTS = ['First night', 'Second night', 'Third night', 'Midnight']
 const PAIRS = [['front', 'back'], ['side', 'front'], ['back', 'side'], ['front', 'side']];
 export function nightRules(house, night) {
   const n = house * 2.5 + night, dark = night === 3;
-  return { dark, prep: dark ? 45 : 60 - night * 5, hp: Math.round((130 + n * 30) * (dark ? 1.2 : 1)), walk: 2.05 + n * 0.07, run: Math.min(4.1, 3.4 + n * 0.055), pick: Math.max(2.2, 4.2 - n * 0.18), junk: 12 + Math.min(7, Math.round(n * 0.7)), refill: 11, doors: PAIRS[night] };
+  return { dark, hp: Math.round((130 + n * 30) * (dark ? 1.2 : 1)), walk: 2.05 + n * 0.07, run: Math.min(4.1, 3.4 + n * 0.055), pick: Math.max(2.2, 4.2 - n * 0.18), junk: 12 + Math.min(7, Math.round(n * 0.7)), refill: 11, doors: PAIRS[night] };
 }
 export const NAMES = { spindle: 'Spindle', crumb: 'Crumb' };
 export const LINES = {

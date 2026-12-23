@@ -113,7 +113,7 @@ function hud(dt) {
   if (play) {
     const k = G.kid, h = k.hearts + '/' + G.maxHearts; if (h !== lastHearts || !$('hearts').innerHTML) { lastHearts = h; $('hearts').innerHTML = Array.from({ length: G.maxHearts }, (_, i) => I.heart.replace('<svg', `<svg class="${i < k.hearts ? '' : 'off'}"`)).join(''); $('hearts').setAttribute('aria-label', `${k.hearts} hearts`); }
     const l = G.loot.map((q) => (q.state === 'gone' ? 'gone' : q.state === 'home' ? '' : 'taken')).sort().reverse().join(); if (l !== lastLoot || !$('lootLeft').innerHTML) { lastLoot = l; $('lootLeft').innerHTML = l.split(',').map((c) => `<i class="${c}"></i>`).join(''); }
-    $('clockBig').textContent = G.phase === 'prep' ? Math.ceil(G.t) : `${G.burglars.filter((b) => b.state === 'ko').length} of ${G.burglars.length} down`; $('clockSmall').textContent = G.phase === 'prep' ? 'Set your traps' : ''; $('ready').hidden = G.phase !== 'prep';
+    $('clockBig').textContent = G.phase === 'prep' ? 'Set your traps' : `${G.burglars.filter((b) => b.state === 'ko').length} of ${G.burglars.length} down`; $('clockSmall').textContent = G.phase === 'prep' ? 'Take as long as you like' : ''; $('ready').hidden = G.phase !== 'prep';
     const a = G.phase === 'done' ? null : action(); $('act').hidden = !a; if (a) { if ($('act').textContent !== a.label) $('act').textContent = a.label; $('act').className = 'act' + (a.egg ? ' egg' : ''); }
     $('shoe').style.setProperty('--cd', (k.shoeCd / SHOE.cooldown) * 100 + '%'); $('place').classList.toggle('no', !G.inv[G.sel] || !!k.hide); tray();
     if (G.phase === 'night') for (const b of G.burglars) {
