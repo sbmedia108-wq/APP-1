@@ -27,28 +27,27 @@ box = Part("box",10,gain=1.1,rev=90,pan=74); cel = Part("cel",8,gain=.9,rev=90,p
 bsn = Part("bsn",70,gain=1.3,pan=56); pz = Part("pz",45,gain=1.1,pan=80); trem = Part("trem",44,gain=1.); timp = Part("timp",47,gain=1.4); tuba = Part("tuba",58,gain=1.4); tbn = Part("tbn",57,gain=1.1)
 brass = Part("brass",61,gain=1.,pan=70); strs = Part("strs",48,gain=.8,pan=44); tub = Part("tub",14,gain=.8); glk = Part("glk",9,gain=.9,pan=86); drums = Part("drums",0,ch=9,gain=.9); bass = Part("bass",32,gain=1.2); pno = Part("pno",0,gain=.7,pan=54)
 # 1. storybook: music box and harp
-bar = (L["c5"]["a"]-.15)/8.12; b = bar/3
-box.add(.02, .3, 74, 74)
-for i, c in enumerate("GCADBeDG"):
-    t = .12 + i*bar; r, tri = CH[c]
-    for q, l, n in WISH[i]: box.add(t+q*b, l*b*1.6, n+12, 84); cel.add(t+q*b, l*b, n, 46)
+w0 = L["c1"]["b"]-.25; bar = 1.2; b = bar/3
+for i, c in enumerate("GCADBeDG"[:int(np.ceil(w0/bar))]):
+    t = .05+i*bar; r, tri = CH[c]
+    for q, l, n in WISH[i]:
+        if t+q*b < w0+.1: box.add(t+q*b, l*b*1.6, n+12, 84); cel.add(t+q*b, l*b, n, 46)
     for q, n in enumerate([r]+tri[:2]): harp.add(t+q*b, bar, n, 62)
-    pad.add(t, bar*1.02, tri, 50)
 # 2. wind, creak, down it goes
-w0, hit = L["c5"]["a"], E["hit"]
+hit = E["hit"]
 for i in range(int((hit-w0)/.2)): trem.add(w0+i*.2, .24, [50+i//4, 56+i//4, 62+i//4], 44+i*3)
 for j, d in enumerate((-.09, .0, .06)): timp.add(hit+d, 1., [36, 40, 33][j], 127); drums.add(hit+d, .3, [36, 41], 118)
 # 3. not coming back: two sad trombone notes
 t = L["c8"]["b"]+.02
 for i, n in enumerate((58, 57, 56)): tbn.add(t+i*.17, .15 if i < 2 else .5, n, 92)
 # 4. cheeky: bassoon and pizzicato under the pants and the chimney
-t0 = L["c9"]["a"]-.1; t1 = L["c12"]["a"]-.1; bar = (t1-t0)/8; b = bar/3
-for i, c in enumerate("GDeDGDDG"):
+t0 = L["c9"]["a"]-.1; t1 = L["c12"]["a"]-.1; bar = (t1-t0)/6; b = bar/3
+for i, c in enumerate("GDeDGD"):
     t = t0+i*bar; r, tri = CH[c]
     for q, l, n in TID[i]: bsn.add(t+q*b, l*b*.6, n-12, 92)
     pz.add(t, .3, r-(12 if r > 45 else 0), 98); pz.add(t+b, .2, tri, 66); pz.add(t+2*b, .2, tri, 66)
 # 5. panels land, then the full band
-for i, T in enumerate(E["slam"]): timp.add(T, .6, [38, 40, 43][i], 120); drums.add(T, .4, [36, 41], 122); brass.add(T, .22, [[50,57,62],[52,59,64],[54,60,66]][i], 112)
+for i, T in enumerate(E["slam"]): timp.add(T, .6, [38, 40, 43][i], 92); drums.add(T, .4, [36, 41], 122); brass.add(T, .22, [[50,57,62],[52,59,64],[54,60,66]][i], 112)
 T0 = E["pop"]; fin = L["c15"]["b"]+.22; bar = (fin-T0)/7; b = bar/3
 for i in range(8): glk.add(T0-.4+i*.05, .3, [67,71,74,79,83,86,91,95][i], 80)
 for i, c in enumerate("GCADBeDG"):
@@ -65,7 +64,7 @@ for i, c in enumerate("GCADBeDG"):
 music = sum(p.render() for p in (box,cel,harp,pad,bsn,pz,trem,timp,tuba,tbn,brass,strs,tub,glk,drums,bass,pno))
 def rms(x, a, b): return np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
 marks = [(0, w0), (w0, L["c9"]["a"]-.2), (L["c9"]["a"]-.2, L["c12"]["a"]), (L["c12"]["a"], DUR)]
-for (a, z), tgt in zip(marks, (.06, .09, .065, .13)): s = slice(int(a*SR), int(z*SR)); music[s] *= tgt/rms(music, a+.2, z-.5)
+for (a, z), tgt in zip(marks, (.06, .09, .065, .13)): s = slice(int(a*SR), int(z*SR)); music[s] *= tgt/rms(music, a+.1, max(a+.6, z-.5))
 
 fx = np.zeros((N, 2))
 def bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo/(SR/2), min(hi, 20000)/(SR/2)], "band", output="sos"), x)
@@ -80,7 +79,7 @@ def wood(f=190): t = T(.3); return np.sin(2*np.pi*f*t)*np.exp(-t/.05) + .6*np.si
 def clunk(): t = T(.4); return bp(ns(.4), 900, 5000)*np.exp(-t/.012)*1.6 + np.sin(2*np.pi*95*t)*np.exp(-t/.07)*1.2 + .16*np.sin(2*np.pi*118*t)*np.exp(-t/.2)
 def pop(f=600): t = T(.14); return np.sin(2*np.pi*(f*t+f*2.6*t*t))*np.exp(-t/.035)
 def whoosh(d=.45): return bp(ns(d), 500, 6000)*np.sin(np.pi*np.linspace(0, 1, int(d*SR)))**2
-put(E["creak"], creak(1.0, 34, 58), .22); put(L["c6"]["a"]-.05, creak(1.2, 40, 90), .20)
+put(L["c6"]["a"]-.05, creak(1.2, 40, 90), .24)
 d = hit-w0+1.4; t = T(d); base = ns(d); w = sum(bp(base, f*.8, f*1.25)*(1+.7*np.sin(6.28*(.6+f/2600)*t+p)) for f, p in ((360, 0), (600, 1.3), (880, 2.2))) + bp(base, 1500, 6000)*.2
 w *= np.interp(t, [0, .5, d-1.6, d-1.0, d], [0, .5, 1, .5, 0]); put(w0-.3, w/np.abs(w).max(), .5, -.1); put(w0-.29, np.roll(w, 900)/np.abs(w).max(), .3, .4)
 for q, p in ((-.07, -.5), (.0, .5), (.07, 0)): put(hit+q, slam(), .6, p)
@@ -91,10 +90,9 @@ x = np.tanh(3*np.sin(2*np.pi*ph)+1.6*np.sin(4*np.pi*ph))*(.55+.45*np.sin(2*np.pi
 i = int((hit+.06)*SR); n = min(len(x), N-i); x /= np.abs(x).max(); fx[i:i+n, 0] += x[:n]*.42*np.minimum(1, 1-pn[:n]); fx[i:i+n, 1] += x[:n]*.42*np.minimum(1, 1+pn[:n])
 for q, p in zip(E["spots"], (-.6, .6, 0)): put(q, clunk(), .5, p)
 put(E["big"]-.02, slam(), .22); put(E["big"], pop(500), .2)
-for i, q in enumerate(E["bonk"]): put(q, wood(120-i*8), .5); put(q, slam(), .2)
-for q in (L["c11"]["a"]-.6, L["c12"]["a"]-.4): put(q, whoosh(), .22)
-for q, p in zip(E["slam"], (-.4, 0, .4)): put(q, slam(), .5, p); put(q, wood(150), .3, p)
-put(E["pop"]-.05, whoosh(.3), .25); put(E["pop"], pop(380), .3); put(L["c14"]["a"]-.02, wood(230), .35)
+for q in (L["c12"]["a"]-.42,): put(q, whoosh(), .22)
+for q, p in zip(E["slam"], (-.4, 0, .4)): put(q, slam(), .32, p); put(q, wood(150), .24, p)
+put(E["pop"]-.05, whoosh(.3), .25); put(E["pop"], pop(380), .3); put(E["sign"], wood(230), .4)
 t = T(.5); put(E["back"]-.5, np.sin(2*np.pi*np.cumsum(np.linspace(1500, 420, len(t)))/SR)*np.interp(t, [0, .1, .5], [0, .4, 1]), .10)
 put(E["back"], slam(), .3); t = T(.22); put(E["back"]+.03, bp(np.sign(np.sin(2*np.pi*np.cumsum(np.linspace(900, 520, len(t)))/SR)), 500, 3500)*np.sin(np.pi*t/.22), .16)
 ir = rng.standard_normal((int(.9*SR), 2))*np.exp(-np.arange(int(.9*SR))/SR/.18)[:, None]; ir /= np.sqrt((ir**2).sum(0)); fx += np.stack([fftconvolve(fx[:, c], ir[:, c])[:N] for c in (0, 1)], 1)*.14

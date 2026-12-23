@@ -2,94 +2,64 @@
 "lines": [
 {
 "id": "c1",
-"text": "’Twas the night before Christmas, and all down the road,",
-"a": 0.25,
-"b": 3.087
-},
-{
-"id": "c2",
-"text": "every rooftop was sparkling, every front window glowed.",
-"a": 3.207,
-"b": 6.322
-},
-{
-"id": "c3",
-"text": "But behind number nine stood a sorrowful sight:",
-"a": 6.622,
-"b": 9.248
-},
-{
-"id": "c4",
-"text": "a fence that was praying to last through the night.",
-"a": 9.368,
-"b": 11.821
-},
-{
-"id": "c5",
-"text": "Then the wind gave a blow,",
-"a": 12.321,
-"b": 14.168
+"text": "’Twas the night before Christmas,",
+"a": 0.15,
+"b": 1.952
 },
 {
 "id": "c6",
 "text": "and the fence gave a crack…",
-"a": 14.368,
-"b": 15.931
+"a": 2.072,
+"b": 3.603
 },
 {
 "id": "c7",
 "text": "And next door’s blow-up snowman?",
-"a": 17.681,
-"b": 19.45
+"a": 4.953,
+"b": 6.759
 },
 {
 "id": "c8",
 "text": "He’s not coming back.",
-"a": 19.7,
-"b": 20.931
+"a": 6.959,
+"b": 8.161
 },
 {
 "id": "c9",
 "text": "Now the whole street can see, and they can’t help but stare,",
-"a": 21.431,
-"b": 24.475
+"a": 8.511,
+"b": 11.475
 },
 {
 "id": "c10",
 "text": "at your dad’s extra-large Christmas underwear.",
-"a": 24.625,
-"b": 27.588
-},
-{
-"id": "c11",
-"text": "But a fence won’t fit down the chimney, you see.",
-"a": 28.188,
-"b": 30.774
+"a": 11.575,
+"b": 14.484
 },
 {
 "id": "c12",
-"text": "So call the Boundary Boys,",
-"a": 31.124,
-"b": 33.011
+"text": "So call the Boundary Boys, and we’ll soon put it right.",
+"a": 14.934,
+"b": 17.913
 },
 {
 "id": "c13",
-"text": "and leave it to me.",
-"a": 33.131,
-"b": 34.231
+"text": "Now your dad’s Christmas pants are kept well out of sight.",
+"a": 18.363,
+"b": 21.455
 },
 {
 "id": "c14",
 "text": "Merry Christmas from the Boundary Boys!",
-"a": 35.231,
-"b": 37.568
+"a": 21.855,
+"b": 24.084
 },
 {
 "id": "c15",
-"text": "Oh. He’s back.",
-"a": 38.568,
-"b": 39.616
+"text": "Oh! He’s back!",
+"a": 24.834,
+"b": 25.81
 }
 ],
-"dur": 40.92
+"dur": 27.51
 }
