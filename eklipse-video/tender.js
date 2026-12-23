@@ -1,5 +1,5 @@
 // Vertical film for Eklipse Tenders & Estimates (1080x1920). Drawings in, priced tender out, 72 hours.
-// The moon crosses the sun once per day, then the eclipse shrinks into the company's own logo mark.
+// The moon crosses the sun once per day, then the eclipse opens into the group logo.
 const DUR=25,X=80,CX=540,AM='#f9ae0b',AT='#ac6500',BK='#1a1a1a';
 const BC=(s,w=700)=>`${w} ${s}px BC`;
 const PAPER={...L,b0:'#e9e6df',b1:'#f7f5f1',ink:BK,sub:'#5c5852',top:'#ffffff',sy:'#e2dfd9',sx:'#c4c0b8',gy:'#4b4a48',gx:'#333231',line:'#c47a00',shadow:'rgba(30,25,15,.16)',grid:'rgba(80,70,50,.11)'};
@@ -52,18 +52,17 @@ function light(t){const n=dark(t);T=lerpT(PAPER,DARK,n);backdrop();
   const x=X,y=530+(1-up)*1450,w=880,h=985;c.save();c.shadowColor='rgba(40,30,10,.2)';c.shadowBlur=60;c.shadowOffsetY=24;c.fillStyle='#fffefb';c.beginPath();c.roundRect(x,y,w,h,10);c.fill();c.restore();c.fillStyle=BK;c.beginPath();c.roundRect(x,y,w,112,[10,10,0,0]);c.fill();txt('Priced bill of quantities',x+40,y+76,BC(60,600),'#fff','left',-.3);
   ROWS.forEach(([s,v],i)=>{const yy=y+192+i*98,k=P(t,13.05+i*.13,.9);txt(s,x+40,yy+17,BC(52,600),BK,'left',-.2);c.fillStyle='#ebe7df';c.fillRect(x+400,yy-18,440,34);c.fillStyle='#3a3937';c.fillRect(x+400,yy-18,440*v*k,34);if(i<5)seg([x+40,yy+49],[x+w-40,yy+49],'#e6e1d7',2)});
   const m=P(t,14.35,.8),my=y+h-193;A(cl(m*2),()=>{c.fillStyle=AM;c.fillRect(x+30,my,(w-60)*m,150);c.save();c.beginPath();c.rect(x+30,my,(w-60)*m,150);c.clip();txt('Your margin',x+64,my+104,BC(88),BK,'left',-1);c.restore();const z=P(t,14.85,.6);disc(x+w-112,my+75,46*z,BK);trace([[x+w-134,my+76],[x+w-117,my+94],[x+w-90,my+58]],P(t,15.0,.45),AM,10)})}}
-// ---- close: eclipse becomes the logo mark
-const LS=860/1279,LX=X,LY=190,OC=[LX+182.7*LS,LY+183.3*LS,181.7*LS],IC=[LX+208.1*LS,LY+225.7*LS,148.5*LS];
-function end(t){T=DARK;backdrop();const g=IO(t,16.95,1.35),r0=330,x=mix(CX,OC[0],g),y=mix(880,OC[1],g),r=mix(r0,OC[2],g);
- const gl=1-IO(t,17.0,1.0);glow(x,y,r,.6*gl);
- // night site under the logo
- const bk=IO(t,17.5,1.6);setCam(CX,1430+(1-bk)*700,84,.62+(t-6)*.02,.5);glow(CX,1130,250,.20*bk);A(bk,()=>{grid(1);whole(i=>cl((t-18.5)*1.5-i*.28)*1.1);TF.forEach(p=>tree(...p,1,1.05))});
- const set=IO(t,18.15,.35);A(1-set,()=>{disc(x,y,r,AM);const k=IO(t,15.6,1.2),ox=mix(mix(r0*1.2,r0*.05,k),IC[0]-OC[0],g),oy=mix(mix(-r0*.3,-r0*.02,k),IC[1]-OC[1],g);disc(x+ox,y+oy,mix(r0*.975,IC[2],g),BK);
-  const tr=P(t,17.85,.45);if(tr>0){const p=(u,v)=>[LX+u*LS,LY+v*LS];A(tr,()=>poly([p(364,368),p(364,mix(368,148,tr)),p(mix(364,153,tr),368)],AM))}});
- A(set,()=>{c.save();c.beginPath();c.rect(LX-4,LY-4,372*LS+6,372*LS);c.clip();c.drawImage(LG,LX,LY,860,860*LG.height/LG.width);c.restore()});
- const w=P(t,18.0,1.1);if(w>0){c.save();c.beginPath();c.rect(LX+400*LS,LY-4,(1279-400)*LS*w,380*LS);c.clip();c.drawImage(LG,LX,LY,860,860*LG.height/LG.width);c.restore()}
- big('Accurate estimates.',X,585,128,t,19.15,0);big('Winning tenders.',X,712,128,t,20.8,0,{col:AM});
- rise('02380 987773',X,822,76,t,21.9,0,{font:BC(76,600),ls:0});rise('eklipsetenders.com',X,888,56,t,22.05,0,{font:BC(56,600),col:T.sub,ls:0})}
+// ---- close: the eclipse clears and opens into a white panel for the official group logo (unaltered)
+const PN=[70,165,890,290];
+function end(t){T=DARK;backdrop();const g=IO(t,16.7,1.15),e=IO(t,17.4,.85),r0=330,[px,py,pw,ph]=PN,x=mix(CX,px+pw/2,g),y=mix(880,py+ph/2,g),r=mix(r0,ph/2,g);
+ glow(x,y,r,.6*(1-IO(t,16.9,1)));
+ const bk=IO(t,17.5,1.6);setCam(CX,1445+(1-bk)*700,80,.62+(t-6)*.02,.5);glow(CX,1165,235,.20*bk);A(bk,()=>{grid(1);whole(i=>cl((t-18.5)*1.5-i*.28)*1.1);TF.forEach(p=>tree(...p,1,1.05))});
+ const w=mix(2*r,pw,e),k=IO(t,15.6,1.1),o=mix(mix(1.2,.05,k),-2.3,IO(t,16.7,.85));
+ c.save();c.beginPath();c.roundRect(x-w/2,y-r,w,2*r,mix(r,22,e));c.clip();c.fillStyle=lerpC(AM,'#ffffff',IO(t,17.0,.7));c.fillRect(x-w/2,y-r,w,2*r);if(o>-2.05)disc(x+r*o,y-r*o*.25,r*.975,BK);c.restore(); // moon is gone once it clears the sun
+ const lw=800,lh=lw*LG.height/LG.width,q=P(t,17.85,1.1);if(q>0){c.save();c.beginPath();c.rect(px,py,(pw)*q,ph);c.clip();c.drawImage(LG,px+(pw-lw)/2,py+(ph-lh)/2,lw,lh);c.restore()}
+ rise('Tenders & Estimates',X,540,66,t,18.0,0,{font:BC(66,600),ls:0});
+ big('Accurate estimates.',X,672,124,t,19.15,0);big('Winning tenders.',X,794,124,t,20.8,0,{col:AM});
+ rise('02380 987773',X,890,72,t,21.9,0,{font:BC(72,600),ls:0});rise('eklipsetenders.com',X,950,52,t,22.05,0,{font:BC(52,600),col:T.sub,ls:0})}
 function render(t){c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;const a=IO(t,1.95,1.35),b=IO(t,15.85,1.3);
  if(a<1)s1(t);if(a>0&&b<1)iris(a>=1?2:a,R1[0],R1[1],()=>light(t));if(b>0)iris(b>=1?2:b,mix(848,CX,b),mix(1397,880,b),()=>end(t));
  const f=cl((t-DUR+.3)/.3);A(f,()=>{c.fillStyle=BK;c.fillRect(0,0,W,H)})}
