@@ -81,7 +81,7 @@ def pop(f=600): t = T(.14); return np.sin(2*np.pi*(f*t+f*2.6*t*t))*np.exp(-t/.03
 def whoosh(d=.45): return bp(ns(d), 500, 6000)*np.sin(np.pi*np.linspace(0, 1, int(d*SR)))**2
 put(L["c6"]["a"]-.05, creak(1.2, 40, 90), .24)
 d = hit-w0+1.4; t = T(d); base = ns(d); w = sum(bp(base, f*.8, f*1.25)*(1+.7*np.sin(6.28*(.6+f/2600)*t+p)) for f, p in ((360, 0), (600, 1.3), (880, 2.2))) + bp(base, 1500, 6000)*.2
-w *= np.interp(t, [0, .5, d-1.6, d-1.0, d], [0, .5, 1, .5, 0]); put(w0-.3, w/np.abs(w).max(), .5, -.1); put(w0-.29, np.roll(w, 900)/np.abs(w).max(), .3, .4)
+w *= np.interp(t, [0, .5, d-1.6, d-1.0, d], [0, .5, 1, .5, 0]); put(w0-.3, w/np.abs(w).max(), .36, -.1); put(w0-.29, np.roll(w, 900)/np.abs(w).max(), .22, .4)
 for q, p in ((-.07, -.5), (.0, .5), (.07, 0)): put(hit+q, slam(), .6, p)
 for i in range(5): put(hit+.2+i*.06+i*i*.012, wood(300+50*i), .12, .3)
 # let-go balloon: a long wet raspberry that wanders off
@@ -94,14 +94,14 @@ for q in (L["c12"]["a"]-.42,): put(q, whoosh(), .22)
 for q, p in zip(E["slam"], (-.4, 0, .4)): put(q, slam(), .32, p); put(q, wood(150), .24, p)
 put(E["pop"]-.05, whoosh(.3), .25); put(E["pop"], pop(380), .3); put(E["sign"], wood(230), .4)
 t = T(.5); put(E["back"]-.5, np.sin(2*np.pi*np.cumsum(np.linspace(1500, 420, len(t)))/SR)*np.interp(t, [0, .1, .5], [0, .4, 1]), .10)
-put(E["back"], slam(), .3); t = T(.22); put(E["back"]+.03, bp(np.sign(np.sin(2*np.pi*np.cumsum(np.linspace(900, 520, len(t)))/SR)), 500, 3500)*np.sin(np.pi*t/.22), .16)
+put(E["back"], slam(), .2); t = T(.22); put(E["back"]+.03, bp(np.sign(np.sin(2*np.pi*np.cumsum(np.linspace(900, 520, len(t)))/SR)), 500, 3500)*np.sin(np.pi*t/.22), .16)
 ir = rng.standard_normal((int(.9*SR), 2))*np.exp(-np.arange(int(.9*SR))/SR/.18)[:, None]; ir /= np.sqrt((ir**2).sum(0)); fx += np.stack([fftconvolve(fx[:, c], ir[:, c])[:N] for c in (0, 1)], 1)*.14
 
 # narration: cleaned, evened out, warm; everything else ducks under it
 vo = np.zeros(N)
 for l in TJ["lines"]:
-    r, a = wavfile.read(here/f"assets/vo/{l['id']}.wav"); a = a.astype(float)/32768; a = np.interp(np.arange(0, len(a), r/SR), np.arange(len(a)), a); a = bp(a, 75, 12000)
-    e = np.sqrt(np.convolve(a**2, np.ones(1500)/1500, "same"))+1e-4; a *= (np.maximum(e, .03)/.12)**-.45; a -= .22*bp(a, 180, 420); a += .50*bp(a, 2400, 7000); a *= .17/np.sqrt((a[e > .02]**2).mean()); a = np.tanh(a*1.15)/1.15
+    r, a = wavfile.read(here/f"assets/vo/{l['id']}.wav"); a = a.astype(float)/32768; a = np.interp(np.arange(0, len(a), r/SR), np.arange(len(a)), a); a = bp(a, 70, 16000)
+    e = np.sqrt(np.convolve(a**2, np.ones(1500)/1500, "same"))+1e-4; a *= (np.maximum(e, .04)/.12)**-.30; a -= .12*bp(a, 180, 420); a += .28*bp(a, 2400, 7000); a *= .17/np.sqrt((a[e > .02]**2).mean()); a *= {'c6': 1.22, 'c12': 1.1, 'c15': 1.25}.get(l['id'], 1.05); a = np.tanh(a*1.15)/1.15
     i = int(l["a"]*SR); n = min(len(a), N-i); vo[i:i+n] += a[:n]
 e = np.convolve(np.abs(vo), np.ones(int(.05*SR))/int(.05*SR), "same"); act = np.clip(e/.03, 0, 1); k = int(.22*SR); g = np.clip(np.convolve(act, np.ones(k)/k, "same")*1.15, 0, 1)
 # hollow out the speech range of music and effects while he talks (clear, not muffled), and sit the music lower overall
