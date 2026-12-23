@@ -88,7 +88,7 @@ for i in range(5): put(hit+.2+i*.06+i*i*.012, wood(300+50*i), .12, .3)
 d = L["c7"]["a"]-hit+.1; t = T(d); f = (150+90*np.sin(5.1*t)+60*np.sin(11.7*t))*np.interp(t, [0, d], [1.15, .62]); ph = np.cumsum(f)/SR
 x = np.tanh(3*np.sin(2*np.pi*ph)+1.6*np.sin(4*np.pi*ph))*(.55+.45*np.sin(2*np.pi*np.cumsum(27+9*np.sin(3*t))/SR)) + .35*ns(d); x = bp(x, 180, 3800)*np.interp(t, [0, .02, d*.6, d], [0, 1, .7, 0]); pn = .7*np.sin(4.2*t); put(hit+.05, pop(420), .5)
 i = int((hit+.06)*SR); n = min(len(x), N-i); x /= np.abs(x).max(); fx[i:i+n, 0] += x[:n]*.42*np.minimum(1, 1-pn[:n]); fx[i:i+n, 1] += x[:n]*.42*np.minimum(1, 1+pn[:n])
-for q, p in zip(E["spots"], (-.6, .6, 0)): put(q, clunk(), .5, p)
+for q, p in zip(E["spots"], (-.6, .6, 0)): put(q, clunk(), .3, p)
 put(E["big"]-.02, slam(), .22); put(E["big"], pop(500), .2)
 for q in (L["c12"]["a"]-.42,): put(q, whoosh(), .22)
 for q, p in zip(E["slam"], (-.4, 0, .4)): put(q, slam(), .32, p); put(q, wood(150), .24, p)
@@ -101,10 +101,14 @@ ir = rng.standard_normal((int(.9*SR), 2))*np.exp(-np.arange(int(.9*SR))/SR/.18)[
 vo = np.zeros(N)
 for l in TJ["lines"]:
     r, a = wavfile.read(here/f"assets/vo/{l['id']}.wav"); a = a.astype(float)/32768; a = np.interp(np.arange(0, len(a), r/SR), np.arange(len(a)), a); a = bp(a, 75, 12000)
-    e = np.sqrt(np.convolve(a**2, np.ones(1500)/1500, "same"))+1e-4; a *= (np.maximum(e, .03)/.12)**-.45; a += .35*bp(a, 2200, 6000); a *= .17/np.sqrt((a[e > .02]**2).mean()); a = np.tanh(a*1.3)/1.3
+    e = np.sqrt(np.convolve(a**2, np.ones(1500)/1500, "same"))+1e-4; a *= (np.maximum(e, .03)/.12)**-.45; a -= .22*bp(a, 180, 420); a += .50*bp(a, 2400, 7000); a *= .17/np.sqrt((a[e > .02]**2).mean()); a = np.tanh(a*1.15)/1.15
     i = int(l["a"]*SR); n = min(len(a), N-i); vo[i:i+n] += a[:n]
 e = np.convolve(np.abs(vo), np.ones(int(.05*SR))/int(.05*SR), "same"); act = np.clip(e/.03, 0, 1); k = int(.22*SR); g = np.clip(np.convolve(act, np.ones(k)/k, "same")*1.15, 0, 1)
-late = np.interp(tl, [L["c12"]["a"]-.01, L["c12"]["a"]], [0, 1]); music *= (1-g*(.64+.20*late))[:, None]; fx *= (1-.70*g)[:, None]
+# hollow out the speech range of music and effects while he talks (clear, not muffled), and sit the music lower overall
+def dip(x):
+    mid = sosfilt(butter(2, [300/(SR/2), 5000/(SR/2)], "band", output="sos"), x, axis=0); return x - mid*(.60*g)[:, None]
+music = dip(music)*.62; fx = dip(fx)
+late = np.interp(tl, [L["c12"]["a"]-.01, L["c12"]["a"]], [0, 1]); music *= (1-g*(.56+.16*late))[:, None]; fx *= (1-.72*g)[:, None]
 fade = np.interp(tl, [0, DUR-.9, DUR-.05], [1, 1, 0])[:, None]; bed = (music+fx*.8)*fade; y = bed+vo[:, None]
-y = np.tanh(y*1.05)/1.05; y *= .95/max(.95, np.abs(y).max()); wavfile.write(here/"assets/soundtrack.wav", SR, (y*32767).astype("int16"))
+y = np.tanh(y*.9)/.9; y *= .95/max(.95, np.abs(y).max()); wavfile.write(here/"assets/soundtrack.wav", SR, (y*32767).astype("int16"))
 print("voice above everything else, dB:", {l["id"]: round(20*np.log10(np.sqrt((vo[int(l['a']*SR):int(l['b']*SR)]**2).mean())/rms(bed, l["a"], l["b"])), 1) for l in TJ["lines"]})

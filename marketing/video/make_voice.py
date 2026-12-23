@@ -19,13 +19,15 @@ import pyworld
 def excited(a, sr):                      # bigger pitch swings, higher and brighter: properly pleased to see him
     x = a.astype(np.float64); f, tt = pyworld.harvest(x, sr, f0_floor=70, f0_ceil=420); sp = pyworld.cheaptrick(x, f, tt, sr); ap = pyworld.d4c(x, f, tt, sr)
     v = f > 0; m = np.exp(np.log(f[v]).mean()); f[v] = 1.30*m*(f[v]/m)**1.75; return pyworld.synthesize(np.clip(f, 0, 400), sp, ap, sr).astype(np.float32)
+only = os.environ.get('ONLY', '').split(',') if os.environ.get('ONLY') else None      # re-record single lines, keep the timing
+if only: L = [l for l in L if l[0] in only]
 t, tl = 0, []
 for n, txt, gap, sp, say in L:
-    ph = k.tokenizer.phonemize(say or txt, "en-gb").replace("snˈəʊmən", "snˈəʊmˌan")      # say snow-MAN, not snow-mun
+    ph = k.tokenizer.phonemize(say or txt, "en-gb").replace("snˈəʊmən", "snˈəʊmˌan").replace("eə", "ɛː")      # say snow-MAN, not snow-mun; long vowel in stare/underwear
     a, sr = k.create(ph, voice="bm_george", speed=sp*1.13, is_phonemes=True)
     if n == "c15": a = excited(a, sr)
-    i = np.where(np.convolve(np.abs(a), np.ones(240)/240, 'same') > .012)[0]; a = a[max(0, i[0]-240):i[-1]+500]
+    i = np.where(np.convolve(np.abs(a), np.ones(240)/240, 'same') > .012)[0]; a = a[max(0, i[0]-240):i[-1]+1500]
     sf.write(out/f"{n}.wav", a/np.abs(a).max()*.9, sr); t += gap; d = len(a)/sr; tl.append(dict(id=n, text=txt, a=round(t, 3), b=round(t+d, 3))); t += d
-json.dump(dict(lines=tl, dur=round(t+1.7, 2)), open(here/"timeline.json", "w"), indent=0, ensure_ascii=False)
+if not only: json.dump(dict(lines=tl, dur=round(t+1.7, 2)), open(here/"timeline.json", "w"), indent=0, ensure_ascii=False)
 for l in tl: print(l["id"], l["a"], l["b"], l["text"])
 print("dur", t+1.7)
