@@ -163,8 +163,22 @@ fx = fx + wet*.16
 def rms(x, a, b): return np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())
 g1, g2 = .11/rms(music, 0, 12.8), .20/rms(music, 17.6, 27)
 tl = np.arange(N)/SR; music *= np.interp(tl, [0, 12.7, 12.9, 17.4, 17.6, 40], [g1, g1, .9*g1, .9*g1, g2, g2])[:, None]
-y = music + fx*.8
-y *= np.interp(tl, [0, .02, DUR-1.4, DUR-.05], [0, 1, 1, 0])[:, None]
+# ---- voiceover: placed on the picture, music ducks underneath ----
+vo = np.zeros((N, 2)); from scipy.signal import resample_poly
+def voice(name, t, g=1., pitch=1., room=0., pan=0.):
+    r, a = wavfile.read(here/f"assets/vo/{name}.wav"); a = a.astype(float)/32768
+    a = np.interp(np.arange(0, len(a), r/SR*pitch), np.arange(len(a)), a); a = bp(a, 80, 11000); a = np.tanh(a*2.2)/1.0; a *= .16/np.sqrt((a[np.abs(a) > .02]**2).mean())
+    if room: a = np.concatenate([a, np.zeros(SR//4)]); a = a + room*fftconvolve(a, ir[:, 0])[:len(a)]
+    i = int(t*SR); n = min(len(a), N-i); vo[i:i+n, 0] += a[:n]*g*(1-max(0, pan)); vo[i:i+n, 1] += a[:n]*g*(1+min(0, pan)); return t, t+len(a)/SR
+VT = {n: voice(n, *r) for n, r in dict(n1=(.1,), n2=(1.62,), dad1=(3.35, 1.05, 1., .5, -.12), nan1=(6.7, 1.05, 1., .5, .12), dog=(10.35, 1.),
+      n3=(12.85, 1.15), dad2=(15.8, 1., 1., .5, -.12), n4=(17.62, 1.35), n5=(22.42, 1.35), dad3=(23.45, 1.2, 1., .5, -.12), n6=(26.15, 1.25), n7=(28.45, 1.2)).items()}
+for i, t in enumerate((19.2, 20.0, 20.8)): voice(f"ho{i+1}", t, 1.7, .96, .25)
+print({k: (round(a, 2), round(b, 2)) for k, (a, b) in VT.items()})
+e = np.abs(vo).max(1); w = int(.05*SR); e = np.convolve(e, np.ones(w)/w, "same"); g = np.clip(e/.05, 0, 1); w = int(.16*SR); g = np.convolve(g, np.ones(w)/w, "same")
+duck = np.interp(tl, [0, 17.4, 17.6, 40], [.36, .36, .52, .52]); music *= (1 - duck*g)[:, None]; fx *= (1 - .35*g)[:, None]
+music *= np.interp(tl, [0, DUR-1.6, DUR-.05], [1, 1, 0])[:, None]; fx *= np.interp(tl, [0, DUR-1.2, DUR-.05], [1, 1, 0])[:, None]
+y = music + fx*.8 + vo*1.12
+y *= np.interp(tl, [0, .02, DUR-.15, DUR-.02], [0, 1, 1, 0])[:, None]
 y = np.tanh(y*1.15)/1.05; y /= max(1, np.abs(y).max()/.97)
 wavfile.write(here / "assets/soundtrack.wav", SR, (y*32767).astype("int16"))
 for a, b in ((0,3.2),(3.2,12.8),(12.8,14.4),(14.4,15.6),(15.6,17.2),(17.6,19.2),(19.2,21.6),(22.4,27.2),(27.2,31)): print(f"{a:5}-{b:5}  rms {20*np.log10(rms(y,a,b)):6.1f} dB  music {20*np.log10(rms(music,a,b)+1e-9):6.1f}")
