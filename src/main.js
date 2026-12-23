@@ -7,12 +7,13 @@ import { TRAPS, TRAP_IDS, FEATS, SKILLS, NIGHTS, LOOKS, SHOE, LOOT_LIMIT, xpFor 
 import { save, load, store, reset, skill, hasTrap, starsAt, nightOpen, lookOpen } from './save.js';
 import { sfx, unlock, setMuted, music, tickMusic, suspend } from './audio.js';
 import { I, HOUSE_PIC } from './icons.js';
+import comicArt from './title.jpg?inline';
 
 const $ = (id) => document.getElementById(id), on = (el, f) => el.addEventListener('click', (e) => { unlock(); f(e); });
 load(); setMuted(!save.sound);
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' });
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.toneMapping = THREE.NoToneMapping;
 let ratio = Math.min(devicePixelRatio || 1, 1.75);
 initScene(innerWidth / innerHeight);
 function resize() { renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
@@ -20,7 +21,10 @@ addEventListener('resize', resize); resize();
 
 // ---------- screens
 const S = $('screen'); let paused = false;
-function show(html) { S.innerHTML = html; S.classList.toggle('on', !!html); }
+const jolt = () => { const c = $('comic'); c.classList.remove('wob'); void c.offsetWidth; c.classList.add('wob'); };
+$('comic').addEventListener('click', () => { unlock(); prank(); jolt(); });
+$('comic').style.backgroundImage = `url(${comicArt})`;
+function show(html) { $('comic').hidden = !/^<div class="title"/.test(html); S.innerHTML = html; S.classList.toggle('on', !!html); }
 const lvl = () => `<div class="lv">Level ${save.level}${save.points ? `, ${save.points} skill point${save.points > 1 ? 's' : ''} to spend` : ''}<i><i style="width:${(save.xp / xpFor(save.level)) * 100}%"></i></i></div>`;
 const head = (t, extra = '') => `<header><button class="round" data-go="title" aria-label="Back">${I.back}</button><h2>${t}</h2>${extra}</header>`;
 
@@ -30,7 +34,7 @@ function title() {
   show(`<div class="title"><button class="title-tap" style="all:unset"><h1>Not<br>Tonight</h1></button><p class="sub">You're a kid. You're home alone. They picked the wrong house.</p>
     <button class="go" data-go="map">Play</button>
     <div class="row"><button data-go="kid">Your kid</button><button data-go="skills">Skills${save.points ? ` (${save.points})` : ''}</button><button data-go="book">Traps</button><button data-go="options">Options</button></div>${lvl()}</div>`);
-  let taps = 0; on(S.querySelector('.title-tap'), () => { prank(); if (++taps === 7) { save.big = !save.big; store(); refreshKid(); sfx.quack(); G.menu.wave = 2; } });
+  let taps = 0; on(S.querySelector('.title-tap'), () => { prank(); jolt(); if (++taps === 7) { save.big = !save.big; store(); refreshKid(); sfx.quack(); G.menu.wave = 2; } });
 }
 const BG = ['#27457f', '#4a3170', '#a8432c', '#17697c'];
 function map() {
@@ -159,7 +163,7 @@ function tickFrame(dt) {
   const kx = dir('d', 'arrowright') - dir('a', 'arrowleft'), kz = dir('s', 'arrowdown') - dir('w', 'arrowup'); if (!window.__bot) G.move = kx || kz ? { x: kx, z: kz } : touch;
   if (!paused) { step(dt); moveCamera(dt); }
   const s = ['prep', 'night'].includes(G.phase) && !paused && !G.kid.hide && G.inv[G.sel] ? placeSpot() : null; ghost.visible = !!s; if (s) { ghost.position.set(s.x, 0.09, s.z); ghost.scale.setScalar(TRAPS[G.sel].doorway ? 1.7 : 1.2); }
-  if (!paused) hud(dt); tickMusic(); renderer.render(scene, camera);
+  if (!paused) hud(dt); tickMusic(); if ($('comic').hidden) renderer.render(scene, camera); // the title page hides the 3D
 }
 title(); moveCamera(0, true); requestAnimationFrame(frame);
-window.__nt = { G, L, step, begin, place, action, throwShoe, startBreakIn, save, renderer, tickFrame, moveCamera, GO, store };
+window.__nt = { scene, camera, G, L, step, begin, place, action, throwShoe, startBreakIn, save, renderer, tickFrame, moveCamera, GO, store };

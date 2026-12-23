@@ -17,3 +17,6 @@ A 3D home invasion comedy game. You're a kid, you're home alone, and two burglar
 - `src/main.js`, `src/style.css`: menus, display and controls
 
 Keyboard: WASD or arrows to move, Space to place a trap, E to use things, F to throw a shoe, Q to switch trap, P to pause.
+
+## The look
+Everything is drawn like a hand-inked cartoon: two-tone shading and black outlines (`fuse`, `outline` and `Baker` in `src/models.js`). `fuse` melts a model's plain parts into one mesh per moving part, so call it on any new model. Mark a part `userData.noInk` to colour it without an outline. Decorative mess lives in `src/clutter.js`; it never blocks anyone. The title page is `src/title.jpg`.

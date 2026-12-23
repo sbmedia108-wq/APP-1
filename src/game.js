@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as L from './layout.js';
 import { HOUSES, LOOT_Y } from './houses.js';
-import { buildWorld, disposeWorld, lootModel, trapModel, makeCharacter, animate, mesh, rbox } from './models.js';
+import { buildWorld, disposeWorld, lootModel, trapModel, makeCharacter, animate, mesh, rbox, fuse } from './models.js';
 import { TRAPS, COMBO, SHOE, TOPPLE, RADIO, KID, XP, LOOT_LIMIT, FEATS, NAMES, LINES, nightRules } from './rules.js';
 import { save, store, skill, myTraps, addXp, starsAt } from './save.js';
 import { sfx, music } from './audio.js';
@@ -17,7 +17,7 @@ const tmp = new THREE.Object3D(), col = new THREE.Color();
 
 export function initScene(aspect) {
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(38, aspect, 0.5, 90);
-  hemi = new THREE.HemisphereLight('#a9bcff', '#5a4a6a', 1.15); scene.add(hemi);
+  hemi = new THREE.HemisphereLight('#ffffff', '#c9b8d8', 1.7); scene.add(hemi);
   moon = new THREE.DirectionalLight('#9db8ff', 1.5); moon.castShadow = true; moon.shadow.mapSize.set(1024, 1024); moon.shadow.bias = -0.0008; moon.shadow.normalBias = 0.03;
   Object.assign(moon.shadow.camera, { left: -13, right: 13, top: 13, bottom: -13, near: 1, far: 45 }); scene.add(moon, moon.target);
   key = new THREE.DirectionalLight('#ffe2bd', 0); scene.add(key, key.target); // lights faces in the menus only
@@ -27,7 +27,7 @@ export function initScene(aspect) {
   pm.frustumCulled = false; pm.setColorAt(0, col.set('#fff')); scene.add(pm); parts = { m: pm, a: Array.from({ length: 180 }, () => ({ life: 0 })), i: 0 };
   const wm = new THREE.InstancedMesh(new THREE.OctahedronGeometry(0.055), new THREE.MeshBasicMaterial(), 420); wm.frustumCulled = false; scene.add(wm);
   weather = { m: wm, a: Array.from({ length: 420 }, () => ({ x: 0, y: 0, z: 0, s: Math.random() * 6 })) };
-  const gm = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 11), new THREE.MeshLambertMaterial({ color: '#a3121c', polygonOffset: true, polygonOffsetFactor: -2 }), 160);
+  const gm = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 11), new THREE.MeshBasicMaterial({ color: '#b0121b', polygonOffset: true, polygonOffsetFactor: -2 }), 160);
   gm.frustumCulled = false; gm.count = 0; gm.receiveShadow = true; scene.add(gm); gore = { m: gm, i: 0 };
   ring = new THREE.Group(); scene.add(ring);
 }
@@ -50,7 +50,7 @@ export function showHouse(i, dark = false) {
   if (G.house !== i) { if (world) disposeWorld(world); L.loadHouse(i); world = buildWorld(scene); G.house = i; world.root.traverse((o) => { if (o.isPointLight) o.userData.base = o.intensity; }); }
   const h = HOUSES[i]; G.dark = dark;
   scene.background = new THREE.Color(dark ? '#0b0a16' : h.sky); scene.fog.color.copy(scene.background); scene.fog.near = dark ? 15 : 24; scene.fog.far = dark ? 36 : 58;
-  moon.color.set(dark ? '#7f8fd8' : h.moon); moon.intensity = dark ? 0.75 : 1.5; hemi.intensity = dark ? 0.55 : 1.15;
+  moon.color.set(dark ? '#7f8fd8' : h.moon); moon.intensity = dark ? 0.7 : 1.35; hemi.intensity = dark ? 0.6 : 1.7;
   weather.m.material.color.set({ snow: '#ffffff', petals: '#f9b6cf', fireflies: '#ffe98a' }[h.weather]);
   for (const p of weather.a) { p.x = L.YARD.x0 - 5 + Math.random() * (L.YARD.x1 - L.YARD.x0 + 10); p.z = L.YARD.z0 - 5 + Math.random() * (L.YARD.z1 - L.YARD.z0 + 10); p.y = Math.random() * 9; }
   world.duck.visible = !save.ducks[h.id];
@@ -95,7 +95,7 @@ function spawnJunk(id = pick(myTraps())) {
   for (let n = 0; n < 60; n++) {
     const [x0, x1, z0, z1] = L.H.box, x = x0 + 0.8 + Math.random() * (x1 - x0 - 1.6), z = z0 + 0.8 + Math.random() * (z1 - z0 - 1.6);
     if (!L.freeAt(x, z) || G.junk.some((j) => dist(j, { x, z }) < 1.8) || L.DOORWAYS.some((d) => dist(d, { x, z }) < 1.1)) continue;
-    const g = new THREE.Group(), b = mesh(rbox(0.52, 0.42, 0.52, 0.06), '#c98f56', 0, 0.3, 0, g); mesh(rbox(0.54, 0.1, 0.14, 0.02), '#f2d06b', 0, 0.46, 0, g); b.receiveShadow = false;
+    const g = new THREE.Group(); mesh(rbox(0.52, 0.42, 0.52, 0.06), '#c98f56', 0, 0.3, 0, g); mesh(rbox(0.54, 0.1, 0.14, 0.02), '#f2d06b', 0, 0.46, 0, g); fuse(g);
     const icon = trapModel(id); icon.scale.setScalar(0.42); if (icon.userData.swing) icon.userData.swing.position.y = 1.2; icon.position.y = 0.55; g.add(icon); g.position.set(x, 0, z); dyn.add(g);
     G.junk.push({ id, x, z, g }); return;
   }
@@ -145,7 +145,7 @@ function spring(t, b) {
 export function throwShoe() {
   const k = G.kid; if (!['prep', 'night'].includes(G.phase) || k.shoeCd > 0 || k.hide || shoe) return;
   let a = k.rot, best = SHOE.range; for (const b of G.burglars) if (b.state !== 'ko' && b.state !== 'away') { const d = dist(b, k); if (d < best && L.canSee(k, b)) { best = d; a = Math.atan2(b.x - k.x, b.z - k.z); } }
-  k.rot = a; k.shoeCd = SHOE.cooldown - skill('arm') * 0.7; const g = new THREE.Group(); mesh(rbox(0.16, 0.12, 0.36, 0.05), '#d9402f', 0, 0, 0, g); mesh(rbox(0.17, 0.05, 0.38, 0.02), '#ffffff', 0, -0.07, 0, g); dyn.add(g);
+  k.rot = a; k.shoeCd = SHOE.cooldown - skill('arm') * 0.7; const g = new THREE.Group(); mesh(rbox(0.16, 0.12, 0.36, 0.05), '#d9402f', 0, 0, 0, g); mesh(rbox(0.17, 0.05, 0.38, 0.02), '#ffffff', 0, -0.07, 0, g); fuse(g); dyn.add(g);
   shoe = { x: k.x, z: k.z, y: 0.95, dx: Math.sin(a), dz: Math.cos(a), d: 0, g }; sfx.throw();
 }
 
@@ -172,6 +172,7 @@ const EGGS = {
   piano: { label: 'Play piano', say: ['Dun dun DUNNN.', 'You play the only four notes you know. Menacingly.'], sound: 'win' },
   fountain: { label: 'Make a wish', say: ['You wish for more marbles.', 'Someone threw in 37 pesos and a tooth.'], c: ['#8fdcf0'] },
   bonsai: { label: 'Trim bonsai', say: ['Snip. That was 80 years of work.', 'It looks like a smaller bonsai now.'], c: ['#4fa066'] },
+  sofa: { label: 'Stroke cat', say: ['The cat has seen everything. The cat will not testify.', 'Purr. It does not care that you are being robbed.', 'It bites you. Gently. You earned that.'], sound: 'creak', c: ['#f08a3c', '#ffffff'] },
   tree: { label: 'Water plant', say: ['The plant is plastic. You have watered it for six years.'], c: ['#8fdcf0'] },
 };
 function gnome(f) { G.gnome = (G.gnome || 0) + 1; if (G.gnome === 5) { G.inv.marbles += 5; ui.toast('The gnome respects you. Five marbles.'); sfx.level(); burst(f.x, 1, f.z, ['#e8443a', '#4e8fe0', '#f6c445'], 40, 4, 6); } }

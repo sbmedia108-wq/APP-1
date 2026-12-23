@@ -12,7 +12,7 @@
   "dependencies": {
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
-    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/grandstander": "^5.3.1",
     "@fontsource/lilita-one": "^5.3.1",
     "three": "^0.188.0"
   },
