@@ -68,3 +68,5 @@ let LG,LR;function logo(img,x,y,w,t,a,b){const k=IO(t,a,1.3),o=b?IO(t,b,.6):0;if
 function iris(k,x,y,f){if(k<=0)return;c.save();c.beginPath();c.arc(x,y,k*1720,0,7);c.clip();f();c.restore()}
 const loadLogo=async()=>{LG=new Image();LG.src=LOGO;await LG.decode();LR=document.createElement('canvas');LR.width=LG.width;LR.height=LG.height;const g=LR.getContext('2d');g.drawImage(LG,0,0);const d=g.getImageData(0,0,LR.width,LR.height),p=d.data;
  for(let i=0;i<p.length;i+=4){const k=cl((p[i]-p[i+2]-25)/55);p[i]=mix(255,p[i],k);p[i+1]=mix(255,p[i+1],k);p[i+2]=mix(255,p[i+2],k)}g.putImageData(d,0,0)};
+// blend two colour themes
+const lerpT=(a,b,k)=>{const o={};for(const q in a)o[q]=typeof a[q]=='number'?mix(a[q],b[q],k):a[q][0]=='#'?lerpC(a[q],b[q],k):(k<.5?a[q]:b[q]);return o};

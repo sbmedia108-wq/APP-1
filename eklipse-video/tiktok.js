@@ -1,7 +1,6 @@
 // Vertical film (1080x1920): one building, one day. Night > dawn > day > gold > eclipse > night. Loops.
 // Text stays clear of TikTok's own buttons: x 80-960, y 170-660.
 const DUR=25,X=80,CX=540;
-const lerpT=(a,b,k)=>{const o={};for(const q in a)o[q]=typeof a[q]=='number'?mix(a[q],b[q],k):a[q][0]=='#'?lerpC(a[q],b[q],k):(k<.5?a[q]:b[q]);return o};
 const DAY={...L,b0:'#c9dfec',b1:'#f2f5f7'};
 const DAWN={...L,b0:'#f6d7a6',b1:'#f5f0e8',top:'#fff9ef',sy:'#ecdfcd',sx:'#c8c3c0'};
 const GOLD={...L,b0:'#f2b25e',b1:'#fbecd3',top:'#fff2d9',sy:'#f0d09a',sx:'#b7a797',gy:'#6d6256',gx:'#3b4248',shadow:'rgba(70,40,10,.20)',sub:'#5e5346'};
