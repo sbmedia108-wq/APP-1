@@ -2821,7 +2821,7 @@ local RunService = game:GetService("RunService")
 local GiantShow = {}
 
 local STILL = { Arm = true, Hand = true, Finger = true, Cuff = true } -- these stay on the table
-local SLEEP_DROP = -260
+local SLEEP_DROP = -465
 local moving: { { part: any, home: CFrame, eye: boolean } } = {}
 local head: any
 local headHome: CFrame
@@ -2834,7 +2834,8 @@ local function wakingLift(): number
 	end
 	local at = camera.CFrame.Position
 	local gap = ((headHome.Position - at) * Vector3.new(1, 0, 1)).Magnitude
-	return math.clamp(at.Y + gap * 0.33, 230, 560) - headHome.Position.Y
+	-- far away he towers over the gates; up close he peeks over the edge of the table
+	return math.clamp(at.Y - 100 + gap * 0.345, 40, 520) - headHome.Position.Y
 end
 
 local function update(seconds: number)
