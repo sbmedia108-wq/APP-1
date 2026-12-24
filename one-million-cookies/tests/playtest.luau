@@ -1,0 +1,258 @@
+-- lune run tests/playtest   (build the place first)
+-- Opens the built place and runs the real scripts with a pretend player. It checks logic and wiring,
+-- NOT physics, looks, feel or sound: those still need a proper playtest in Studio.
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local process = require("@lune/process")
+local roblox = require("@lune/roblox")
+local realTask = require("@lune/task")
+
+local SPEED = 10 -- run faster than real life
+local game = roblox.deserializePlace(fs.readFile("build/OneMillionCookies.rbxlx"))
+local workspace = game:GetService("Workspace")
+local failures = 0
+
+local function guard(f, ...)
+	local ok, err = pcall(f, ...)
+	if not ok then
+		failures += 1
+		print("SCRIPT ERROR:", err)
+	end
+end
+
+local task = {
+	wait = function(t) return realTask.wait((t or 0) / SPEED) end,
+	delay = function(t, f, ...) return realTask.delay(t / SPEED, guard, f, ...) end,
+	spawn = function(f, ...) return realTask.spawn(guard, f, ...) end,
+}
+local zero = os.clock()
+local fakeOs = setmetatable({ clock = function() return (os.clock() - zero) * SPEED + 100 end }, { __index = os })
+
+-- signals ------------------------------------------------------------
+local signals = {}
+local function signal(instance, name)
+	for _, s in signals do
+		if s.instance == instance and s.name == name then return s end
+	end
+	local s = { instance = instance, name = name, handlers = {} }
+	function s:Connect(f)
+		table.insert(self.handlers, f)
+		return { Disconnect = function() local i = table.find(self.handlers, f); if i then table.remove(self.handlers, i) end end }
+	end
+	function s:Fire(...)
+		for _, f in table.clone(self.handlers) do task.spawn(f, ...) end
+	end
+	table.insert(signals, s)
+	return s
+end
+for class, names in {
+	Players = { "PlayerAdded", "PlayerRemoving" }, Player = { "CharacterAdded" }, Humanoid = { "StateChanged" },
+	RemoteEvent = { "OnServerEvent", "OnClientEvent" }, GuiButton = { "Activated" }, RunService = { "Heartbeat" },
+} do
+	for _, name in names do
+		roblox.implementProperty(class, name, function(i) return signal(i, name) end, function() error("read only") end)
+	end
+end
+
+-- engine methods Lune doesn't have -----------------------------------
+local player, character, humanoid
+local played, toasts = {}, {}
+local function method(class, name, f) roblox.implementMethod(class, name, f) end
+method("Instance", "WaitForChild", function(self, name, timeout)
+	local till = os.clock() + (timeout or 5) / SPEED
+	while true do
+		local child = self:FindFirstChild(name)
+		if child then return child end
+		if os.clock() > till then
+			if not timeout then error("WaitForChild never found " .. name) end
+			return nil
+		end
+		realTask.wait()
+	end
+end)
+method("Instance", "GetPropertyChangedSignal", function(self, name) return signal(self, "prop:" .. name) end)
+method("Instance", "GetAttributeChangedSignal", function(self, name) return signal(self, "attr:" .. name) end)
+method("Players", "GetPlayers", function(self) return self:GetChildren() end)
+method("RunService", "IsStudio", function() return true end)
+method("DataModel", "BindToClose", function() end)
+method("PVInstance", "PivotTo", function(self, cf)
+	local root = self:FindFirstChild("HumanoidRootPart")
+	root.CFrame, root.Position = cf, cf.Position
+end)
+method("TweenService", "Create", function(_, object, _, goal)
+	return { Play = function() for k, v in goal do object[k] = v end end }
+end)
+method("Sound", "Play", function(self) played[self.Name] = (played[self.Name] or 0) + 1 end)
+method("Sound", "Stop", function() end)
+local saved = {}
+method("DataStoreService", "GetDataStore", function()
+	return {
+		GetAsync = function(_, key) return saved[key] end,
+		UpdateAsync = function(_, key, f) saved[key] = f(saved[key]) end,
+	}
+end)
+method("RemoteEvent", "FireClient", function(self, who, ...)
+	assert(who == player, "sent to the wrong player")
+	if self.Name == "Toast" then table.insert(toasts, (...)) end
+	local args = table.pack(...)
+	if type(args[1]) == "table" then args[1] = table.clone(args[1]) end -- remotes send copies
+	signal(self, "OnClientEvent"):Fire(table.unpack(args, 1, args.n))
+end)
+method("RemoteEvent", "FireServer", function(self, ...) signal(self, "OnServerEvent"):Fire(player, ...) end)
+
+-- running scripts ----------------------------------------------------
+local function runner()
+	local cache = {}
+	local load
+	local function environment(source)
+		-- the screen size is read-only in Roblox, so set it when the gui is made
+		local instances = { new = function(class)
+			local i = roblox.Instance.new(class)
+			if class == "ScreenGui" then i.AbsoluteSize = roblox.Vector2.new(1280, 720) end
+			return i
+		end }
+		return {
+			game = game, workspace = workspace, script = source, task = task, os = fakeOs,
+			Random = { new = function()
+				return { NextNumber = function(_, a, b) return a + math.random() * (b - a) end }
+			end },
+			TweenInfo = { new = function(...) return { ... } end },
+			warn = function(...) print("warn:", ...) end,
+			typeof = typeof,
+			require = function(target)
+				if type(target) == "string" then target = source.Parent:FindFirstChild(string.sub(target, 3)) end
+				if cache[target.Name] == nil then cache[target.Name] = load(target) end
+				return cache[target.Name]
+			end,
+			Instance = instances, Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, CFrame = roblox.CFrame,
+			Color3 = roblox.Color3, Enum = roblox.Enum, UDim = roblox.UDim, UDim2 = roblox.UDim2,
+			ColorSequence = roblox.ColorSequence, NumberSequence = roblox.NumberSequence,
+		}
+	end
+	function load(source)
+		return luau.load(source.Source, { debugName = source.Name, environment = environment(source) })()
+	end
+	return load
+end
+
+local Players = game:GetService("Players")
+player = roblox.Instance.new("Player")
+player.Name = "Robot"
+player.UserId = 1
+local playerGui = roblox.Instance.new("Folder"); playerGui.Name = "PlayerGui"; playerGui.Parent = player
+if not workspace:FindFirstChild("Terrain") then
+	local terrain = roblox.Instance.new("Terrain"); terrain.Name = "Terrain"; terrain.Parent = workspace
+end
+character = roblox.Instance.new("Model")
+for _, name in { "HumanoidRootPart", "RightHand" } do
+	local p = roblox.Instance.new("Part"); p.Name = name; p.Parent = character
+end
+humanoid = roblox.Instance.new("Humanoid"); humanoid.Health = 100; humanoid.Parent = character
+character.Parent = workspace
+player.Character = character
+local root = character:FindFirstChild("HumanoidRootPart")
+local function goTo(x, z) character:PivotTo(roblox.CFrame.new(x, 3, z)) end
+-- Lune does not link Position to CFrame the way Roblox does
+for _, p in workspace:GetDescendants() do if p:IsA("BasePart") and p.Name ~= "Terrain" then p.Position = p.CFrame.Position end end
+goTo(0, 48)
+player.Parent = Players
+Players.LocalPlayer = player
+
+local serverLoad, clientLoad = runner(), runner()
+task.spawn(serverLoad, game:GetService("ServerScriptService"):FindFirstChild("Game"))
+realTask.wait(0.1)
+-- attribute signals need a nudge here, as Lune has no attribute events
+task.spawn(function()
+	local last
+	while true do
+		local mood = workspace:GetAttribute("GiantMood")
+		if mood ~= last then last = mood; signal(workspace, "attr:GiantMood"):Fire() end
+		realTask.wait()
+	end
+end)
+task.spawn(clientLoad, game:GetService("StarterPlayer"):FindFirstChild("StarterPlayerScripts"):FindFirstChild("Client"))
+realTask.wait(0.3)
+
+-- the playtest -------------------------------------------------------
+local function playtest()
+local function check(name, ok)
+	if not ok then failures += 1 end
+	print((ok and "pass  " or "FAIL  ") .. name)
+end
+local hud = playerGui:FindFirstChild("CookieHud")
+check("screen appears", hud ~= nil)
+local function shown(panel, name) return hud:FindFirstChild(panel):FindFirstChild(name, true).Text end
+local function said(text) for _, t in toasts do if string.find(t, text, 1, true) then return true end end return false end
+local function wait(seconds) task.wait(seconds) end
+local function sweep(seconds, z)
+	local finish = fakeOs.clock() + seconds
+	local angle = 0
+	while fakeOs.clock() < finish do
+		angle += 0.35
+		goTo(math.sin(angle) * 30, z + math.cos(angle * 0.7) * 50)
+		wait(0.15)
+	end
+end
+local mood = function() return workspace:GetAttribute("GiantMood") end
+local crumbs = workspace:FindFirstChild("Crumbs")
+check("crumbs are scattered", crumbs and #crumbs:GetChildren() == 550)
+check("spoon is in hand", character:FindFirstChild("CrumbTool") ~= nil)
+local gate2 = workspace.Map.Gates.Gate2
+check("gate starts shut", gate2.CanCollide and string.find(gate2.Lock.Label.Text, "500") ~= nil)
+
+sweep(25, 0)
+check("bag fills and says so", said("Bag full") and shown("Bag", "BagText") == "BAG FULL! Go to a jar!")
+check("green trail points to a jar", workspace.Terrain:FindFirstChild("JarTrail").Enabled)
+goTo(-46, 0); wait(1)
+check("selling pays coins", said("+25 coins") and string.find(shown("Counter", "Left"), "999,975") ~= nil)
+
+goTo(46, 0); wait(1)
+check("purple pad opens shop", hud.Shop.Visible)
+signal(hud.Shop.Bag.Buy, "Activated"):Fire(); wait(1)
+check("buy button buys Lunch Box", said("Lunch Box") and shown("Bag", "BagText"):find("75") ~= nil)
+signal(hud.Shop.Tool.Buy, "Activated"):Fire(); wait(1)
+check("too poor is refused", said("Not enough coins"))
+goTo(0, 48); wait(1)
+check("walking off closes shop", not hud.Shop.Visible)
+
+goTo(0, -134); wait(1)
+check("sneaking past a gate sends you home", math.abs(root.Position.Z - 48) < 1)
+
+-- giant
+sweep(3, 0)
+while mood() ~= "Stirring" do wait(0.2) end
+wait(0.3); check("warning shows", hud.Warning.Visible)
+sweep(1, 0); goTo(20, 25)
+while mood() ~= "Awake" do wait(0.05) end
+while mood() == "Awake" do wait(0.2) end
+check("standing still is safe", not said("ACHOO") and not said("He saw you"))
+sweep(6, 0)
+while mood() ~= "Awake" do sweep(0.5, 0) end
+sweep(4, 0); wait(1)
+check("moving loses the crumbs", said("ACHOO") or said("He saw you"))
+while mood() == "Awake" do wait(0.2) end
+
+-- jump ahead: use the real scripts, just start with a richer save
+signal(Players, "PlayerRemoving"):Fire(player); wait(1)
+check("progress is saved on leaving", saved.p_1 and saved.p_1.BagLevel == 2 and saved.p_1.Remaining == 999_975)
+saved.p_1 = { Remaining = 10, Coins = 500, Tool = 8, BagLevel = 8, Rebirths = 0 }
+player:FindFirstChild("leaderstats"):Destroy()
+goTo(0, 48)
+signal(Players, "PlayerAdded"):Fire(player); wait(1)
+check("progress is loaded on return", shown("Side", "Coins") == "500 coins")
+check("gates open when earned", not workspace.Map.Gates.Gate5.CanCollide)
+while mood() ~= "Asleep" do wait(0.2) end
+sweep(4, -536); goTo(-46, -536); wait(1)
+check("clearing the million offers rebirth", hud.Rebirth.Visible and said("CLEARED A MILLION"))
+signal(hud.Rebirth, "Activated"):Fire(); wait(1)
+check("rebirth resets and boosts", saved.p_1.Rebirths == 1 and shown("Bag", "BagText"):find("37") ~= nil)
+check("rebirth sends you home and shuts gates", math.abs(root.Position.Z - 48) < 1 and gate2.CanCollide)
+local heard = {}
+for name in played do table.insert(heard, name) end
+table.sort(heard)
+print("sounds triggered: " .. table.concat(heard, ", "))
+end
+realTask.delay(50, function() print("TIMED OUT"); process.exit(1) end)
+guard(playtest)
+print(failures == 0 and "PLAYTEST PASSED" or failures .. " PROBLEMS")
+process.exit(failures == 0 and 0 or 1)
