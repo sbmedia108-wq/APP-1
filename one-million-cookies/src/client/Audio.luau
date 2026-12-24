@@ -92,8 +92,8 @@ function Audio.startSnoring(head: BasePart)
 		return
 	end
 	snore.RollOffMode = Enum.RollOffMode.InverseTapered
-	snore.RollOffMinDistance = 150
-	snore.RollOffMaxDistance = 1200
+	snore.RollOffMinDistance = 300
+	snore.RollOffMaxDistance = 2400
 	task.spawn(function()
 		while true do
 			if workspace:GetAttribute("GiantMood") == "Asleep" then

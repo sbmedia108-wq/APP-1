@@ -4,7 +4,8 @@
     "$className": "DataModel",
     "Workspace": {
       "$properties": { "StreamingEnabled": false, "Gravity": 160 },
-      "Map": { "$path": "build/Map.rbxm" }
+      "Map": { "$path": "build/Map.rbxm" },
+      "Obby": { "$path": "build/Obby.rbxm" }
     },
     "ReplicatedStorage": {
       "Shared": { "$path": "src/shared" },
@@ -14,16 +15,18 @@
         "Toast": { "$className": "RemoteEvent" },
         "Collected": { "$className": "RemoteEvent" },
         "Buy": { "$className": "RemoteEvent" },
-        "Rebirth": { "$className": "RemoteEvent" }
+        "Rebirth": { "$className": "RemoteEvent" },
+        "Travel": { "$className": "RemoteEvent" },
+        "ObbyOops": { "$className": "RemoteEvent" }
       }
     },
     "ServerScriptService": { "Game": { "$path": "src/server" } },
     "StarterPlayer": {
       "$properties": {
-        "CharacterWalkSpeed": 26,
+        "CharacterWalkSpeed": 32,
         "CharacterUseJumpPower": true,
         "CharacterJumpPower": 55,
-        "CameraMaxZoomDistance": 60
+        "CameraMaxZoomDistance": 80
       },
       "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
     },

@@ -8,7 +8,9 @@ local Instance, Vector3, CFrame, Color3, Enum = roblox.Instance, roblox.Vector3,
 local UDim2, UDim, Vector2 = roblox.UDim2, roblox.UDim, roblox.Vector2
 local rad, sin, cos = math.rad, math.sin, math.cos
 
-local SIZE, STEP = Config.AreaSize, Config.AreaSpacing
+-- Everything below is laid out at normal size, then scaled up at the end.
+local K = Config.Scale
+local SIZE, STEP = Config.AreaSize / K, Config.AreaSpacing / K
 local HALF = SIZE / 2
 local COUNT = #Config.Areas
 
@@ -334,6 +336,26 @@ end
 for _, p in giant:GetChildren() do
 	if p.Name == "EyeWhite" or p.Name == "Pupil" then
 		p.Transparency = 1
+	end
+end
+
+-- pad that whisks you to the obby
+local portal = disc(map, "ObbyPortal", 8, 0.6, Vector3.new(-46, 0.35, 44), "33C3FF", { material = Enum.Material.Neon, collide = false })
+floating(portal, "GIANT OBBY", 13, "BFF0FF")
+keep(-46, 44, 10)
+
+------------------------------------------------------------------ make it all huge
+for _, item in map:GetDescendants() do
+	if item:IsA("BasePart") then
+		local at = item.CFrame.Position
+		item.Size *= K
+		item.CFrame = CFrame.new(at * K) * CFrame.new(at):Inverse() * item.CFrame
+	elseif item:IsA("Vector3Value") then
+		item.Value *= K
+	elseif item:IsA("BillboardGui") then
+		item.Size = UDim2.fromScale(item.Size.X.Scale * K, item.Size.Y.Scale * K)
+		item.StudsOffsetWorldSpace *= K
+		item.MaxDistance *= K
 	end
 end
 

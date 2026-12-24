@@ -7,12 +7,13 @@ local TweenService = game:GetService("TweenService")
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Rules = require(ReplicatedStorage.Shared:WaitForChild("Rules"))
 local Audio = require(script:WaitForChild("Audio"))
+local ObbyMotion = require(script:WaitForChild("ObbyMotion"))
 local Ui = require(script:WaitForChild("Ui"))
 
 local player = Players.LocalPlayer
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local map: any = workspace:WaitForChild("Map")
-local state: Rules.Profile = Rules.newProfile()
+local state: any = Rules.newProfile() -- plus InObby
 
 local gui = Ui.make("ScreenGui", {
 	Name = "CookieHud",
@@ -84,8 +85,8 @@ local nextText = Ui.text({
 local side = Ui.make("Frame", {
 	Name = "Side",
 	AnchorPoint = Vector2.new(0, 0.5),
-	Position = UDim2.new(0, 14, 0.4, 0),
-	Size = UDim2.fromOffset(190, 140),
+	Position = UDim2.new(0, 14, 0.42, 0),
+	Size = UDim2.fromOffset(190, 270),
 	BackgroundTransparency = 1,
 	Parent = gui,
 })
@@ -144,7 +145,11 @@ Ui.text({
 	TextXAlignment = Enum.TextXAlignment.Left,
 	Parent = shop,
 })
+local travelPanel: any = nil
 local function showShop(open: boolean)
+	if travelPanel then
+		travelPanel.Visible = false
+	end
 	shop.Visible = open
 end
 Ui.button({
@@ -222,11 +227,79 @@ local shopButton = Ui.button({
 	showShop(not shop.Visible)
 end)
 
+---------------------------------------------------------------- travel
+local travel = Ui.panel({
+	Name = "TravelPanel",
+	AnchorPoint = Vector2.new(0.5, 0.5),
+	Position = UDim2.fromScale(0.5, 0.55),
+	Size = UDim2.fromOffset(440, 480),
+	Visible = false,
+	ZIndex = 5,
+	Parent = gui,
+}, Color3.fromHex("2A9FE0"))
+scaled(travel)
+travelPanel = travel
+Ui.text({
+	Position = UDim2.fromOffset(20, 14),
+	Size = UDim2.new(1, -110, 0, 44),
+	Text = "Where to?",
+	TextColor3 = Color3.fromHex("2A9FE0"),
+	TextXAlignment = Enum.TextXAlignment.Left,
+	Parent = travel,
+})
+Ui.button({
+	Name = "Close",
+	AnchorPoint = Vector2.new(1, 0),
+	Position = UDim2.new(1, -14, 0, 12),
+	Size = UDim2.fromOffset(54, 50),
+	BackgroundColor3 = Ui.Red,
+	Text = "X",
+	Parent = travel,
+}, function()
+	Audio.play("click")
+	travel.Visible = false
+end)
+local function place(name: string, text: string, row: number, color: Color3, target: any): TextButton
+	return Ui.button({
+		Name = name,
+		Position = UDim2.fromOffset(20, 74 + (row - 1) * 66),
+		Size = UDim2.new(1, -40, 0, 56),
+		BackgroundColor3 = color,
+		Text = text,
+		Parent = travel,
+	}, function()
+		Audio.play("click")
+		travel.Visible = false
+		remotes.Travel:FireServer(target)
+	end)
+end
+place("Obby", "Giant Obby", 1, Ui.Pink, "Obby")
+local areaButtons: { TextButton } = {}
+for area, info in Config.Areas do
+	areaButtons[area] = place("Area" .. area, info.Name, area + 1, Ui.Green, area)
+end
+local travelButton = Ui.button({
+	Name = "OpenTravel",
+	Position = UDim2.fromOffset(0, 146),
+	Size = UDim2.fromOffset(190, 60),
+	BackgroundColor3 = Color3.fromHex("2A9FE0"),
+	Text = "Travel",
+	Parent = side,
+}, function()
+	Audio.play("click")
+	if state.InObby then
+		remotes.Travel:FireServer("Table")
+	else
+		shop.Visible = false
+		travel.Visible = not travel.Visible
+	end
+end)
+
 if Audio.hasMusic() then
 	local musicButton: TextButton
 	musicButton = Ui.button({
 		Name = "Music",
-		Position = UDim2.fromOffset(0, 150),
+		Position = UDim2.fromOffset(0, 216),
 		Size = UDim2.fromOffset(190, 46),
 		BackgroundColor3 = Ui.Pink,
 		Text = "Music: on",
@@ -285,8 +358,8 @@ local warningText = Ui.text({
 
 local sleepSign = Ui.make("BillboardGui", {
 	Name = "SleepSign",
-	Size = UDim2.fromScale(130, 60),
-	StudsOffsetWorldSpace = Vector3.new(0, 175, 0),
+	Size = UDim2.fromScale(260, 120),
+	StudsOffsetWorldSpace = Vector3.new(0, 350, 0),
 	Adornee = map:WaitForChild("Giant"):WaitForChild("Head"),
 	Parent = gui,
 })
@@ -296,6 +369,10 @@ Ui.make("UIStroke", { Color = Ui.White, Thickness = 4, Parent = sleepText })
 local lastMood = ""
 local function onMood()
 	local mood = workspace:GetAttribute("GiantMood") or "Asleep"
+	if state.InObby then
+		-- climbers are safe, so don't interrupt their jumps
+		mood = "Asleep"
+	end
 	if mood == lastMood then
 		return
 	end
@@ -414,7 +491,7 @@ end
 
 local function updateTrail()
 	local root = rootPart()
-	local full = state.Bag > 0 and state.Bag >= Rules.capacity(state)
+	local full = not state.InObby and state.Bag > 0 and state.Bag >= Rules.capacity(state)
 	if not root or not full then
 		trail.Enabled = false
 		return
@@ -497,6 +574,22 @@ local function refresh()
 		gate.Lock.Label.Text = "LOCKED: clear " .. Ui.commas(Config.Areas[area].Cleaned - cleaned) .. " more crumbs"
 	end
 	updateTrail()
+
+	for area, button in areaButtons do
+		local open = Rules.isUnlocked(state, area)
+		button.BackgroundColor3 = if open then Ui.Green else Ui.Grey
+		button.Text = if open then Config.Areas[area].Name else "Locked: " .. Config.Areas[area].Name
+	end
+	travelButton.Text = if state.InObby then "Leave obby" else "Travel"
+	bagPanel.Visible = not state.InObby
+	if state.InObby then
+		local obby = Config.Obby
+		counterText.Text = "Stage " .. state.ObbyStage .. " / " .. obby.Stages
+		barFill.Size = UDim2.fromScale(state.ObbyStage / obby.Stages, 1)
+		nextText.Text = obby.Sections[state.ObbyStage // obby.StagesPerSection + 1]
+		rebirthButton.Visible = false
+	end
+	onMood()
 end
 
 ---------------------------------------------------------------- crumbs whizz into your bag
@@ -557,6 +650,12 @@ resize()
 refresh()
 onMood()
 Audio.startSnoring(map.Giant.Head)
+ObbyMotion.start(workspace:WaitForChild("Obby"), function()
+	local character = player.Character
+	return rootPart(), character and character:FindFirstChildOfClass("Humanoid")
+end, function()
+	return state.InObby == true
+end)
 player.CharacterAdded:Connect(Audio.followCharacter)
 if player.Character then
 	task.spawn(Audio.followCharacter, player.Character)

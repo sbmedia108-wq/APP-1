@@ -47,7 +47,7 @@ local function signal(instance, name)
 end
 for class, names in {
 	Players = { "PlayerAdded", "PlayerRemoving" }, Player = { "CharacterAdded" }, Humanoid = { "StateChanged" },
-	RemoteEvent = { "OnServerEvent", "OnClientEvent" }, GuiButton = { "Activated" }, RunService = { "Heartbeat" },
+	RemoteEvent = { "OnServerEvent", "OnClientEvent" }, GuiButton = { "Activated" }, RunService = { "Heartbeat", "PreSimulation" },
 } do
 	for _, name in names do
 		roblox.implementProperty(class, name, function(i) return signal(i, name) end, function() error("read only") end)
@@ -81,6 +81,22 @@ method("PVInstance", "PivotTo", function(self, cf)
 end)
 method("TweenService", "Create", function(_, object, _, goal)
 	return { Play = function() for k, v in goal do object[k] = v end end }
+end)
+method("Workspace", "GetServerTimeNow", function() return fakeOs.clock() end)
+method("Humanoid", "ChangeState", function() end)
+method("Workspace", "Raycast", function(_, from, way, params) -- straight down onto flat-topped parts only
+	local best, bestY
+	for _, p in params.FilterDescendantsInstances[1]:GetChildren() do
+		if p.CanCollide and (p.CFrame.Position - from).Magnitude < 40 then
+			local spot, size = p.CFrame:PointToObjectSpace(from), p.Size
+			local upright = math.abs(p.CFrame.RightVector.Y) > 0.9 -- cylinders stand on end
+			local over = upright and math.abs(spot.Y) < size.Y / 2 and math.abs(spot.Z) < size.Z / 2
+				or not upright and math.abs(spot.X) < size.X / 2 and math.abs(spot.Z) < size.Z / 2
+			local top = p.CFrame.Position.Y + (upright and size.X or size.Y) / 2
+			if over and top <= from.Y and top >= from.Y + way.Y and (not bestY or top > bestY) then best, bestY = p, top end
+		end
+	end
+	return best and { Instance = best } or nil
 end)
 method("Sound", "Play", function(self) played[self.Name] = (played[self.Name] or 0) + 1 end)
 method("Sound", "Stop", function() end)
@@ -125,7 +141,7 @@ local function runner()
 				return cache[target.Name]
 			end,
 			Instance = instances, Vector3 = roblox.Vector3, Vector2 = roblox.Vector2, CFrame = roblox.CFrame,
-			Color3 = roblox.Color3, Enum = roblox.Enum, UDim = roblox.UDim, UDim2 = roblox.UDim2,
+			Color3 = roblox.Color3, RaycastParams = { new = function() return {} end }, Enum = roblox.Enum, UDim = roblox.UDim, UDim2 = roblox.UDim2,
 			ColorSequence = roblox.ColorSequence, NumberSequence = roblox.NumberSequence,
 		}
 	end
@@ -151,10 +167,11 @@ humanoid = roblox.Instance.new("Humanoid"); humanoid.Health = 100; humanoid.Pare
 character.Parent = workspace
 player.Character = character
 local root = character:FindFirstChild("HumanoidRootPart")
-local function goTo(x, z) character:PivotTo(roblox.CFrame.new(x, 3, z)) end
+local function goTo(x, z) character:PivotTo(roblox.CFrame.new(x * 2, 3, z * 2)) end -- normal-size places on the double-size map
 -- Lune does not link Position to CFrame the way Roblox does
 for _, p in workspace:GetDescendants() do if p:IsA("BasePart") and p.Name ~= "Terrain" then p.Position = p.CFrame.Position end end
-goTo(0, 48)
+root.AssemblyLinearVelocity = roblox.Vector3.zero
+character:PivotTo(roblox.CFrame.new(900, 40, 900)) -- dropped in thin air, like Studio's "Play Here"
 player.Parent = Players
 Players.LocalPlayer = player
 
@@ -195,12 +212,15 @@ local function sweep(seconds, z)
 end
 local mood = function() return workspace:GetAttribute("GiantMood") end
 local crumbs = workspace:FindFirstChild("Crumbs")
-check("crumbs are scattered", crumbs and #crumbs:GetChildren() == 550)
+wait(1); check("dropped off the map lands you on the table", (root.Position - roblox.Vector3.new(0, 4.7, 96)).Magnitude < 2)
+root.CFrame = roblox.CFrame.new(400, -100, 0); root.Position = root.CFrame.Position; wait(0.5)
+check("falling off brings you back", (root.Position - roblox.Vector3.new(0, 4.7, 96)).Magnitude < 2)
+check("crumbs are scattered", crumbs and #crumbs:GetChildren() == 1200)
 check("spoon is in hand", character:FindFirstChild("CrumbTool") ~= nil)
 local gate2 = workspace.Map.Gates.Gate2
 check("gate starts shut", gate2.CanCollide and string.find(gate2.Lock.Label.Text, "500") ~= nil)
 
-sweep(25, 0)
+sweep(35, 0)
 check("bag fills and says so", said("Bag full") and shown("Bag", "BagText") == "BAG FULL! Go to a jar!")
 check("green trail points to a jar", workspace.Terrain:FindFirstChild("JarTrail").Enabled)
 goTo(-46, 0); wait(1)
@@ -216,7 +236,52 @@ goTo(0, 48); wait(1)
 check("walking off closes shop", not hud.Shop.Visible)
 
 goTo(0, -134); wait(1)
-check("sneaking past a gate sends you home", math.abs(root.Position.Z - 48) < 1)
+check("sneaking past a gate sends you home", math.abs(root.Position.Z - 96) < 1)
+
+-- obby
+local step = task.spawn(function() while true do signal(game:GetService("RunService"), "PreSimulation"):Fire(); realTask.wait() end end)
+local obby = workspace:FindFirstChild("Obby")
+local function pad(n) return obby:FindFirstChild("Checkpoints"):FindFirstChild(tostring(n)).CFrame end
+local function hop(cf) character:PivotTo(cf) end
+local up = roblox.CFrame.new(0, 4, 0)
+goTo(-46, 44); wait(1)
+check("obby pad takes you to the start", (root.Position - pad(0).Position).Magnitude < 6 and shown("Counter", "Left") == "Stage 0 / 50")
+hop(pad(5) * up); wait(1)
+check("skipping ahead is refused", shown("Counter", "Left") == "Stage 0 / 50" and (root.Position - pad(0).Position).Magnitude < 6)
+hop(pad(1) * up); wait(1.3)
+check("checkpoint counts and pays", shown("Counter", "Left") == "Stage 1 / 50" and shown("Side", "Coins") == "10 coins")
+hop(pad(1) * roblox.CFrame.new(20, -30, 0)); wait(0.6)
+check("falling returns you to your checkpoint", (root.Position - pad(1).Position).Magnitude < 6)
+local function frame() signal(game:GetService("RunService"), "PreSimulation"):Fire() end
+local function first(name) return obby:FindFirstChild("Course"):FindFirstChild(name) end
+root.AssemblyLinearVelocity = roblox.Vector3.zero
+hop(roblox.CFrame.new(first("Jelly").CFrame.Position + roblox.Vector3.new(0, 4.5, 0)))
+frame()
+check("jelly bounces you", root.AssemblyLinearVelocity.Y == 95)
+hop(pad(1) * up); wait(1)
+local biscuit = first("Biscuit")
+local before = biscuit.CFrame.Position; wait(0.7)
+check("biscuits slide", (biscuit.CFrame.Position - before).Magnitude > 0.5)
+hop(roblox.CFrame.new(first("HotChilli").CFrame.Position + roblox.Vector3.new(0, 1, 0)))
+local ouch = played.oops or 0
+frame(); local hits = (played.oops or 0) - ouch; wait(0.6)
+check("hot chilli sends you back", hits == 1 and (root.Position - pad(1).Position).Magnitude < 6)
+wait(1)
+local clean = true
+for n = 2, 49 do
+	hop(pad(n) * up); wait(1.25)
+	if shown("Counter", "Left") ~= "Stage " .. n .. " / 50" then clean = false; print("stuck at", n, shown("Counter", "Left")) break end
+end
+check("all checkpoints count in order", clean)
+check("giant ignores climbers", not said("ACHOO") and not said("He saw you"))
+hop(pad(50) * up); wait(1)
+check("the top gives the golden cookie", said("REACHED THE TOP") and said("GOLDEN COOKIE"))
+wait(7)
+check("then you go back to the table", (root.Position - roblox.Vector3.new(0, 4.7, 96)).Magnitude < 2 and shown("Counter", "Left"):find("999,975") ~= nil)
+check("trophy makes the bag bigger", shown("Bag", "BagText"):find("93") ~= nil)
+while mood() ~= "Asleep" do wait(0.2) end
+signal(hud.TravelPanel.Area3, "Activated"):Fire(); wait(1.2)
+check("travel to a locked area is refused", said("still locked") and math.abs(root.Position.Z - 96) < 2)
 
 -- giant
 sweep(3, 0)
@@ -235,24 +300,26 @@ while mood() == "Awake" do wait(0.2) end
 -- jump ahead: use the real scripts, just start with a richer save
 signal(Players, "PlayerRemoving"):Fire(player); wait(1)
 check("progress is saved on leaving", saved.p_1 and saved.p_1.BagLevel == 2 and saved.p_1.Remaining == 999_975)
-saved.p_1 = { Remaining = 10, Coins = 500, Tool = 8, BagLevel = 8, Rebirths = 0 }
+saved.p_1 = { Remaining = 10, Coins = 500, Tool = 8, BagLevel = 8, Rebirths = 0 } -- no trophy in this save
 player:FindFirstChild("leaderstats"):Destroy()
 goTo(0, 48)
 signal(Players, "PlayerAdded"):Fire(player); wait(1)
 check("progress is loaded on return", shown("Side", "Coins") == "500 coins")
 check("gates open when earned", not workspace.Map.Gates.Gate5.CanCollide)
 while mood() ~= "Asleep" do wait(0.2) end
-sweep(4, -536); goTo(-46, -536); wait(1)
+signal(hud.TravelPanel.Area5, "Activated"):Fire(); wait(1)
+check("travel to an open area works", math.abs(root.Position.Z + 968) < 4)
+sweep(6, -536); goTo(-46, -536); wait(1)
 check("clearing the million offers rebirth", hud.Rebirth.Visible and said("CLEARED A MILLION"))
 signal(hud.Rebirth, "Activated"):Fire(); wait(1)
 check("rebirth resets and boosts", saved.p_1.Rebirths == 1 and shown("Bag", "BagText"):find("37") ~= nil)
-check("rebirth sends you home and shuts gates", math.abs(root.Position.Z - 48) < 1 and gate2.CanCollide)
+check("rebirth sends you home and shuts gates", math.abs(root.Position.Z - 96) < 1 and gate2.CanCollide)
 local heard = {}
 for name in played do table.insert(heard, name) end
 table.sort(heard)
 print("sounds triggered: " .. table.concat(heard, ", "))
 end
-realTask.delay(50, function() print("TIMED OUT"); process.exit(1) end)
+realTask.delay(56, function() print("TIMED OUT"); process.exit(1) end)
 guard(playtest)
 print(failures == 0 and "PLAYTEST PASSED" or failures .. " PROBLEMS")
 process.exit(failures == 0 and 0 or 1)

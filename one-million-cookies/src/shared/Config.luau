@@ -17,14 +17,14 @@ Config.Areas = {
 
 -- Power multiplies crumb value. Reach is in studs.
 Config.Tools = {
-	{ Name = "Tiny Teaspoon", Cost = 0, Power = 1, Reach = 6, Color = "C8D3E0" },
-	{ Name = "Soup Spoon", Cost = 30, Power = 2, Reach = 7, Color = "FFB02E" },
-	{ Name = "Dustpan", Cost = 250, Power = 3, Reach = 8, Color = "FF5C8A" },
-	{ Name = "Cookie Broom", Cost = 1_200, Power = 5, Reach = 9, Color = "8AD14B" },
-	{ Name = "Crumb Rake", Cost = 6_000, Power = 8, Reach = 10, Color = "33C3FF" },
-	{ Name = "Mini Vacuum", Cost = 22_000, Power = 12, Reach = 11.5, Color = "9B6BFF" },
-	{ Name = "Turbo Vacuum", Cost = 65_000, Power = 18, Reach = 13, Color = "FF4D4D" },
-	{ Name = "Crumbinator 3000", Cost = 160_000, Power = 26, Reach = 15, Color = "FFD93B" },
+	{ Name = "Tiny Teaspoon", Cost = 0, Power = 1, Reach = 9, Color = "C8D3E0" },
+	{ Name = "Soup Spoon", Cost = 30, Power = 2, Reach = 10.5, Color = "FFB02E" },
+	{ Name = "Dustpan", Cost = 250, Power = 3, Reach = 12, Color = "FF5C8A" },
+	{ Name = "Cookie Broom", Cost = 1_200, Power = 5, Reach = 13.5, Color = "8AD14B" },
+	{ Name = "Crumb Rake", Cost = 6_000, Power = 8, Reach = 15, Color = "33C3FF" },
+	{ Name = "Mini Vacuum", Cost = 22_000, Power = 12, Reach = 17, Color = "9B6BFF" },
+	{ Name = "Turbo Vacuum", Cost = 65_000, Power = 18, Reach = 19.5, Color = "FF4D4D" },
+	{ Name = "Crumbinator 3000", Cost = 160_000, Power = 26, Reach = 23, Color = "FFD93B" },
 }
 
 Config.Bags = {
@@ -42,7 +42,7 @@ Config.Bags = {
 Config.RebirthBonus = 0.5
 
 Config.Crumbs = {
-	PerArea = 110,
+	PerArea = 240,
 	RespawnSeconds = 2,
 	CollectInterval = 0.15,
 }
@@ -60,7 +60,35 @@ Config.Giant = {
 Config.AutosaveSeconds = 90
 
 -- Map layout, shared by the map builder and the game.
-Config.AreaSize = 130
-Config.AreaSpacing = 134
+-- Scale makes the whole kitchen bigger. Rebuild the map after changing it.
+Config.Scale = 2
+Config.AreaSize = 130 * Config.Scale
+Config.AreaSpacing = 134 * Config.Scale
+
+Config.WalkSpeed = 32
+Config.JumpPower = 55
+Config.Gravity = 160
+
+Config.Obby = {
+	Sections = {
+		"Cookie Steps",
+		"Wafer Walk",
+		"Jelly Bounce",
+		"Sliding Biscuits",
+		"Rolling Pin Run",
+		"Vanishing Marshmallows",
+		"Chocolate Conveyors",
+		"Crumbling Crackers",
+		"Candy Cane Climb",
+		"Giant's Breakfast",
+	},
+	StagesPerSection = 5,
+	Stages = 50,
+	CoinsPerStage = 10, -- times the stage number, once per rebirth
+	FinishCoins = 2_500, -- every time you reach the top
+	TrophyBonus = 0.25, -- first finish: +25% crumbs forever
+	FallLimit = 22, -- studs below your checkpoint before you're popped back
+	MinStageSeconds = 1,
+}
 
 return Config

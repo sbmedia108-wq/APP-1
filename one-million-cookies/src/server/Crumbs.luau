@@ -47,7 +47,7 @@ local keepOut: { Vector3 } = {}
 
 local function place(crumb: Crumb)
 	crumb.x, crumb.z = freeSpot(crumb.area, keepOut)
-	crumb.part.CFrame = CFrame.new(crumb.x, 1.1, crumb.z)
+	crumb.part.CFrame = CFrame.new(crumb.x, 1.6, crumb.z)
 		* CFrame.Angles(rng:NextNumber(0, 6), rng:NextNumber(0, 6), rng:NextNumber(0, 6))
 	crumb.ready = true
 end
@@ -61,7 +61,7 @@ function Crumbs.start(map: Instance)
 	for area = 1, #Config.Areas do
 		byArea[area] = {}
 		for i = 1, Config.Crumbs.PerArea do
-			local size = rng:NextNumber(1.6, 2.8)
+			local size = rng:NextNumber(2.2, 3.8)
 			local part = Instance.new("Part")
 			part.Name = "Crumb"
 			part.Anchored = true
@@ -83,7 +83,7 @@ end
 
 -- Which area is this position in? nil when off the table.
 function Crumbs.areaAt(position: Vector3): number?
-	if math.abs(position.X) > Config.AreaSize / 2 + 5 or position.Y < -10 or position.Y > 60 then
+	if math.abs(position.X) > Config.AreaSize / 2 + 5 or position.Y < -8 or position.Y > 150 then
 		return nil
 	end
 	local area = math.floor(-position.Z / Config.AreaSpacing + 0.5) + 1

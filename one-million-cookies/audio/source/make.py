@@ -109,6 +109,11 @@ for bar, (root, notes) in enumerate(chords):
     for k in range(8): put(b+k*.5, noise(.06, 6000, 13000, 70), .022 if k % 2 else .035, .25)
     if section: 
         for off in (1, 3): put(b+off, noise(.12, 900, 3500, 40), .05, -.15)
+t = T(0.4)
+save('bounce', np.sin(2*np.pi*np.cumsum(180+420*(t/0.4)**0.6+40*np.sin(2*np.pi*16*t)*np.exp(-t*8))/SR)*np.exp(-t*8)*np.minimum(1, t/0.004), -8)
+save('oops', mix(0.6, (0, 1, mallet(67, .5)), (0.12, 1, mallet(62, .45))), -8)
+save('checkpoint', mix(1.1, (0, .8, bell(79, 1)), (0.09, 1, bell(86, 1))), -7)
+
 music = np.stack([L, R], 1)
 save('music', music, -5, fade=False)
 print('music seconds', round(total, 1))

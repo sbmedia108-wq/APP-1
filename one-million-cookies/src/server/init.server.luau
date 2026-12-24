@@ -8,6 +8,7 @@ local Rules = require(ReplicatedStorage.Shared.Rules)
 local Crumbs = require(script.Crumbs)
 local Giant = require(script.Giant)
 local HeldTool = require(script.HeldTool)
+local Obby = require(script.Obby)
 local Saves = require(script.Saves)
 
 local remotes = ReplicatedStorage.Remotes
@@ -18,6 +19,9 @@ type Session = {
 	dirty: boolean, -- something changed that the screen needs to show
 	fullWarned: boolean,
 	lastBuy: number,
+	lastTravel: number,
+	inObby: boolean,
+	lastStage: number, -- when the last checkpoint was reached
 	coins: IntValue,
 	rebirths: IntValue,
 }
@@ -36,10 +40,29 @@ local function rootOf(player: Player): BasePart?
 	return character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
-local function sendHome(player: Player)
+local function moveTo(player: Player, place: CFrame)
 	local root = rootOf(player)
 	if root and player.Character then
-		player.Character:PivotTo((map :: any).Spawn.CFrame + Vector3.new(0, 4, 0))
+		root.AssemblyLinearVelocity = Vector3.zero
+		player.Character:PivotTo(place)
+	end
+end
+
+local function sendHome(player: Player)
+	moveTo(player, (map :: any).Spawn.CFrame + Vector3.new(0, 4, 0))
+end
+
+local function toCheckpoint(player: Player, session: Session)
+	moveTo(player, Obby.standingOn(session.profile.ObbyStage))
+end
+
+local function setClimbing(player: Player, session: Session, climbing: boolean)
+	session.inObby = climbing
+	session.dirty = true
+	if climbing then
+		toCheckpoint(player, session)
+	else
+		sendHome(player)
 	end
 end
 
@@ -51,12 +74,26 @@ local function onCharacter(player: Player, character: Model)
 	if hand and session then
 		HeldTool.give(character, session.profile.Tool)
 	end
+	-- Never rely on where Roblox (or Studio's "Play Here") drops you: put players on the table ourselves.
+	local giveUp = os.clock() + 5
+	while not character:IsDescendantOf(workspace) and os.clock() < giveUp do
+		task.wait()
+	end
+	task.wait(0.1)
+	if session and player.Character == character then
+		if session.inObby then
+			toCheckpoint(player, session)
+		else
+			sendHome(player)
+		end
+	end
 end
 
 local function onJoin(player: Player)
 	if sessions[player] then
 		return
 	end
+	player.RespawnLocation = (map :: any).Spawn
 	local profile, loaded = Saves.load(player)
 	if not player.Parent then
 		Saves.forget(player)
@@ -78,6 +115,9 @@ local function onJoin(player: Player)
 		dirty = true,
 		fullWarned = false,
 		lastBuy = 0,
+		lastTravel = 0,
+		inObby = false,
+		lastStage = 0,
 		coins = coins,
 		rebirths = rebirths,
 	}
@@ -85,7 +125,7 @@ local function onJoin(player: Player)
 		onCharacter(player, character)
 	end)
 	if player.Character then
-		onCharacter(player, player.Character)
+		task.spawn(onCharacter, player, player.Character)
 	end
 	if loaded then
 		toast(player, "Run through the crumbs to scoop them up!", "good")
@@ -104,13 +144,9 @@ local function onLeave(player: Player)
 end
 
 ---------------------------------------------------------------- collecting and selling
-local function onJar(position: Vector3, area: number): boolean
-	local jar = (map :: any).Jars:FindFirstChild("Jar" .. area)
-	if not jar then
-		return false
-	end
-	local gap = (position - jar.Position) * Vector3.new(1, 0, 1)
-	return gap.Magnitude <= jar.Size.Z / 2 + 1
+local function onPad(position: Vector3, pad: BasePart): boolean
+	local gap = (position - pad.Position) * Vector3.new(1, 0, 1)
+	return gap.Magnitude <= pad.Size.Z / 2 + 1
 end
 
 local function sell(player: Player, session: Session)
@@ -136,13 +172,57 @@ local function sell(player: Player, session: Session)
 	end
 end
 
+local function climb(player: Player, session: Session, position: Vector3)
+	local profile = session.profile
+	if Obby.hasFallen(position, profile.ObbyStage) then
+		toCheckpoint(player, session)
+		return
+	end
+	local nextStage = profile.ObbyStage + 1
+	if not Obby.isOn(position, nextStage) or os.clock() - session.lastStage < Config.Obby.MinStageSeconds then
+		return
+	end
+	session.lastStage = os.clock()
+	session.dirty = true
+	local firstWin = profile.ObbyWins == 0
+	local coins, finished = Rules.reachStage(profile, nextStage)
+	if finished then
+		toast(player, "YOU REACHED THE TOP! +" .. coins .. " coins!", "big", "rebirth")
+		if firstWin then
+			toast(player, "GOLDEN COOKIE! +25% crumbs forever!", "big")
+		end
+		task.delay(6, function()
+			if sessions[player] == session and session.inObby and profile.ObbyStage == 0 then
+				setClimbing(player, session, false)
+			end
+		end)
+	elseif coins > 0 then
+		toast(player, "Checkpoint " .. nextStage .. "! +" .. coins .. " coins", "good", "checkpoint")
+	else
+		toast(player, "Checkpoint " .. nextStage .. "!", "good", "checkpoint")
+	end
+end
+
 local function update(player: Player, session: Session)
 	local root = rootOf(player)
 	if not root then
 		return
 	end
+	if session.inObby then
+		-- while celebrating at the top, don't treat the trophy pad as a fall
+		if os.clock() - session.lastStage > 7 or session.profile.ObbyStage > 0 then
+			climb(player, session, root.Position)
+		end
+		return
+	end
 	local area = Crumbs.areaAt(root.Position)
 	if not area then
+		sendHome(player) -- fell off or got lost
+		return
+	end
+	if onPad(root.Position, (map :: any).ObbyPortal) then
+		setClimbing(player, session, true)
+		toast(player, "Climb the giant cake! You keep your checkpoints.", "good", "checkpoint")
 		return
 	end
 	local profile = session.profile
@@ -151,7 +231,7 @@ local function update(player: Player, session: Session)
 		sendHome(player)
 		return
 	end
-	if profile.Bag > 0 and onJar(root.Position, area) then
+	if profile.Bag > 0 and onPad(root.Position, (map :: any).Jars["Jar" .. area]) then
 		sell(player, session)
 	end
 	Crumbs.scoop(root.Position, area, Config.Tools[profile.Tool].Reach, function(position)
@@ -196,7 +276,7 @@ remotes.Rebirth.OnServerEvent:Connect(function(player: Player)
 	end
 	session.dirty = true
 	session.fullWarned = false
-	sendHome(player)
+	setClimbing(player, session, false)
 	if player.Character then
 		HeldTool.give(player.Character, 1)
 	end
@@ -204,13 +284,48 @@ remotes.Rebirth.OnServerEvent:Connect(function(player: Player)
 	Saves.save(player, session.profile)
 end)
 
+remotes.Travel.OnServerEvent:Connect(function(player: Player, place: any)
+	local session = sessions[player]
+	if not session or os.clock() - session.lastTravel < 1 then
+		return
+	end
+	session.lastTravel = os.clock()
+	if workspace:GetAttribute("GiantMood") ~= "Asleep" then
+		toast(player, "Wait until the giant is asleep!", "bad", "full")
+	elseif place == "Obby" then
+		if not session.inObby then
+			setClimbing(player, session, true)
+		end
+	elseif place == "Table" then
+		setClimbing(player, session, false)
+	elseif type(place) == "number" and Config.Areas[place] then
+		if not Rules.isUnlocked(session.profile, place) then
+			toast(player, "That area is still locked!", "bad", "full")
+			return
+		end
+		setClimbing(player, session, false)
+		if place > 1 then
+			local z = -(place - 1) * Config.AreaSpacing + Config.AreaSize * 0.4
+			moveTo(player, CFrame.new(0, 5, z))
+		end
+	end
+end)
+
+remotes.ObbyOops.OnServerEvent:Connect(function(player: Player)
+	local session = sessions[player]
+	if session and session.inObby then
+		toCheckpoint(player, session)
+	end
+end)
+
 ---------------------------------------------------------------- start
 Crumbs.start(map)
+Obby.start(workspace:WaitForChild("Obby"))
 
 Giant.start((map :: any).Giant, function()
 	local roots = {}
-	for player in sessions do
-		local root = rootOf(player)
+	for player, session in sessions do
+		local root = if session.inObby then nil else rootOf(player) -- climbers are safe from him
 		if root then
 			roots[player] = root
 		end
@@ -271,7 +386,9 @@ while true do
 			session.dirty = false
 			session.coins.Value = session.profile.Coins
 			session.rebirths.Value = session.profile.Rebirths
-			remotes.State:FireClient(player, session.profile)
+			local view: any = table.clone(session.profile)
+			view.InObby = session.inObby
+			remotes.State:FireClient(player, view)
 		end
 	end
 end

@@ -7,16 +7,23 @@ A Roblox collector game: you're tiny, a giant dropped 1,000,000 crumbs, and you'
 ## Tested so far
 - Rules and pacing (`tests/rules.luau`): about an hour to the first rebirth, by estimate.
 - The real scripts with a pretend player (`tests/playtest.luau`).
-- **Not yet tested in Roblox Studio:** movement, feel, how the screen looks, phones, sound, several players at once.
+- First Studio playtest: map felt too small and the player fell off at the start. Both changed in version 2.
+- **Version 2 not yet tested in Studio:** the bigger map, the obby's feel and difficulty, phones, sound, several players.
 
 ## Where things are
 - `src/shared/Config.luau`: every price, area, tool, bag and giant timing.
 - `src/shared/Sounds.luau`: sound numbers and volumes.
 - `src/shared/Rules.luau`: collecting, selling, buying, rebirth.
 - `src/server`: runs the game. `src/client`: the screen, effects and audio.
-- `map/build.luau`: builds the world. `build.sh` rebuilds everything and runs the tests.
+- `map/build.luau`: builds the world. `map/obby.luau`: builds the obby and checks every jump is possible.
+- `build.sh` rebuilds everything and runs the tests.
 
 If you change the game inside Studio, those changes live only in Studio: rebuilding from here won't include them.
+
+## The obby
+50 checkpoints in ten sections, spiralling up a cake tower beside the table. Enter by the blue pad or the Travel button.
+Coins once per checkpoint per rebirth, 2,500 for each finish, and +25% crumbs forever for the first finish.
+The giant can't catch climbers.
 
 ## Sound
 The files in `audio` must be uploaded to Roblox, then each number pasted into `Sounds.luau`.

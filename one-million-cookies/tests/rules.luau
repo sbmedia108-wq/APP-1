@@ -20,12 +20,22 @@ assert(Rules.capacity(p) == 37)
 local junk = Rules.fromSave({ Coins = -5, Tool = 99, Remaining = 0 / 0, Rebirths = "x" })
 assert(junk.Coins == 0 and junk.Tool == #Config.Tools and junk.Remaining == 1_000_000 and junk.Rebirths == 0)
 assert(Rules.fromSave(nil).Tool == 1)
+local o = Rules.newProfile()
+assert(Rules.reachStage(o, 2) == 0 and o.ObbyStage == 0, "cannot skip checkpoints")
+assert(Rules.reachStage(o, 1) == 10 and Rules.reachStage(o, 1) == 0, "paid once")
+for stage = 2, 50 do Rules.reachStage(o, stage) end
+assert(o.ObbyWins == 1 and o.ObbyStage == 0 and Rules.multiplier(o) == 1.25, "trophy boost")
+local coins = o.Coins
+Rules.reachStage(o, 1)
+assert(o.Coins == coins, "second climb does not pay stages again")
+o.Remaining = 0; Rules.rebirth(o)
+assert(o.ObbyWins == 1 and o.ObbyPaid == 0 and Rules.multiplier(o) == 1.75, "trophy survives rebirth")
 print("rules: all passed")
 
 -- Rough pacing: a child who scoops about 60% as efficiently as a perfect run.
 local function play(profile, label)
 	local t, open = 0, 1
-	local size, speed = Config.AreaSize - 10, 26
+	local size, speed = Config.AreaSize - 20, Config.WalkSpeed
 	local density = Config.Crumbs.PerArea / size ^ 2
 	while profile.Remaining > 0 do
 		local area = 1
@@ -37,7 +47,7 @@ local function play(profile, label)
 		while profile.Bag < Rules.capacity(profile) and profile.Bag < profile.Remaining do
 			Rules.collect(profile, area); t += 1 / rate
 		end
-		t += 5 -- walk to the jar
+		t += 8 -- walk to the jar
 		if t % 90 < 9 then t += 9 end -- giant wakes
 		Rules.sell(profile)
 		while true do

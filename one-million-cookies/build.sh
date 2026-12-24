@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")"
 lune run map/build
+lune run map/obby
 rojo build -o build/OneMillionCookies.rbxlx
 lune run tests/rules
 lune run tests/playtest
