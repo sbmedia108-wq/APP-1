@@ -43,6 +43,30 @@ local function freeSpot(area: number, keepOut: { Vector3 }): (number, number)
 	return x, z
 end
 
+-- Each area has its own kind of crumb. A mesh inside a plain part keeps 1,200 of them cheap on phones.
+local function dress(part: Part, area: number, i: number, size: number)
+	local mesh = Instance.new("SpecialMesh")
+	mesh.MeshType = Enum.MeshType.Sphere
+	if area == 3 then -- sprinkles
+		mesh.MeshType = Enum.MeshType.Cylinder
+		part.Size = Vector3.new(size * 1.7, size * 0.6, size * 0.6)
+	elseif area == 4 then -- shiny jam blobs and biscuit bits
+		part.Size = Vector3.new(size * 1.1, size * 0.8, size)
+		part.Material = if i % 3 == 0 then Enum.Material.Sand else Enum.Material.Glass
+	elseif area == 5 then -- gold coins
+		mesh.MeshType = Enum.MeshType.Cylinder
+		part.Size = Vector3.new(size * 0.35, size * 1.3, size * 1.3)
+		part.Material = Enum.Material.Foil
+	else -- lumpy cookie crumbs, some still square at the edges
+		part.Size = Vector3.new(size * 1.2, size * 0.8, size)
+		part.Material = Enum.Material.Sand
+		if i % 4 == 0 then
+			mesh.MeshType = Enum.MeshType.Brick
+		end
+	end
+	mesh.Parent = part
+end
+
 local keepOut: { Vector3 } = {}
 
 local function place(crumb: Crumb)
@@ -69,9 +93,8 @@ function Crumbs.start(map: Instance)
 			part.CanTouch = false
 			part.CanQuery = false
 			part.CastShadow = false
-			part.Material = Enum.Material.SmoothPlastic
-			part.Size = Vector3.new(size, size * 0.8, size)
 			part.Color = Color3.fromHex(COLORS[area][i % 3 + 1])
+			dress(part, area, i, size)
 			part.Parent = holder
 			local crumb: Crumb = { part = part, area = area, x = 0, z = 0, ready = false }
 			place(crumb)

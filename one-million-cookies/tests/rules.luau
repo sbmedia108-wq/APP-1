@@ -22,14 +22,27 @@ assert(junk.Coins == 0 and junk.Tool == #Config.Tools and junk.Remaining == 1_00
 assert(Rules.fromSave(nil).Tool == 1)
 local o = Rules.newProfile()
 assert(Rules.reachStage(o, 2) == 0 and o.ObbyStage == 0, "cannot skip checkpoints")
-assert(Rules.reachStage(o, 1) == 10 and Rules.reachStage(o, 1) == 0, "paid once")
-for stage = 2, 50 do Rules.reachStage(o, stage) end
+assert(Rules.reachStage(o, 1) == 5 and Rules.reachStage(o, 1) == 0, "paid once")
+o.ObbyTime = 300.5
+for stage = 2, 100 do Rules.reachStage(o, stage) end
 assert(o.ObbyWins == 1 and o.ObbyStage == 0 and Rules.multiplier(o) == 1.25, "trophy boost")
 local coins = o.Coins
 Rules.reachStage(o, 1)
 assert(o.Coins == coins, "second climb does not pay stages again")
 o.Remaining = 0; Rules.rebirth(o)
 assert(o.ObbyWins == 1 and o.ObbyPaid == 0 and Rules.multiplier(o) == 1.75, "trophy survives rebirth")
+assert(o.ObbyBest == 300 and o.ObbyTime == 0, "best time kept")
+local v = Rules.newProfile()
+v.Perks = { Magnet = true, BigBag = true, DoubleCoins = true }
+assert(Rules.capacity(v) == 37 and math.abs(Rules.reach(v) - 12.6) < 1e-6)
+v.Friends = 9; v.Party = true
+assert(math.abs(Rules.together(v) - 2.6) < 1e-6, "friends capped at 3, party doubles")
+v.Bag = 10
+local sold, paid = Rules.sell(v)
+assert(sold == 10 and paid == 20 and v.Remaining == 999_990 and v.Total == 10, "double coins never moves the counter faster")
+v.Remaining = 0; Rules.rebirth(v)
+assert(v.Perks.BigBag and v.Total == 10 and v.Rebirths == 1)
+assert(Rules.toSave(v).Perks == nil, "passes are always checked with Roblox, never saved")
 print("rules: all passed")
 
 -- Rough pacing: a child who scoops about 60% as efficiently as a perfect run.

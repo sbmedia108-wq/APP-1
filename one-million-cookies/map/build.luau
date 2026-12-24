@@ -99,7 +99,7 @@ end
 local function cookie(parent, radius, pos, tilt)
 	local cf = CFrame.new(pos) * (tilt or CFrame.new())
 	local h = radius * 0.28
-	part(parent, "Cookie", Vector3.new(h, radius * 2, radius * 2), cf * UP, "D9964A", { shape = Enum.PartType.Cylinder })
+	part(parent, "Cookie", Vector3.new(h, radius * 2, radius * 2), cf * UP, "D9964A", { shape = Enum.PartType.Cylinder, material = Enum.Material.Sand })
 	for i = 1, 9 do
 		local a, r = i * 2.4, radius * 0.27 * math.sqrt(i)
 		local d = radius * 0.24
@@ -117,8 +117,77 @@ for _, x in { -60, 60 } do
 		part(map, "Leg", Vector3.new(26, 220, 26), Vector3.new(x, -123, z), "A96C3C", { material = Enum.Material.Wood })
 	end
 end
-part(map, "KitchenFloor", Vector3.new(1600, 4, 1900), Vector3.new(0, -235, middle), "8FE3D0")
-part(map, "KitchenWall", Vector3.new(1600, 760, 8), Vector3.new(0, 140, middle * 2 - 420), "FFE3A8")
+part(map, "KitchenFloor", Vector3.new(1600, 4, 1900), Vector3.new(0, -235, middle), "8FE3D0", { material = Enum.Material.Marble })
+local kitchen = folder("Kitchen", map)
+for ix = -4, 3 do -- big floor tiles
+	for iz = -5, 4 do
+		if (ix + iz) % 2 == 0 then
+			part(kitchen, "Tile", Vector3.new(198, 1, 188), Vector3.new(ix * 200 + 100, -232.6, middle + iz * 190 + 95), "F4FFFB", { shadow = false, material = Enum.Material.Marble })
+		end
+	end
+end
+local backZ = middle * 2 - 405
+-- left wall with a sunny window
+local wx = -780
+part(kitchen, "SideWall", Vector3.new(8, 760, 1900), Vector3.new(wx, 140, middle), "BFE9FF", { shadow = false })
+part(kitchen, "WindowSky", Vector3.new(4, 380, 620), Vector3.new(wx + 6, 210, middle + 60), "8FD8FF", { material = Enum.Material.Neon, shadow = false })
+part(kitchen, "Sun", Vector3.new(3, 120, 120), Vector3.new(wx + 9, 300, middle - 100), "FFE45C", { material = Enum.Material.Neon, shape = Enum.PartType.Cylinder, shadow = false })
+for _, c in { { 250, 170 }, { 180, 250 }, { 330, 20 } } do
+	for k = -1, 1 do
+		part(kitchen, "Cloud", Vector3.new(4, 60 - math.abs(k) * 18, 90), Vector3.new(wx + 10, c[1], middle + c[2] + k * 52), "FFFFFF", { shadow = false, shape = Enum.PartType.Cylinder })
+	end
+end
+for _, b in { { 0, 400, 24, 660 }, { 0, 20, 34, 700 } } do
+	part(kitchen, "WindowFrame", Vector3.new(20, b[3], b[4]), Vector3.new(wx + 12, b[2], middle + 60), "FFFFFF", { shadow = false })
+end
+for _, z in { -310, 0, 310 } do
+	part(kitchen, "WindowFrame", Vector3.new(16, 380, 20), Vector3.new(wx + 12, 210, middle + 60 + z), "FFFFFF", { shadow = false })
+end
+for _, z in { -370, 370 } do
+	for k = 0, 3 do
+		part(kitchen, "Curtain", Vector3.new(26, 440, 26), CFrame.new(wx + 24, 200, middle + 60 + z + (k - 1.5) * 22) * UP, k % 2 == 0 and "FF8DB8" or "FFB4CF", { shadow = false, material = Enum.Material.Fabric })
+	end
+end
+-- cupboards and worktop along the back
+for i = -3, 3 do
+	if math.abs(i) > 0 then
+		local x = i * 200
+		part(kitchen, "Cupboard", Vector3.new(190, 210, 90), Vector3.new(x, -128, backZ + 46), "FF9CCB", { shadow = false })
+		part(kitchen, "CupboardDoor", Vector3.new(166, 180, 6), Vector3.new(x, -128, backZ + 93), "FFC4E0", { shadow = false })
+		ball(kitchen, "Knob", 14, Vector3.new(x + 60, -90, backZ + 98), "FFD93B", { shadow = false })
+		part(kitchen, "WallCupboard", Vector3.new(190, 170, 60), Vector3.new(x, 330, backZ + 30), "7FD8E8", { shadow = false })
+		part(kitchen, "WallCupboardDoor", Vector3.new(166, 146, 6), Vector3.new(x, 330, backZ + 62), "B5EEF7", { shadow = false })
+		ball(kitchen, "Knob", 12, Vector3.new(x - 56, 280, backZ + 66), "FFD93B", { shadow = false })
+	end
+end
+part(kitchen, "Worktop", Vector3.new(1420, 14, 104), Vector3.new(0, -16, backZ + 52), "FFF6E0", { material = Enum.Material.Marble, shadow = false })
+for i, x in { -560, -470, -380, 420, 510 } do -- storage jars on the worktop
+	disc(kitchen, "StoreJar", 32, 80, Vector3.new(x, 32, backZ + 52), ({ "FF4F9A", "FFD93B", "7ED957", "33C3FF", "FF8A3D" })[i], { shadow = false })
+	disc(kitchen, "StoreLid", 34, 16, Vector3.new(x, 78, backZ + 52), "FFFFFF", { shadow = false })
+end
+-- lamps hanging over the table
+for _, z in { -60, middle } do -- none near the giant, so nothing hides his face
+	part(kitchen, "LampCord", Vector3.new(3, 260, 3), Vector3.new(0, 470, z), "5A2E12", { shadow = false })
+	disc(kitchen, "LampShade", 44, 26, Vector3.new(0, 338, z), "FF4F9A", { shadow = false })
+	disc(kitchen, "LampShade", 28, 20, Vector3.new(0, 360, z), "FF7FB5", { shadow = false })
+	ball(kitchen, "Bulb", 40, Vector3.new(0, 326, z), "FFF4C2", { material = Enum.Material.Neon, shadow = false })
+end
+-- breakfast things on the table, either side of the fence
+disc(kitchen, "Mug", 17, 36, Vector3.new(-96, 17, -40), "33C3FF")
+disc(kitchen, "Cocoa", 15, 1, Vector3.new(-96, 35.2, -40), "6B3A1E", { shadow = false })
+for i, s in { { -100, -36 }, { -92, -46 }, { -95, -32 } } do
+	part(kitchen, "MiniMallow", Vector3.new(7, 6, 7), CFrame.new(s[1], 36, s[2]) * CFrame.Angles(0, i, 0), i == 2 and "FFB4CF" or "FFFFFF")
+end
+part(kitchen, "MilkCarton", Vector3.new(34, 74, 34), Vector3.new(-96, 36, -190), "FFFFFF")
+part(kitchen, "MilkStripe", Vector3.new(34.6, 24, 34.6), Vector3.new(-96, 32, -190), "33C3FF")
+for _, s in { -1, 1 } do
+	part(kitchen, "MilkRoof", Vector3.new(34, 3, 25), CFrame.new(-96, 81, -190 + s * 8.5) * CFrame.Angles(rad(s * 45), 0, 0), "BFE9FF")
+end
+for i, s in { { -92, -330, "FF4F9A" }, { -104, -380, "7A4BE0" } } do -- salt and pepper
+	disc(kitchen, "Shaker", 13, 40, Vector3.new(s[1], 19, s[2]), s[3])
+	ball(kitchen, "ShakerTop", 27, Vector3.new(s[1], 40, s[2]), "E8EEF5", { material = Enum.Material.Metal })
+end
+part(map, "KitchenWall", Vector3.new(1700, 760, 8), Vector3.new(0, 140, middle * 2 - 420), "FFE3A8")
 for i = -7, 7 do
 	part(map, "WallStripe", Vector3.new(46, 760, 2), Vector3.new(i * 104, 140, middle * 2 - 415), "FFC4D6", { shadow = false })
 end
@@ -150,7 +219,7 @@ local themes = {
 		for ix = 0, 9 do
 			for iz = 0, 9 do
 				if (ix + iz) % 2 == 0 then
-					part(f, "Check", Vector3.new(tile, 0.2, tile), Vector3.new(-HALF + tile * (ix + 0.5), 0.05, z - HALF + tile * (iz + 0.5)), "FF5A5F", { shadow = false })
+					part(f, "Check", Vector3.new(tile, 0.2, tile), Vector3.new(-HALF + tile * (ix + 0.5), 0.05, z - HALF + tile * (iz + 0.5)), "FF5A5F", { shadow = false, material = Enum.Material.Fabric })
 				end
 			end
 		end
@@ -224,7 +293,7 @@ local floors = { "FFF4EC", "E8B277", "FFE69A", "FFD0E3", "FFC23D" }
 for i, info in Config.Areas do
 	local z = -(i - 1) * STEP
 	local f = folder(tostring(i), areas)
-	part(f, "Floor", Vector3.new(SIZE + 6, 1, STEP), Vector3.new(0, -0.5, z), floors[i])
+	part(f, "Floor", Vector3.new(SIZE + 6, 1, STEP), Vector3.new(0, -0.5, z), floors[i], { material = ({ Enum.Material.Fabric, Enum.Material.Sand, Enum.Material.Sand, Enum.Material.SmoothPlastic, Enum.Material.Foil })[i] })
 	themes[i](f, z)
 
 	-- sell jar
@@ -267,7 +336,7 @@ for i, info in Config.Areas do
 			g.Parent = f:FindFirstChild("Banner")
 			label(g, info.Name)
 		end
-		local gate = part(gates, "Gate" .. i, Vector3.new(SIZE + 4, 34, 2), Vector3.new(0, 17, gz), "8F7BFF", { transparency = 0.45, material = Enum.Material.ForceField, shadow = false })
+		local gate = part(gates, "Gate" .. i, Vector3.new(SIZE + 4, 34, 2), Vector3.new(0, 17, gz), "8F7BFF", { transparency = 0.6, shadow = false })
 		gate:SetAttribute("Area", i)
 		local g = Instance.new("SurfaceGui")
 		g.Name = "Lock"
@@ -298,7 +367,7 @@ keep(0, 48, 11)
 local giant = folder("Giant", map)
 local gz = middle * 2 - HALF - 135
 local SKIN, SHIRT, HAT = "FFC79A", "4C8DFF", "FF4F9A"
-ball(giant, "Body", 190, Vector3.new(0, 0, gz - 30), SHIRT)
+ball(giant, "Body", 190, Vector3.new(0, 0, gz - 30), SHIRT, { material = Enum.Material.Fabric })
 for _, y in { 22, 48 } do
 	ball(giant, "Button", 14, Vector3.new(0, y, gz - 30 + math.sqrt(95 ^ 2 - y ^ 2)), "FFD93B")
 end
@@ -316,7 +385,25 @@ for _, s in { -1, 1 } do
 	ball(giant, "Hand", 40, Vector3.new(s * 66, 19, gz + 66), SKIN)
 end
 ball(giant, "Nose", 26, Vector3.new(0, 128, gz + 62), "FFAE80")
-part(giant, "Mouth", Vector3.new(30, 6, 6), Vector3.new(0, 101, gz + 50), "B8433F")
+-- a smile made of little pieces, so it curves
+for i = -4, 4 do
+	part(giant, "Mouth", Vector3.new(7.5, 6, 7), CFrame.new(i * 6, 94 + i * i * 0.7, gz + 46 - i * i * 0.45) * CFrame.Angles(0, 0, rad(i * 8)), "B8433F")
+end
+for i = 1, 14 do -- messy hair poking out from under the cap
+	local a = i / 14 * math.pi * 2
+	ball(giant, "Hair", 24, Vector3.new(cos(a) * 54, 164 + (i % 2) * 5, gz - 6 + sin(a) * 52), "8A4B24")
+end
+for i = 1, 16 do -- frilly collar
+	local a = i / 16 * math.pi * 2
+	ball(giant, "Collar", 24, Vector3.new(cos(a) * 54, 66, gz - 12 + sin(a) * 48), "FFFFFF")
+end
+for _, s in { -1, 1 } do
+	ball(giant, "Glint", 5, Vector3.new(s * 21 + 2.5, 147, gz + 63.5), "FFFFFF", { shadow = false })
+	part(giant, "Cuff", Vector3.new(10, 38, 38), CFrame.new(s * 73, 21, gz + 54) * CFrame.Angles(0, rad(s * 60), 0), "FFFFFF", { shape = Enum.PartType.Cylinder })
+	for f = 0, 3 do
+		ball(giant, "Finger", 16, Vector3.new(s * (50 + f * 11), 10, gz + 84 - math.abs(f - 1.5) * 3), SKIN)
+	end
+end
 for i = 0, 5 do -- floppy nightcap
 	disc(giant, "Cap", 60 - i * 9, 16, Vector3.new(i * i * 1.6, 180 + i * 14, gz - 4), i % 2 == 0 and HAT or "FFFFFF")
 end
@@ -334,7 +421,7 @@ end
 
 -- open eyes start hidden: he begins the game asleep
 for _, p in giant:GetChildren() do
-	if p.Name == "EyeWhite" or p.Name == "Pupil" then
+	if p.Name == "EyeWhite" or p.Name == "Pupil" or p.Name == "Glint" then
 		p.Transparency = 1
 	end
 end
@@ -343,6 +430,55 @@ end
 local portal = disc(map, "ObbyPortal", 8, 0.6, Vector3.new(-46, 0.35, 44), "33C3FF", { material = Enum.Material.Neon, collide = false })
 floating(portal, "GIANT OBBY", 13, "BFF0FF")
 keep(-46, 44, 10)
+
+-- party jar: everybody's sales fill it up together
+local party = folder("Party", map)
+local px, pz = 0, -48
+disc(party, "Glass", 7, 20, Vector3.new(px, 10.5, pz), "DDF6FF", { transparency = 0.6, material = Enum.Material.Glass })
+local fill = disc(party, "Fill", 6.2, 18, Vector3.new(px, 9.8, pz), "FFC928", { material = Enum.Material.Neon, shadow = false })
+disc(party, "Base", 8.5, 1.6, Vector3.new(px, 0.8, pz), "FF4F9A")
+disc(party, "Lid", 7.8, 2.6, Vector3.new(px, 21.6, pz), "FF4F9A")
+ball(party, "LidKnob", 4, Vector3.new(px, 24, pz), "FFD93B")
+floating(fill, "PARTY JAR", 19, "FFE680")
+keep(px, pz, 11)
+
+-- Robux stall
+local robux = disc(map, "RobuxPad", 8, 0.6, Vector3.new(46, 0.35, 44), "FFC928", { material = Enum.Material.Neon, collide = false })
+part(map, "RobuxCounter", Vector3.new(5, 5, 16), Vector3.new(59, 2.5, 44), "FFC928", { material = Enum.Material.Foil })
+for s = 0, 4 do
+	part(map, "RobuxAwning", Vector3.new(10, 1, 3.4), CFrame.new(58, 13, 37.2 + s * 3.4) * CFrame.Angles(0, 0, rad(-14)), s % 2 == 0 and "FFFFFF" or "FFC928")
+end
+for _, s in { -8, 8 } do
+	part(map, "RobuxPost", Vector3.new(1, 13, 1), Vector3.new(60, 6.5, 44 + s), "FFFFFF")
+end
+floating(robux, "EXTRAS SHOP", 19, "FFE680")
+keep(46, 44, 10)
+keep(59, 44, 10)
+
+-- three leaderboards behind the start pad
+local boards = folder("Boards", map)
+for i, info in { { "Total", "MOST CRUMBS EVER", "FF4F9A" }, { "Rebirths", "MOST REBIRTHS", "7A4BE0" }, { "Obby", "FASTEST OBBY", "2A9FE0" } } do
+	local at = CFrame.new((i - 2) * 38, 15, 65) -- players see the -Z side
+	part(boards, "Frame", Vector3.new(34, 30, 1.4), at * CFrame.new(0, 0, 0.8), info[3])
+	local b = part(boards, info[1], Vector3.new(31, 27, 1), at, "FFF6E0")
+	local g = Instance.new("SurfaceGui")
+	g.Name = "Gui"
+	g.Face = Enum.NormalId.Front
+	g.CanvasSize = Vector2.new(620, 540)
+	g.Parent = b
+	local title = label(g, info[2])
+	title.Name = "Title"
+	title.Size = UDim2.new(0.94, 0, 0, 62)
+	title.Position = UDim2.new(0.03, 0, 0, 10)
+	for row = 1, 10 do
+		local t = label(g, row == 1 and "Be the first!" or "", "5A2E12")
+		t.Name = "Row" .. row
+		t.Size = UDim2.new(0.9, 0, 0, 38)
+		t.Position = UDim2.new(0.05, 0, 0, 78 + (row - 1) * 45)
+		t.TextXAlignment = Enum.TextXAlignment.Left
+		t:FindFirstChild("UIStroke"):Destroy()
+	end
+end
 
 ------------------------------------------------------------------ make it all huge
 for _, item in map:GetDescendants() do

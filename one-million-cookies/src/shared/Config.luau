@@ -57,6 +57,26 @@ Config.Giant = {
 	MoveLimit = 1.5, -- studs you can drift before he spots you
 }
 
+-- Pay-once Robux upgrades. Nothing here is needed to finish the game: they only make it quicker or fancier.
+-- Id = the pass number from your Roblox Creator Dashboard. While it's 0 the pass can't be bought
+-- (in Studio, pressing the button gives it to you free so you can try it).
+Config.Passes = {
+	{ Key = "Magnet", Name = "Crumb Magnet", About = "Scoop from 40% further away", Price = 25, Id = 0, Color = "33C3FF" },
+	{ Key = "BigBag", Name = "Bigger Bag", About = "Every bag holds 50% more", Price = 40, Id = 0, Color = "35C25F" },
+	{ Key = "DoubleCoins", Name = "Double Coins", About = "2x coins every time you sell", Price = 75, Id = 0, Color = "F08A00" },
+	{ Key = "VIP", Name = "VIP", About = "Gold crown, sparkle trail and VIP name tag", Price = 150, Id = 0, Color = "7A4BE0" },
+}
+
+-- Playing together
+Config.FriendBonus = 0.1 -- +10% crumbs for each friend in the same server
+Config.FriendMax = 3
+Config.Party = {
+	BagsAlone = 8, -- full bags to fill the party jar when playing alone
+	BagsPerExtraPlayer = 4,
+	Seconds = 45, -- everyone scoops double for this long
+}
+Config.BoardRefreshSeconds = 90
+
 Config.AutosaveSeconds = 90
 
 -- Map layout, shared by the map builder and the game.
@@ -81,11 +101,21 @@ Config.Obby = {
 		"Crumbling Crackers",
 		"Candy Cane Climb",
 		"Giant's Breakfast",
+		"Toaster Pop",
+		"Spinning Plates",
+		"Liquorice Tightrope",
+		"Sugar Pillars",
+		"Chilli Dodge",
+		"Jelly Towers",
+		"Swinging Wafers",
+		"Marshmallow Storm",
+		"Cracker Dash",
+		"Cherry On Top",
 	},
 	StagesPerSection = 5,
-	Stages = 50,
-	CoinsPerStage = 10, -- times the stage number, once per rebirth
-	FinishCoins = 2_500, -- every time you reach the top
+	Stages = 100,
+	CoinsPerStage = 5, -- times the stage number, once per rebirth
+	FinishCoins = 10_000, -- every time you reach the top
 	TrophyBonus = 0.25, -- first finish: +25% crumbs forever
 	FallLimit = 22, -- studs below your checkpoint before you're popped back
 	MinStageSeconds = 1,

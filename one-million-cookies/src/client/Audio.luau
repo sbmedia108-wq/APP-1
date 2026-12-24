@@ -5,6 +5,7 @@ local RunService = game:GetService("RunService")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 
+local MusicBox = require("./MusicBox")
 local Sounds = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Sounds"))
 
 local Audio = {}
@@ -54,23 +55,29 @@ function Audio.play(name: string, speed: number?)
 end
 
 ---------------------------------------------------------------- music
-local music = players.music
+-- The uploaded track if there is one, otherwise the built-in music box.
+local music: any = players.music
+if not music then
+	music = MusicBox.start(Sounds.scoop.Backup :: string, Sounds.music.Volume)
+end
 local musicOn, tense = true, false
 
 local function setMusicVolume()
-	if music then
-		local volume = if not musicOn then 0 elseif tense then Sounds.music.Volume * 0.25 else Sounds.music.Volume
-		TweenService:Create(music, TweenInfo.new(0.5), { Volume = volume }):Play()
-	end
+	local volume = if not musicOn then 0 elseif tense then Sounds.music.Volume * 0.25 else Sounds.music.Volume
+	TweenService:Create(music, TweenInfo.new(0.5), { Volume = volume }):Play()
 end
 
-if music then
+if music:IsA("Sound") then
 	music.Looped = true
 	music:Play()
 end
 
-function Audio.hasMusic(): boolean
-	return music ~= nil
+-- A bit faster during a cookie party.
+function Audio.setParty(on: boolean)
+	MusicBox.Speed = if on then 1.25 else 1
+	if music:IsA("Sound") then
+		music.PlaybackSpeed = if on then 1.12 else 1
+	end
 end
 
 function Audio.toggleMusic(): boolean

@@ -5,10 +5,17 @@ A Roblox collector game: you're tiny, a giant dropped 1,000,000 crumbs, and you'
 **To play:** open `game/OneMillionCookies.rbxlx` in Roblox Studio (File > Open from File) and press Play.
 
 ## Tested so far
-- Rules and pacing (`tests/rules.luau`): about an hour to the first rebirth, by estimate.
-- The real scripts with a pretend player (`tests/playtest.luau`).
-- First Studio playtest: map felt too small and the player fell off at the start. Both changed in version 2.
-- **Version 2 not yet tested in Studio:** the bigger map, the obby's feel and difficulty, phones, sound, several players.
+- `tests/rules.luau`: the rules and pacing, about an hour to the first rebirth by estimate.
+- `tests/playtest.luau`: the real scripts with a pretend player. Not physics, feel or sound.
+- Played in Studio: version 2. **Version 3 not yet.** Real purchases, worldwide leaderboards, invites and friend bonuses
+  only work in a published game, so they need testing there.
+
+## Robux extras
+Four pay-once passes in `Config.Passes`. Create each one in the Creator Dashboard, then put its number in `Id` and make sure
+the prices match. While `Id` is 0, Studio gives the pass free for testing and the live game says "Not on sale yet".
+
+## Playing together
+Worldwide top tens, +10% crumbs per friend in the server (up to 3), and a party jar that everyone's sales fill.
 
 ## Where things are
 - `src/shared/Config.luau`: every price, area, tool, bag and giant timing.
@@ -21,18 +28,13 @@ A Roblox collector game: you're tiny, a giant dropped 1,000,000 crumbs, and you'
 If you change the game inside Studio, those changes live only in Studio: rebuilding from here won't include them.
 
 ## The obby
-50 checkpoints in ten sections, spiralling up a cake tower beside the table. Enter by the blue pad or the Travel button.
-Coins once per checkpoint per rebirth, 2,500 for each finish, and +25% crumbs forever for the first finish.
+100 checkpoints in twenty sections, spiralling up a cake tower beside the table. Enter by the blue pad or the Travel button.
+Coins once per checkpoint per rebirth, 10,000 for each finish, and +25% crumbs forever for the first finish.
 The giant can't catch climbers.
 
 ## Sound
-The files in `audio` must be uploaded to Roblox, then each number pasted into `Sounds.luau`.
-Until then, stand-in Roblox sounds play and there is no music.
-
-- Made from scratch by `audio/source/make.py`: everything except the giant.
-- Made with ElevenLabs on a free plan: `giant_snore`, `giant_stir`, `giant_sneeze`. Free-plan audio is
-  generally non-commercial, so replace these or remake them on a paid plan before selling anything.
+All audio is original, made by `audio/source/make.py`. Roblox only plays audio uploaded to your account: upload the files in
+`audio`, then paste each number into `Sounds.luau`. Until then, simple stand-in sounds and a built-in music box play.
 
 ## Later
-Crates (earned coins only), outfits, decoratable cookie house, pay-once Robux upgrades.
-Before any Robux sales, add session locking to `Saves.luau` so two servers can't save over each other.
+Crates (earned coins only), outfits, decoratable cookie house.

@@ -114,6 +114,32 @@ save('bounce', np.sin(2*np.pi*np.cumsum(180+420*(t/0.4)**0.6+40*np.sin(2*np.pi*1
 save('oops', mix(0.6, (0, 1, mallet(67, .5)), (0.12, 1, mallet(62, .45))), -8)
 save('checkpoint', mix(1.1, (0, .8, bell(79, 1)), (0.09, 1, bell(86, 1))), -7)
 
+# ---------------------------------------------------------------- the giant's voice: a buzzing throat through mouth-shaped filters
+def voice(s, pitch, mouth, breath, env):
+    """pitch and env are curves over time; mouth is a list of (Hz start, Hz end, width, gain)."""
+    n = int(s*SR); t = np.arange(n)/SR; x = np.linspace(0, 1, n)
+    f = np.interp(x, *zip(*pitch)) * (1 + 0.02*np.sin(2*np.pi*5*t))
+    phase = np.cumsum(f)/SR
+    out = np.zeros(n)
+    for h in range(1, 45):
+        hz = f*h
+        gain = sum(g/(1+((hz-np.interp(x, [0, 1], [a, b]))/w)**2) for a, b, w, g in mouth)
+        out += np.sin(2*np.pi*h*phase + h*h*0.7)*gain/h**0.5*(hz < 9000)
+    out /= np.abs(out).max()
+    air = noise(s, 300, 2600, 0, 0.01)
+    return (out*(1-breath) + air*breath)*np.interp(x, *zip(*env))
+
+flutter = 1 - 0.55*(0.5+0.5*np.sin(2*np.pi*22*T(1.7)))  # the rattle in a snore
+inhale = voice(1.7, [(0, 62), (.6, 78), (1, 70)], [(420, 620, 160, 1), (1100, 1300, 250, .5)], .45, [(0, 0), (.25, .7), (.8, 1), (1, 0)])*flutter
+t = T(1.5); whistle = np.sin(2*np.pi*np.cumsum(880-330*(t/1.5)+18*np.sin(2*np.pi*6*t))/SR)*np.sin(np.pi*t/1.5)**1.5
+save('giant_snore', mix(4.0, (0, 1, inhale), (2.0, .22, whistle), (2.0, .3, noise(1.5, 400, 2200, 1.4, .3))), -8)
+save('giant_stir', mix(2.3, (0, .8, voice(.8, [(0, 85), (1, 78)], [(300, 340, 110, 1), (900, 900, 200, .2)], .12, [(0, 0), (.2, 1), (.8, .8), (1, 0)])),
+                       (1.0, 1, voice(1.1, [(0, 88), (.5, 105), (1, 175)], [(480, 620, 140, 1), (1050, 1200, 200, .6), (2500, 2500, 300, .15)], .15, [(0, 0), (.12, 1), (.7, .9), (1, 0)]))), -8)
+save('giant_sneeze', mix(2.6, (0, .5, voice(.35, [(0, 150), (1, 190)], [(700, 800, 160, 1), (1200, 1300, 200, .7)], .3, [(0, 0), (.3, 1), (1, 0)])),
+                         (.45, .7, voice(.4, [(0, 170), (1, 230)], [(700, 850, 160, 1), (1200, 1350, 200, .7)], .3, [(0, 0), (.3, 1), (1, 0)])),
+                         (1.0, 1, voice(.55, [(0, 210), (.3, 160), (1, 85)], [(750, 320, 170, 1), (1300, 850, 220, .7)], .5, [(0, 0), (.05, 1), (.6, .8), (1, 0)])),
+                         (1.0, .9, noise(1.5, 250, 5200, 3.2, .01))), -6)
+
 music = np.stack([L, R], 1)
 save('music', music, -5, fade=False)
 print('music seconds', round(total, 1))

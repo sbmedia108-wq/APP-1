@@ -5,10 +5,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Rules = require(ReplicatedStorage.Shared.Rules)
+local Boards = require(script.Boards)
+local Cosmetics = require(script.Cosmetics)
 local Crumbs = require(script.Crumbs)
 local Giant = require(script.Giant)
 local HeldTool = require(script.HeldTool)
 local Obby = require(script.Obby)
+local Party = require(script.Party)
+local Passes = require(script.Passes)
 local Saves = require(script.Saves)
 
 local remotes = ReplicatedStorage.Remotes
@@ -22,7 +26,8 @@ type Session = {
 	lastTravel: number,
 	inObby: boolean,
 	lastStage: number, -- when the last checkpoint was reached
-	coins: IntValue,
+	lastTick: number,
+	cleared: NumberValue,
 	rebirths: IntValue,
 }
 local sessions: { [Player]: Session } = {}
@@ -66,6 +71,40 @@ local function setClimbing(player: Player, session: Session, climbing: boolean)
 	end
 end
 
+local function headCount(): number
+	local count = 0
+	for _ in sessions do
+		count += 1
+	end
+	return count
+end
+
+---------------------------------------------------------------- friends
+-- Everyone gets +10% for each friend here, so it pays to play together.
+local function countFriends()
+	for player, session in table.clone(sessions) do
+		local friends = 0
+		for other in table.clone(sessions) do
+			if other ~= player then
+				local ok, yes = pcall(function()
+					return player:IsFriendsWith(other.UserId)
+				end)
+				if ok and yes then
+					friends += 1
+				end
+			end
+		end
+		if session.profile.Friends ~= friends then
+			if friends > session.profile.Friends then
+				local bonus = math.min(friends, Config.FriendMax) * Config.FriendBonus * 100
+				toast(player, "Playing with friends: +" .. math.floor(bonus + 0.5) .. "% crumbs!", "good", "checkpoint")
+			end
+			session.profile.Friends = friends
+			session.dirty = true
+		end
+	end
+end
+
 ---------------------------------------------------------------- joining and leaving
 local function onCharacter(player: Player, character: Model)
 	character:WaitForChild("HumanoidRootPart", 10)
@@ -73,6 +112,10 @@ local function onCharacter(player: Player, character: Model)
 	local session = sessions[player]
 	if hand and session then
 		HeldTool.give(character, session.profile.Tool)
+	end
+	if session and session.profile.Perks.VIP then
+		character:WaitForChild("Head", 5)
+		Cosmetics.vip(character)
 	end
 	-- Never rely on where Roblox (or Studio's "Play Here") drops you: put players on the table ourselves.
 	local giveUp = os.clock() + 5
@@ -95,16 +138,19 @@ local function onJoin(player: Player)
 	end
 	player.RespawnLocation = (map :: any).Spawn
 	local profile, loaded = Saves.load(player)
+	profile.Perks = Passes.owned(player)
+	profile.Party = Party.isOn()
 	if not player.Parent then
+		Saves.save(player, profile, true) -- left while loading: just let go of the save
 		Saves.forget(player)
 		return
 	end
 
 	local stats = Instance.new("Folder")
 	stats.Name = "leaderstats"
-	local coins = Instance.new("IntValue")
-	coins.Name = "Coins"
-	coins.Parent = stats
+	local cleared = Instance.new("NumberValue")
+	cleared.Name = "Cleared"
+	cleared.Parent = stats
 	local rebirths = Instance.new("IntValue")
 	rebirths.Name = "Rebirths"
 	rebirths.Parent = stats
@@ -118,7 +164,8 @@ local function onJoin(player: Player)
 		lastTravel = 0,
 		inObby = false,
 		lastStage = 0,
-		coins = coins,
+		lastTick = os.clock(),
+		cleared = cleared,
 		rebirths = rebirths,
 	}
 	player.CharacterAdded:Connect(function(character)
@@ -132,15 +179,21 @@ local function onJoin(player: Player)
 	else
 		toast(player, "Saving is off right now, so this is a practice go!", "bad")
 	end
+	Boards.sendTo(player, remotes.Boards)
+	countFriends()
 end
 
 local function onLeave(player: Player)
 	local session = sessions[player]
 	sessions[player] = nil
 	if session then
-		Saves.save(player, session.profile)
+		Saves.save(player, session.profile, true)
+		if Saves.isReal(player) then
+			Boards.submit(player, session.profile)
+		end
 	end
 	Saves.forget(player)
+	countFriends()
 end
 
 ---------------------------------------------------------------- collecting and selling
@@ -155,17 +208,32 @@ local function sell(player: Player, session: Session)
 	for area = 1, #Config.Areas do
 		wasOpen[area] = Rules.isUnlocked(session.profile, area)
 	end
-	local sold = Rules.sell(session.profile)
+	local fullness = session.profile.Bag / Rules.capacity(session.profile)
+	local sold, coins = Rules.sell(session.profile)
 	if sold == 0 then
 		return
 	end
 	session.dirty = true
 	session.fullWarned = false
-	toast(player, "+" .. sold .. " coins!", "coins", "sell")
+	toast(player, "+" .. coins .. " coins!", "coins", "sell")
 	for area, info in Config.Areas do
 		if not wasOpen[area] and Rules.isUnlocked(session.profile, area) then
 			toast(player, "NEW AREA: " .. info.Name .. "!", "big", "unlock")
 		end
+	end
+	if Party.add(fullness, headCount()) then
+		for other, theirs in sessions do
+			theirs.profile.Party = true
+			theirs.dirty = true
+			toast(other, "COOKIE PARTY! Double crumbs for everyone!", "big", "rebirth")
+		end
+		task.delay(Config.Party.Seconds, function()
+			Party.finish(headCount())
+			for _, theirs in sessions do
+				theirs.profile.Party = false
+				theirs.dirty = true
+			end
+		end)
 	end
 	if before > 0 and session.profile.Remaining == 0 then
 		toast(player, "YOU CLEARED A MILLION CRUMBS! Time to rebirth!", "big", "unlock")
@@ -174,6 +242,10 @@ end
 
 local function climb(player: Player, session: Session, position: Vector3)
 	local profile = session.profile
+	-- the clock starts when you leave the first pad
+	if profile.ObbyStage == 0 and Obby.isOn(position, 0) then
+		profile.ObbyTime = 0
+	end
 	if Obby.hasFallen(position, profile.ObbyStage) then
 		toCheckpoint(player, session)
 		return
@@ -187,7 +259,7 @@ local function climb(player: Player, session: Session, position: Vector3)
 	local firstWin = profile.ObbyWins == 0
 	local coins, finished = Rules.reachStage(profile, nextStage)
 	if finished then
-		toast(player, "YOU REACHED THE TOP! +" .. coins .. " coins!", "big", "rebirth")
+		toast(player, "YOU REACHED THE TOP! Best time " .. Boards.format("Obby", profile.ObbyBest) .. ", +" .. coins .. " coins!", "big", "rebirth")
 		if firstWin then
 			toast(player, "GOLDEN COOKIE! +25% crumbs forever!", "big")
 		end
@@ -204,6 +276,11 @@ local function climb(player: Player, session: Session, position: Vector3)
 end
 
 local function update(player: Player, session: Session)
+	local elapsed = os.clock() - session.lastTick
+	session.lastTick = os.clock()
+	if session.inObby then
+		session.profile.ObbyTime += elapsed
+	end
 	local root = rootOf(player)
 	if not root then
 		return
@@ -234,7 +311,7 @@ local function update(player: Player, session: Session)
 	if profile.Bag > 0 and onPad(root.Position, (map :: any).Jars["Jar" .. area]) then
 		sell(player, session)
 	end
-	Crumbs.scoop(root.Position, area, Config.Tools[profile.Tool].Reach, function(position)
+	Crumbs.scoop(root.Position, area, Rules.reach(profile), function(position)
 		local gained = Rules.collect(profile, area)
 		if gained == 0 then
 			if not session.fullWarned then
@@ -318,9 +395,25 @@ remotes.ObbyOops.OnServerEvent:Connect(function(player: Player)
 	end
 end)
 
+Passes.start(remotes.BuyPass, function(player, pass)
+	local session = sessions[player]
+	if not session or session.profile.Perks[pass.Key] then
+		return
+	end
+	session.profile.Perks[pass.Key] = true
+	session.fullWarned = false
+	session.dirty = true
+	toast(player, "Thank you! " .. pass.Name .. " is yours forever!", "big", "unlock")
+	if pass.Key == "VIP" and player.Character then
+		Cosmetics.vip(player.Character)
+	end
+end, toast)
+
 ---------------------------------------------------------------- start
 Crumbs.start(map)
 Obby.start(workspace:WaitForChild("Obby"))
+Party.start((map :: any).Party)
+Boards.start((map :: any).Boards, remotes.Boards)
 
 Giant.start((map :: any).Giant, function()
 	local roots = {}
@@ -358,6 +451,9 @@ task.spawn(function()
 		for player, session in table.clone(sessions) do
 			if sessions[player] then
 				Saves.save(player, session.profile)
+				if Saves.isReal(player) then
+					Boards.submit(player, session.profile)
+				end
 			end
 		end
 	end
@@ -368,7 +464,7 @@ game:BindToClose(function()
 	for player, session in table.clone(sessions) do
 		waiting += 1
 		task.spawn(function()
-			Saves.save(player, session.profile)
+			Saves.save(player, session.profile, true)
 			waiting -= 1
 		end)
 	end
@@ -384,7 +480,7 @@ while true do
 		update(player, session)
 		if session.dirty then
 			session.dirty = false
-			session.coins.Value = session.profile.Coins
+			session.cleared.Value = session.profile.Total
 			session.rebirths.Value = session.profile.Rebirths
 			local view: any = table.clone(session.profile)
 			view.InObby = session.inObby

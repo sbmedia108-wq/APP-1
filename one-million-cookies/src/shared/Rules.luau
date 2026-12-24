@@ -13,13 +13,21 @@ export type Profile = {
 	ObbyStage: number, -- last checkpoint reached this climb
 	ObbyPaid: number, -- highest checkpoint paid out since the last rebirth
 	ObbyWins: number,
+	ObbyTime: number, -- seconds spent on the current climb
+	ObbyBest: number, -- fastest full climb, 0 if none
+	Total: number, -- crumbs cleared, ever
+	-- not saved: worked out fresh each visit
+	Perks: { [string]: boolean },
+	Friends: number,
+	Party: boolean,
 }
 
 local Rules = {}
 
 function Rules.newProfile(): Profile
 	return { Remaining = Config.TotalCrumbs, Coins = 0, Bag = 0, Tool = 1, BagLevel = 1, Rebirths = 0,
-		ObbyStage = 0, ObbyPaid = 0, ObbyWins = 0 }
+		ObbyStage = 0, ObbyPaid = 0, ObbyWins = 0, ObbyTime = 0, ObbyBest = 0, Total = 0,
+		Perks = {}, Friends = 0, Party = false }
 end
 
 local function whole(value: any, low: number, high: number, default: number): number
@@ -44,6 +52,12 @@ function Rules.fromSave(raw: any): Profile
 		ObbyStage = whole(raw.ObbyStage, 0, Config.Obby.Stages - 1, 0),
 		ObbyPaid = whole(raw.ObbyPaid, 0, Config.Obby.Stages, 0),
 		ObbyWins = whole(raw.ObbyWins, 0, 1e6, 0),
+		ObbyTime = whole(raw.ObbyTime, 0, 1e8, 0),
+		ObbyBest = whole(raw.ObbyBest, 0, 1e8, 0),
+		Total = whole(raw.Total, 0, 1e15, 0),
+		Perks = {},
+		Friends = 0,
+		Party = false,
 	}
 end
 
@@ -58,6 +72,9 @@ function Rules.toSave(profile: Profile)
 		ObbyStage = profile.ObbyStage,
 		ObbyPaid = profile.ObbyPaid,
 		ObbyWins = profile.ObbyWins,
+		ObbyTime = math.floor(profile.ObbyTime),
+		ObbyBest = profile.ObbyBest,
+		Total = profile.Total,
 	}
 end
 
@@ -66,7 +83,16 @@ function Rules.multiplier(profile: Profile): number
 end
 
 function Rules.capacity(profile: Profile): number
-	return math.floor(Config.Bags[profile.BagLevel].Capacity * Rules.multiplier(profile))
+	return math.floor(Config.Bags[profile.BagLevel].Capacity * Rules.multiplier(profile) * (if profile.Perks.BigBag then 1.5 else 1))
+end
+
+function Rules.reach(profile: Profile): number
+	return Config.Tools[profile.Tool].Reach * (if profile.Perks.Magnet then 1.4 else 1)
+end
+
+-- Extra from friends and parties. Free for everyone.
+function Rules.together(profile: Profile): number
+	return (1 + math.min(profile.Friends, Config.FriendMax) * Config.FriendBonus) * (if profile.Party then 2 else 1)
 end
 
 function Rules.isUnlocked(profile: Profile, area: number): boolean
@@ -79,7 +105,8 @@ function Rules.collect(profile: Profile, area: number): number
 	if not Rules.isUnlocked(profile, area) then
 		return 0
 	end
-	local worth = math.floor(Config.Areas[area].Value * Config.Tools[profile.Tool].Power * Rules.multiplier(profile))
+	local worth = math.floor(Config.Areas[area].Value * Config.Tools[profile.Tool].Power
+		* Rules.multiplier(profile) * Rules.together(profile))
 	local gained = math.min(worth, Rules.capacity(profile) - profile.Bag)
 	if gained <= 0 then
 		return 0
@@ -89,12 +116,15 @@ function Rules.collect(profile: Profile, area: number): number
 end
 
 -- Selling is what makes the big counter drop, so lost crumbs never count.
-function Rules.sell(profile: Profile): number
+-- Returns crumbs sold and coins earned.
+function Rules.sell(profile: Profile): (number, number)
 	local sold = profile.Bag
 	profile.Bag = 0
-	profile.Coins += sold
+	local coins = sold * (if profile.Perks.DoubleCoins then 2 else 1)
+	profile.Coins += coins
+	profile.Total += sold
 	profile.Remaining = math.max(0, profile.Remaining - sold)
-	return sold
+	return sold, coins
 end
 
 function Rules.loseBag(profile: Profile): number
@@ -129,14 +159,11 @@ function Rules.rebirth(profile: Profile): boolean
 	if profile.Remaining > 0 then
 		return false
 	end
-	local rebirths, stage, wins = profile.Rebirths + 1, profile.ObbyStage, profile.ObbyWins
-	local fresh = Rules.newProfile()
-	for key, value in pairs(fresh :: any) do
-		(profile :: any)[key] = value
+	profile.Rebirths += 1
+	local fresh = Rules.newProfile() :: any
+	for _, key in { "Remaining", "Coins", "Bag", "Tool", "BagLevel", "ObbyPaid" } do
+		(profile :: any)[key] = fresh[key]
 	end
-	profile.Rebirths = rebirths
-	profile.ObbyStage = stage
-	profile.ObbyWins = wins
 	return true
 end
 
@@ -155,6 +182,9 @@ function Rules.reachStage(profile: Profile, stage: number): (number, boolean)
 	if finished then
 		coins += math.floor(Config.Obby.FinishCoins * Rules.multiplier(profile))
 		profile.ObbyWins += 1
+		local seconds = math.max(1, math.floor(profile.ObbyTime))
+		profile.ObbyBest = if profile.ObbyBest == 0 then seconds else math.min(profile.ObbyBest, seconds)
+		profile.ObbyTime = 0
 		profile.ObbyStage = 0
 	end
 	profile.Coins += coins

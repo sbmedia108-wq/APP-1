@@ -16,6 +16,8 @@
         "Collected": { "$className": "RemoteEvent" },
         "Buy": { "$className": "RemoteEvent" },
         "Rebirth": { "$className": "RemoteEvent" },
+        "BuyPass": { "$className": "RemoteEvent" },
+        "Boards": { "$className": "RemoteEvent" },
         "Travel": { "$className": "RemoteEvent" },
         "ObbyOops": { "$className": "RemoteEvent" }
       }
@@ -36,8 +38,16 @@
         "Brightness": 2.5,
         "Ambient": [0.55, 0.5, 0.6],
         "OutdoorAmbient": [0.65, 0.62, 0.7],
-        "GlobalShadows": true
-      }
+        "GlobalShadows": true,
+        "Technology": "Future",
+        "ShadowSoftness": 0.3,
+        "EnvironmentDiffuseScale": 0.6,
+        "EnvironmentSpecularScale": 0.8
+      },
+      "Atmosphere": { "$className": "Atmosphere", "$properties": { "Density": 0.18, "Offset": 0.1, "Haze": 0.6, "Glare": 0.2, "Color": [1, 0.95, 0.88], "Decay": [1, 0.82, 0.75] } },
+      "Bloom": { "$className": "BloomEffect", "$properties": { "Intensity": 0.45, "Size": 24, "Threshold": 1.6 } },
+      "Colour": { "$className": "ColorCorrectionEffect", "$properties": { "Brightness": 0.02, "Contrast": 0.08, "Saturation": 0.18, "TintColor": [1, 0.985, 0.96] } },
+      "SunRays": { "$className": "SunRaysEffect", "$properties": { "Intensity": 0.06, "Spread": 0.6 } }
     }
   }
 }

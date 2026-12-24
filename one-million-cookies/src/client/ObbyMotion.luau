@@ -33,6 +33,19 @@ local function animate(now: number): { [any]: CFrame }
 			local after = mover.home * CFrame.new(math.sin(turn * math.pi * 2) * mover.distance, 0, 0)
 			mover.part.CFrame = after
 			shifts[mover.part] = after * before:Inverse()
+		elseif mover.motion ~= "Blink" and mover.motion ~= "Spin" then
+			local wave = math.sin(turn * math.pi * 2) * mover.distance
+			local before = mover.part.CFrame
+			local after = mover.home
+			if mover.motion == "Lift" then
+				after = mover.home + Vector3.new(0, wave, 0)
+			elseif mover.motion == "Swing" then
+				after = mover.home * CFrame.Angles(0, math.rad(wave), 0)
+			elseif mover.motion == "Turn" then
+				after = mover.home * CFrame.Angles(turn * math.pi * 2, 0, 0) -- plates stand on end, so they turn about X
+			end
+			mover.part.CFrame = after
+			shifts[mover.part] = after * before:Inverse()
 		elseif mover.motion == "Spin" then
 			mover.part.CFrame = mover.home * CFrame.Angles(0, turn * math.pi * 2, 0)
 		elseif turn < 0.5 then
@@ -76,7 +89,7 @@ local function touchesHazard(position: Vector3): boolean
 end
 
 local function react(root: any, humanoid: any, shifts: { [any]: CFrame })
-	local below = workspace:Raycast(root.Position, Vector3.new(0, -4.2, 0), rayParams)
+	local below = workspace:Raycast(root.Position, Vector3.new(0, -4.6, 0), rayParams)
 	local floor: any = below and below.Instance
 	if floor then
 		if shifts[floor] then

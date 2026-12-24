@@ -1,12 +1,15 @@
 --!strict
 -- Everything the player sees: counter, bag, shop, giant warnings, gates and sparkles.
 local Players = game:GetService("Players")
+local MarketplaceService = game:GetService("MarketplaceService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local SocialService = game:GetService("SocialService")
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
 local Rules = require(ReplicatedStorage.Shared:WaitForChild("Rules"))
 local Audio = require(script:WaitForChild("Audio"))
+local GiantShow = require(script:WaitForChild("GiantShow"))
 local ObbyMotion = require(script:WaitForChild("ObbyMotion"))
 local Ui = require(script:WaitForChild("Ui"))
 
@@ -41,64 +44,76 @@ local function tween(object: Instance, seconds: number, goal: { [string]: any },
 	return animation
 end
 
----------------------------------------------------------------- top: the big counter
-local counter = Ui.panel({
-	Name = "Counter",
-	AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.new(0.5, 0, 0, 8),
-	Size = UDim2.fromOffset(400, 118),
+---------------------------------------------------------------- left: counter, coins and main buttons
+-- The top middle of the screen is kept empty on purpose: that's where the giant's face appears.
+local BLUE = Color3.fromHex("2A9FE0")
+local side = Ui.make("Frame", {
+	Name = "Side",
+	Position = UDim2.fromOffset(12, 8),
+	Size = UDim2.fromOffset(250, 350),
+	BackgroundTransparency = 1,
 	Parent = gui,
 })
-scaled(counter)
+scaled(side)
+local counter = Ui.panel({ Name = "Counter", Size = UDim2.fromOffset(250, 88), Parent = side })
 local counterText = Ui.text({
 	Name = "Left",
-	Position = UDim2.fromOffset(16, 6),
-	Size = UDim2.new(1, -32, 0, 46),
-	Text = "1,000,000 crumbs left",
+	Position = UDim2.fromOffset(12, 6),
+	Size = UDim2.new(1, -24, 0, 34),
+	Text = "",
 	Parent = counter,
 })
 local barBack = Ui.make("Frame", {
-	Position = UDim2.fromOffset(20, 56),
-	Size = UDim2.new(1, -40, 0, 20),
+	Position = UDim2.fromOffset(14, 43),
+	Size = UDim2.new(1, -28, 0, 13),
 	BackgroundColor3 = Color3.fromHex("E9D3B0"),
 	BorderSizePixel = 0,
 	Parent = counter,
 })
-Ui.round(barBack, 10)
+Ui.round(barBack, 7)
 local barFill = Ui.make("Frame", {
 	Size = UDim2.fromScale(0, 1),
 	BackgroundColor3 = Ui.Pink,
 	BorderSizePixel = 0,
 	Parent = barBack,
 })
-Ui.round(barFill, 10)
+Ui.round(barFill, 7)
 local nextText = Ui.text({
 	Name = "Next",
-	Position = UDim2.fromOffset(16, 82),
-	Size = UDim2.new(1, -32, 0, 26),
+	Position = UDim2.fromOffset(12, 61),
+	Size = UDim2.new(1, -24, 0, 20),
 	TextColor3 = Ui.Purple,
 	Text = "",
 	Parent = counter,
 })
+local coinPill = Ui.panel({
+	Position = UDim2.fromOffset(0, 98),
+	Size = UDim2.fromOffset(190, 46),
+	BackgroundColor3 = Ui.Gold,
+	Parent = side,
+})
+local coinText = Ui.text({
+	Name = "Coins",
+	Position = UDim2.fromOffset(12, 7),
+	Size = UDim2.new(1, -24, 1, -14),
+	Text = "",
+	Parent = coinPill,
+})
 
----------------------------------------------------------------- left: coins and buttons
-local side = Ui.make("Frame", {
-	Name = "Side",
-	AnchorPoint = Vector2.new(0, 0.5),
-	Position = UDim2.new(0, 14, 0.42, 0),
-	Size = UDim2.fromOffset(190, 270),
+---------------------------------------------------------------- right: extras, friends and music
+local right = Ui.make("Frame", {
+	Name = "Right",
+	AnchorPoint = Vector2.new(1, 0.5),
+	Position = UDim2.new(1, -12, 0.47, 0),
+	Size = UDim2.fromOffset(160, 262),
 	BackgroundTransparency = 1,
 	Parent = gui,
 })
-scaled(side)
-local coinPill = Ui.panel({ Size = UDim2.fromOffset(190, 56), BackgroundColor3 = Ui.Gold, Parent = side })
-local coinText = Ui.text({
-	Name = "Coins",
-	Position = UDim2.fromOffset(12, 9),
-	Size = UDim2.new(1, -24, 1, -18),
-	Text = "0 coins",
-	Parent = coinPill,
-})
+scaled(right)
+local partyPill = Ui.panel({ Name = "Party", Size = UDim2.fromOffset(160, 42), BackgroundColor3 = Color3.fromHex("FFE9A8"), Parent = right })
+local partyFill = Ui.make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Ui.Gold, BorderSizePixel = 0, Parent = partyPill })
+Ui.round(partyFill, 20)
+local partyText = Ui.text({ Name = "PartyText", Position = UDim2.fromOffset(10, 8), Size = UDim2.new(1, -20, 1, -16), ZIndex = 2, Text = "", Parent = partyPill })
 
 ---------------------------------------------------------------- bottom: the bag
 local bagPanel = Ui.panel({
@@ -130,7 +145,7 @@ local bagText = Ui.text({
 local shop = Ui.panel({
 	Name = "Shop",
 	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.55),
+	Position = UDim2.fromScale(0.5, 0.52),
 	Size = UDim2.fromOffset(600, 370),
 	Visible = false,
 	ZIndex = 5,
@@ -145,12 +160,16 @@ Ui.text({
 	TextXAlignment = Enum.TextXAlignment.Left,
 	Parent = shop,
 })
-local travelPanel: any = nil
-local function showShop(open: boolean)
-	if travelPanel then
-		travelPanel.Visible = false
+-- only one window open at a time
+local panels: { [string]: Frame } = { Shop = shop }
+local function openPanel(name: string?)
+	for key, panel in panels do
+		panel.Visible = key == name
 	end
-	shop.Visible = open
+end
+local function togglePanel(name: string)
+	Audio.play("click")
+	openPanel(if panels[name].Visible then nil else name)
 end
 Ui.button({
 	Name = "Close",
@@ -162,7 +181,7 @@ Ui.button({
 	Parent = shop,
 }, function()
 	Audio.play("click")
-	showShop(false)
+	openPanel(nil)
 end)
 
 local function card(kind: string, title: string, x: number, color: Color3)
@@ -217,48 +236,53 @@ local setBag = card("Bag", "BAG", 310, Color3.fromHex("2A9FE0"))
 
 local shopButton = Ui.button({
 	Name = "OpenShop",
-	Position = UDim2.fromOffset(0, 70),
-	Size = UDim2.fromOffset(190, 66),
+	Position = UDim2.fromOffset(0, 154),
+	Size = UDim2.fromOffset(190, 54),
 	BackgroundColor3 = Ui.Purple,
 	Text = "Upgrades",
 	Parent = side,
 }, function()
-	Audio.play("click")
-	showShop(not shop.Visible)
+	togglePanel("Shop")
 end)
 
+-- windows that share one look: a title, a close button, and whatever goes inside
+local function window(name: string, title: string, size: Vector2, color: Color3): Frame
+	local panel = Ui.panel({
+		Name = name,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.52),
+		Size = UDim2.fromOffset(size.X, size.Y),
+		Visible = false,
+		ZIndex = 5,
+		Parent = gui,
+	}, color)
+	scaled(panel)
+	Ui.text({
+		Position = UDim2.fromOffset(20, 14),
+		Size = UDim2.new(1, -110, 0, 44),
+		Text = title,
+		TextColor3 = color,
+		TextXAlignment = Enum.TextXAlignment.Left,
+		Parent = panel,
+	})
+	Ui.button({
+		Name = "Close",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -14, 0, 12),
+		Size = UDim2.fromOffset(54, 50),
+		BackgroundColor3 = Ui.Red,
+		Text = "X",
+		Parent = panel,
+	}, function()
+		Audio.play("click")
+		openPanel(nil)
+	end)
+	panels[name] = panel
+	return panel
+end
+
 ---------------------------------------------------------------- travel
-local travel = Ui.panel({
-	Name = "TravelPanel",
-	AnchorPoint = Vector2.new(0.5, 0.5),
-	Position = UDim2.fromScale(0.5, 0.55),
-	Size = UDim2.fromOffset(440, 480),
-	Visible = false,
-	ZIndex = 5,
-	Parent = gui,
-}, Color3.fromHex("2A9FE0"))
-scaled(travel)
-travelPanel = travel
-Ui.text({
-	Position = UDim2.fromOffset(20, 14),
-	Size = UDim2.new(1, -110, 0, 44),
-	Text = "Where to?",
-	TextColor3 = Color3.fromHex("2A9FE0"),
-	TextXAlignment = Enum.TextXAlignment.Left,
-	Parent = travel,
-})
-Ui.button({
-	Name = "Close",
-	AnchorPoint = Vector2.new(1, 0),
-	Position = UDim2.new(1, -14, 0, 12),
-	Size = UDim2.fromOffset(54, 50),
-	BackgroundColor3 = Ui.Red,
-	Text = "X",
-	Parent = travel,
-}, function()
-	Audio.play("click")
-	travel.Visible = false
-end)
+local travel = window("TravelPanel", "Where to?", Vector2.new(440, 480), BLUE)
 local function place(name: string, text: string, row: number, color: Color3, target: any): TextButton
 	return Ui.button({
 		Name = name,
@@ -269,63 +293,158 @@ local function place(name: string, text: string, row: number, color: Color3, tar
 		Parent = travel,
 	}, function()
 		Audio.play("click")
-		travel.Visible = false
+		openPanel(nil)
 		remotes.Travel:FireServer(target)
 	end)
 end
-place("Obby", "Giant Obby", 1, Ui.Pink, "Obby")
+place("Obby", "Giant Obby: " .. Config.Obby.Stages .. " stages", 1, Ui.Pink, "Obby")
 local areaButtons: { TextButton } = {}
 for area, info in Config.Areas do
 	areaButtons[area] = place("Area" .. area, info.Name, area + 1, Ui.Green, area)
 end
 local travelButton = Ui.button({
 	Name = "OpenTravel",
-	Position = UDim2.fromOffset(0, 146),
-	Size = UDim2.fromOffset(190, 60),
-	BackgroundColor3 = Color3.fromHex("2A9FE0"),
+	Position = UDim2.fromOffset(0, 218),
+	Size = UDim2.fromOffset(190, 54),
+	BackgroundColor3 = BLUE,
 	Text = "Travel",
 	Parent = side,
 }, function()
-	Audio.play("click")
 	if state.InObby then
+		Audio.play("click")
 		remotes.Travel:FireServer("Table")
 	else
-		shop.Visible = false
-		travel.Visible = not travel.Visible
+		togglePanel("TravelPanel")
 	end
 end)
 
-if Audio.hasMusic() then
-	local musicButton: TextButton
-	musicButton = Ui.button({
-		Name = "Music",
-		Position = UDim2.fromOffset(0, 216),
-		Size = UDim2.fromOffset(190, 46),
-		BackgroundColor3 = Ui.Pink,
-		Text = "Music: on",
-		Parent = side,
+---------------------------------------------------------------- extras for Robux
+local extras = window("Extras", "Extras", Vector2.new(620, 470), Color3.fromHex("D98E00"))
+local passButtons: { [string]: TextButton } = {}
+for i, pass in Config.Passes do
+	local color = Color3.fromHex(pass.Color)
+	local card = Ui.panel({
+		Name = pass.Key,
+		Position = UDim2.fromOffset(20 + (i - 1) % 2 * 295, 72 + (i - 1) // 2 * 176),
+		Size = UDim2.fromOffset(285, 166),
+		BackgroundColor3 = Ui.White,
+		Parent = extras,
+	}, color)
+	Ui.text({ Position = UDim2.fromOffset(12, 8), Size = UDim2.new(1, -24, 0, 34), TextColor3 = color, Text = pass.Name, Parent = card })
+	Ui.text({ Position = UDim2.fromOffset(14, 46), Size = UDim2.new(1, -28, 0, 44), Text = pass.About, Parent = card })
+	passButtons[pass.Key] = Ui.button({
+		Name = "Buy",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.new(0.5, 0, 1, -12),
+		Size = UDim2.fromOffset(220, 52),
+		BackgroundColor3 = Ui.Green,
+		Text = pass.Price .. " Robux",
+		Parent = card,
 	}, function()
 		Audio.play("click")
-		local on = Audio.toggleMusic()
-		musicButton.Text = if on then "Music: on" else "Music: off"
-		musicButton.BackgroundColor3 = if on then Ui.Pink else Ui.Grey
+		if not state.Perks[pass.Key] then
+			remotes.BuyPass:FireServer(pass.Key)
+		end
 	end)
+	if pass.Id ~= 0 then -- show the real price from Roblox
+		task.spawn(function()
+			local ok, info = pcall(function()
+				return MarketplaceService:GetProductInfo(pass.Id, Enum.InfoType.GamePass)
+			end)
+			if ok and info.PriceInRobux and not state.Perks[pass.Key] then
+				passButtons[pass.Key].Text = info.PriceInRobux .. " Robux"
+			end
+		end)
+	end
 end
+Ui.text({
+	Position = UDim2.fromOffset(20, 428),
+	Size = UDim2.new(1, -40, 0, 28),
+	TextColor3 = Ui.Purple,
+	Text = "Pay once, keep forever. You can finish the whole game without these!",
+	Parent = extras,
+})
+
+---------------------------------------------------------------- top players
+local top = window("TopPlayers", "Top players", Vector2.new(720, 470), Ui.Pink)
+local columns: { [string]: { TextLabel } } = {}
+for i, info in { { "Total", "Most crumbs", Ui.Pink }, { "Rebirths", "Rebirths", Ui.Purple }, { "Obby", "Fastest obby", BLUE } } :: { any } do
+	local x = 20 + (i - 1) * 230
+	Ui.text({ Position = UDim2.fromOffset(x, 70), Size = UDim2.fromOffset(220, 32), TextColor3 = info[3], Text = info[2], Parent = top })
+	columns[info[1]] = {}
+	for row = 1, 10 do
+		columns[info[1]][row] = Ui.text({
+			Position = UDim2.fromOffset(x, 106 + (row - 1) * 34),
+			Size = UDim2.fromOffset(220, 26),
+			TextXAlignment = Enum.TextXAlignment.Left,
+			Text = if row == 1 then "Be the first!" else "",
+			Parent = top,
+		})
+	end
+end
+local function onBoards(boards: any)
+	for key, labels in columns do
+		for i, label in labels do
+			local row = boards[key] and boards[key][i]
+			if row then
+				local value = if key == "Obby" then string.format("%d:%02d", row.Value // 60, row.Value % 60) else Ui.short(row.Value)
+				label.Text = i .. ". " .. row.Name .. "  " .. value
+			else
+				label.Text = if i == 1 then "Be the first!" else ""
+			end
+		end
+	end
+end
+
+local function rightButton(name: string, text: string, row: number, color: Color3, onPress: () -> ()): TextButton
+	return Ui.button({
+		Name = name,
+		Position = UDim2.fromOffset(0, row * 54),
+		Size = UDim2.fromOffset(160, 46),
+		BackgroundColor3 = color,
+		Text = text,
+		Parent = right,
+	}, onPress)
+end
+rightButton("OpenExtras", "Extras", 1, Color3.fromHex("D98E00"), function()
+	togglePanel("Extras")
+end)
+rightButton("OpenTop", "Top players", 2, Ui.Pink, function()
+	togglePanel("TopPlayers")
+end)
+rightButton("Invite", "Invite friends", 3, Ui.Green, function()
+	Audio.play("click")
+	task.spawn(function()
+		local ok, allowed = pcall(function()
+			return SocialService:CanSendGameInviteAsync(player)
+		end)
+		if ok and allowed then
+			pcall(function()
+				SocialService:PromptGameInvite(player)
+			end)
+		end
+	end)
+end)
+local musicButton: TextButton
+musicButton = rightButton("Music", "Music: on", 4, BLUE, function()
+	Audio.play("click")
+	local on = Audio.toggleMusic()
+	musicButton.Text = if on then "Music: on" else "Music: off"
+	musicButton.BackgroundColor3 = if on then BLUE else Ui.Grey
+end)
 
 ---------------------------------------------------------------- rebirth
 local rebirthButton = Ui.button({
 	Name = "Rebirth",
-	AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.new(0.5, 0, 0.27, 0),
-	Size = UDim2.fromOffset(400, 100),
+	Position = UDim2.fromOffset(0, 282),
+	Size = UDim2.fromOffset(250, 66),
 	BackgroundColor3 = Ui.Pink,
 	Text = "REBIRTH!",
 	Visible = false,
-	Parent = gui,
+	Parent = side,
 }, function()
 	remotes.Rebirth:FireServer()
 end)
-scaled(rebirthButton)
 
 ---------------------------------------------------------------- giant warnings
 local danger = Ui.make("Frame", {
@@ -339,17 +458,17 @@ local danger = Ui.make("Frame", {
 })
 local warning = Ui.panel({
 	Name = "Warning",
-	AnchorPoint = Vector2.new(0.5, 0),
-	Position = UDim2.new(0.5, 0, 0.24, 0),
-	Size = UDim2.fromOffset(620, 96),
+	AnchorPoint = Vector2.new(0.5, 1),
+	Position = UDim2.fromScale(0.5, 0.87),
+	Size = UDim2.fromOffset(520, 70),
 	Visible = false,
 	ZIndex = 8,
 	Parent = gui,
 }, Ui.White)
 scaled(warning)
 local warningText = Ui.text({
-	Position = UDim2.fromOffset(20, 14),
-	Size = UDim2.new(1, -40, 1, -28),
+	Position = UDim2.fromOffset(18, 11),
+	Size = UDim2.new(1, -36, 1, -22),
 	TextColor3 = Ui.White,
 	ZIndex = 9,
 	Text = "",
@@ -377,9 +496,9 @@ local function onMood()
 		return
 	end
 	if mood == "Stirring" then
-		showShop(false)
+		openPanel(nil)
 		warning.BackgroundColor3 = Color3.fromHex("F08A00")
-		warningText.Text = "The giant is waking up... get ready to stop!"
+		warningText.Text = "He's waking up... get ready to stop!"
 		warning.Visible = true
 		sleepText.Text = "Hmm?"
 		Audio.setTense(true)
@@ -388,7 +507,7 @@ local function onMood()
 		warning.BackgroundColor3 = Ui.Red
 		warningText.Text = "FREEZE! Don't move!"
 		warning.Visible = true
-		tween(danger, 0.2, { BackgroundTransparency = 0.72 })
+		tween(danger, 0.2, { BackgroundTransparency = 0.86 })
 		sleepText.Text = "!"
 		Audio.setTense(true)
 		Audio.play("freeze")
@@ -421,7 +540,7 @@ local TOAST_COLORS: { [string]: Color3 } = {
 local toastList = Ui.make("Frame", {
 	Name = "Toasts",
 	AnchorPoint = Vector2.new(0.5, 1),
-	Position = UDim2.new(0.5, 0, 1, -90),
+	Position = UDim2.fromScale(0.5, 0.74),
 	Size = UDim2.fromOffset(520, 180),
 	BackgroundTransparency = 1,
 	ZIndex = 7,
@@ -437,6 +556,34 @@ Ui.make("UIListLayout", {
 })
 local toasts: { Frame } = {}
 local toastCount = 0
+local function celebrate()
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	if not root then
+		return
+	end
+	local spot = Ui.make("Attachment", { Position = Vector3.new(0, 3, 0), Parent = root })
+	for _, hex in { "FF4F9A", "FFD93B", "33C3FF", "7ED957" } do
+		local confetti = Ui.make("ParticleEmitter", {
+			Texture = "rbxasset://textures/particles/sparkles_main.dds",
+			Color = ColorSequence.new(Color3.fromHex(hex)),
+			Size = NumberSequence.new(0.9, 0.2),
+			Lifetime = NumberRange.new(1, 2),
+			Speed = NumberRange.new(14, 26),
+			SpreadAngle = Vector2.new(70, 70),
+			Acceleration = Vector3.new(0, -30, 0),
+			Rotation = NumberRange.new(0, 360),
+			LightEmission = 0.4,
+			Enabled = false,
+			Parent = spot,
+		})
+		confetti:Emit(22)
+	end
+	task.delay(2.5, function()
+		spot:Destroy()
+	end)
+end
+
 local function showToast(text: string, kind: string, sound: string?)
 	if sound then
 		Audio.play(sound)
@@ -446,7 +593,7 @@ local function showToast(text: string, kind: string, sound: string?)
 		table.remove(toasts, 1):Destroy()
 	end
 	local frame = Ui.panel({
-		Size = UDim2.fromOffset(500, 48),
+		Size = UDim2.fromOffset(440, 44),
 		BackgroundColor3 = TOAST_COLORS[kind] or Ui.Purple,
 		LayoutOrder = toastCount,
 		Parent = toastList,
@@ -459,6 +606,9 @@ local function showToast(text: string, kind: string, sound: string?)
 		Parent = frame,
 	})
 	table.insert(toasts, frame)
+	if kind == "big" then
+		celebrate()
+	end
 	task.delay(if kind == "big" then 5 else 2.6, function()
 		local index = table.find(toasts, frame)
 		if index then
@@ -517,14 +667,14 @@ end
 ---------------------------------------------------------------- show the latest numbers
 local function refresh()
 	local cleaned = Config.TotalCrumbs - state.Remaining
-	counterText.Text = Ui.commas(state.Remaining) .. " crumbs left"
+	counterText.Text = Ui.commas(state.Remaining) .. " left"
 	barFill.Size = UDim2.fromScale(math.clamp(cleaned / Config.TotalCrumbs, 0, 1), 1)
 	coinText.Text = Ui.short(state.Coins) .. " coins"
 
-	nextText.Text = "All areas open! Clear every crumb to rebirth!"
+	nextText.Text = "Clear them all to rebirth!"
 	for area, info in Config.Areas do
 		if not Rules.isUnlocked(state, area) then
-			nextText.Text = info.Name .. " opens in " .. Ui.commas(info.Cleaned - cleaned)
+			nextText.Text = info.Name .. " in " .. Ui.commas(info.Cleaned - cleaned)
 			break
 		end
 	end
@@ -589,7 +739,20 @@ local function refresh()
 		nextText.Text = obby.Sections[state.ObbyStage // obby.StagesPerSection + 1]
 		rebirthButton.Visible = false
 	end
+	for _, pass in Config.Passes do
+		if state.Perks[pass.Key] then
+			passButtons[pass.Key].Text = "Yours!"
+			passButtons[pass.Key].BackgroundColor3 = Ui.Gold
+		end
+	end
+	Audio.setParty(state.Party)
 	onMood()
+end
+
+local function onParty()
+	local share, on = workspace:GetAttribute("PartyShare") or 0, workspace:GetAttribute("PartyOn")
+	partyFill.Size = UDim2.fromScale(share, 1)
+	partyText.Text = if on then "2x PARTY!" else "Party jar " .. math.floor(share * 100) .. "%"
 end
 
 ---------------------------------------------------------------- crumbs whizz into your bag
@@ -643,12 +806,17 @@ remotes.State.OnClientEvent:Connect(function(latest)
 	refresh()
 end)
 remotes.Toast.OnClientEvent:Connect(showToast)
+remotes.Boards.OnClientEvent:Connect(onBoards)
+workspace:GetAttributeChangedSignal("PartyShare"):Connect(onParty)
+workspace:GetAttributeChangedSignal("PartyOn"):Connect(onParty)
 remotes.Collected.OnClientEvent:Connect(onCollected)
 workspace:GetAttributeChangedSignal("GiantMood"):Connect(onMood)
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 resize()
 refresh()
 onMood()
+onParty()
+GiantShow.start(map.Giant)
 Audio.startSnoring(map.Giant.Head)
 ObbyMotion.start(workspace:WaitForChild("Obby"), function()
 	local character = player.Character
@@ -661,23 +829,29 @@ if player.Character then
 	task.spawn(Audio.followCharacter, player.Character)
 end
 
--- Standing on a purple pad opens the shop, stepping off closes it.
-local onPad = false
+-- Standing on the purple or gold pad opens that shop, stepping off closes it.
+local function padUnder(position: Vector3): string?
+	local function on(pad: BasePart): boolean
+		return ((pad.Position - position) * Vector3.new(1, 0, 1)).Magnitude <= pad.Size.Z / 2
+	end
+	if on(map.RobuxPad) then
+		return "Extras"
+	end
+	for _, pad in map.Shops:GetChildren() do
+		if on(pad) then
+			return "Shop"
+		end
+	end
+	return nil
+end
+local lastPad: string? = nil
 while true do
 	task.wait(0.2)
 	local root = rootPart()
-	local near = false
-	if root then
-		for _, pad in map.Shops:GetChildren() do
-			if ((pad.Position - root.Position) * Vector3.new(1, 0, 1)).Magnitude <= pad.Size.Z / 2 then
-				near = true
-				break
-			end
-		end
-	end
-	if near ~= onPad then
-		onPad = near
-		showShop(near)
+	local pad = root and padUnder(root.Position)
+	if pad ~= lastPad then
+		lastPad = pad
+		openPanel(pad)
 	end
 	updateTrail()
 end

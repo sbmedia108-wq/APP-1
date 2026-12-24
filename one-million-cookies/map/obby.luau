@@ -1,5 +1,5 @@
 -- lune run map/obby
--- Builds the obby: 50 stages spiralling up a giant cake tower, into build/Obby.rbxm.
+-- Builds the obby: 100 stages spiralling up a giant cake tower, into build/Obby.rbxm.
 -- Every jump is checked against the player's real jump, so nothing impossible can be built.
 local fs = require("@lune/fs")
 local roblox = require("@lune/roblox")
@@ -238,6 +238,80 @@ local kinds = {
 kinds[10] = function(at, d) -- Giant's Breakfast: the best bits again, harder
 	kinds[({ 4, 6, 7, 8, 5 })[d]](at, 5)
 end
+kinds[11] = function(at, d) -- Toaster Pop: toast riding up and down
+	local size = 9.5 - d * 0.4
+	local place = spread(3, size)
+	for i = 1, 3 do
+		local h = RISE * i / 4
+		step(place(i), 0, h, size, size)
+		part(course, "Toast", Vector3.new(size, 1.6, size), at(place(i), 0, h - 0.8), "E8A95B", { attributes = { Motion = "Lift", Distance = 3 + d * 0.7, Period = 5 - d * 0.25, Phase = i / 3 } })
+		part(course, "Butter", Vector3.new(size * 0.45, 0.2, size * 0.45), at(place(i), 0, h + 0.1), "FFF08A", { collide = false, shadow = false, attributes = { Motion = "Lift", Distance = 3 + d * 0.7, Period = 5 - d * 0.25, Phase = i / 3 } })
+	end
+end
+kinds[12] = function(at, d) -- Spinning Plates: the floor turns under you
+	local place = spread(2, 18)
+	for i = 1, 2 do
+		local h = RISE * i / 3
+		step(place(i), 0, h, 15, 15)
+		part(course, "TurnPlate", Vector3.new(1.4, 18, 18), at(place(i), 0, h - 0.7) * UPRIGHT, "FFFFFF", { shape = CYLINDER, attributes = { Motion = "Turn", Period = side(i) * (7 - d * 0.6), Phase = 0 } })
+		part(course, "PlatePattern", Vector3.new(1.45, 12, 3), at(place(i), 0, h - 0.7) * UPRIGHT, "33C3FF", { collide = false, shadow = false, attributes = { Motion = "Turn", Period = side(i) * (7 - d * 0.6), Phase = 0 } })
+		part(course, "HotChilli", Vector3.new(2 + d * 0.5, 3, 2 + d * 0.5), at(place(i), 0, h + 1.5), "FF2E2E", { material = Enum.Material.Neon, collide = false, attributes = { Hazard = true } })
+	end
+end
+kinds[13] = function(at, d) -- Liquorice Tightrope
+	local place = spread(2, 21)
+	local width = 2.2 - d * 0.14
+	for i = 1, 2 do
+		local h, v = RISE * i / 3, side(i) * d * 0.6
+		step(place(i), v, h, 21, width)
+		part(course, "Liquorice", Vector3.new(width, 1.2, 21), at(place(i), v, h - 0.6), i == 1 and "3A2A4A" or "E5283F")
+	end
+end
+kinds[14] = function(at, d) -- Sugar Pillars
+	local n, size = d < 3 and 5 or 4, 5 - d * 0.25
+	local place = spread(n, size)
+	for i = 1, n do
+		local v, h = side(i) * (2 + d * 0.5), RISE * i / (n + 1)
+		step(place(i), v, h, size * 0.8, size * 0.8)
+		part(course, "Pillar", Vector3.new(26, size, size), at(place(i), v, h - 13) * UPRIGHT, ({ "FF9CCB", "9BE8FF", "FFE680", "C6A6FF" })[i % 4 + 1], { shape = CYLINDER })
+		part(course, "PillarTop", Vector3.new(0.5, size + 0.6, size + 0.6), at(place(i), v, h - 0.25) * UPRIGHT, "FFFFFF", { shape = CYLINDER, collide = false })
+	end
+end
+kinds[15] = function(at, d) -- Chilli Dodge: hot chillies slide across a long board
+	step(RUN / 2 + PAD / 2, 0, RISE / 2, 44, 14)
+	part(course, "Board", Vector3.new(14, 1.6, 44), at(RUN / 2 + PAD / 2, 0, RISE / 2 - 0.8), "B98AFF")
+	for i = 1, 2 + (d > 2 and 1 or 0) do
+		local u = 11 + i * (d > 2 and 11 or 14)
+		part(course, "HotChilli", Vector3.new(5, 2, 2), at(u, 0, RISE / 2 + 1), "FF2E2E", { material = Enum.Material.Neon, collide = false,
+			attributes = { Hazard = true, Motion = "Slide", Distance = 4.5, Period = 4.2 - d * 0.3, Phase = i / 3 } })
+	end
+end
+kinds[16] = function(at, d) -- Jelly Towers: bounce, bounce, bounce
+	local size = 10 - d * 0.5
+	for i = 1, 3 do
+		local u, v, h = 15 + (i - 1) * 18, side(i) * d * 0.8, 2 + (i - 1) * (5 + d * 0.8)
+		step(u, v, h, size * 0.85, size * 0.85, { launch = BOUNCE })
+		part(course, "Jelly", Vector3.new(14, size, size), at(u, v, h - 7) * UPRIGHT, ({ "FF3D7F", "7ED957", "9B6BFF" })[i], { shape = CYLINDER, transparency = 0.15, attributes = { Bounce = BOUNCE } })
+	end
+end
+kinds[17] = function(at, d) -- Swinging Wafers
+	local place = spread(3, 13)
+	for i = 1, 3 do
+		local h = RISE * i / 4
+		step(place(i), 0, h, 11, 4)
+		part(course, "SwingWafer", Vector3.new(4.6 - d * 0.2, 1.4, 13), at(place(i), 0, h - 0.7), i % 2 == 0 and "FFB4CF" or "FFD98A",
+			{ attributes = { Motion = "Swing", Distance = 25 + d * 6, Period = 5.5 - d * 0.3, Phase = i / 3 } })
+	end
+end
+kinds[18] = function(at, d) -- Marshmallow Storm
+	kinds[6](at, 5 + d * 0.5)
+end
+kinds[19] = function(at, d) -- Cracker Dash
+	kinds[({ 8, 7, 14, 8, 7 })[d]](at, 5)
+end
+kinds[20] = function(at, d) -- Cherry On Top
+	kinds[({ 15, 11, 17, 16, 13 })[d]](at, 5)
+end
 
 ------------------------------------------------------------------ lay the course round the tower
 local function checkpoint(number, cf, size)
@@ -255,6 +329,7 @@ local function sectionFrame(k) -- where a section starts, facing along it
 	return CFrame.new(CENTRE + Vector3.new(0, (k - 1) * PER * RISE, 0)) * CFrame.Angles(0, -(k - 1) * rad(90), 0) * CFrame.new(-half, 0, half)
 end
 
+local padColors = { "35C25F", "33C3FF", "FF4F9A", "F08A00", "7A4BE0" }
 local start = checkpoint(0, sectionFrame(1), 20)
 sign(start, "GIANT OBBY", 16, 26, "FFD93B")
 for k, name in Config.Obby.Sections do
@@ -270,6 +345,7 @@ for k, name in Config.Obby.Sections do
 		step(STAGE, 0, RISE, PAD, PAD)
 		local number = (k - 1) * PER + d
 		local p = checkpoint(number, at(STAGE, 0, RISE), d == PER and 20 or PAD)
+		p.Color = Color3.fromHex(padColors[(k - 1) % #padColors + 1])
 		if d == PER and Config.Obby.Sections[k + 1] then
 			sign(p, Config.Obby.Sections[k + 1], 15, 30, "FFE680")
 		else
@@ -284,7 +360,7 @@ local topY = #Config.Obby.Sections * PER * RISE
 local icing = { "FFB4CF", "FFF6E0", "BFF0FF", "D9C2FF", "FFE69A", "C9F5B0" }
 local y, tier = floorY, 0
 while y < topY - 30 do
-	local radius, height = 128 - tier * 6, 90
+	local radius, height = 128 - tier * 3.5, 90
 	part(scenery, "Cake", Vector3.new(height, radius * 2, radius * 2), CFrame.new(CENTRE.X, y + height / 2, CENTRE.Z) * UPRIGHT, icing[tier % #icing + 1], { shape = CYLINDER })
 	part(scenery, "Icing", Vector3.new(12, radius * 2 + 6, radius * 2 + 6), CFrame.new(CENTRE.X, y + height - 6, CENTRE.Z) * UPRIGHT, "FFFFFF", { shape = CYLINDER })
 	for i = 1, 14 do
@@ -297,6 +373,24 @@ while y < topY - 30 do
 end
 part(scenery, "Cherry", Vector3.new(80, 80, 80), CFrame.new(CENTRE.X, y + 34, CENTRE.Z), "FF2E4C", { shape = BALL })
 part(scenery, "Stalk", Vector3.new(6, 46, 6), CFrame.new(CENTRE.X + 6, y + 92, CENTRE.Z) * CFrame.Angles(0, 0, rad(-14)), "3FBF4F")
+
+-- giant sign facing the table, so everyone knows it's there
+local board = part(scenery, "TowerSign", Vector3.new(6, 90, 240), CFrame.new(CENTRE.X - 136, 270, CENTRE.Z), "FF4F9A")
+part(scenery, "TowerSignEdge", Vector3.new(4, 102, 252), CFrame.new(CENTRE.X - 134, 270, CENTRE.Z), "FFD93B", { material = Enum.Material.Neon })
+local face = Instance.new("SurfaceGui")
+face.Face = Enum.NormalId.Left
+face.CanvasSize = roblox.Vector2.new(1200, 450)
+face.Parent = board
+local words = Instance.new("TextLabel")
+words.Name = "Label"
+words.Size = UDim2.fromScale(0.94, 0.9)
+words.Position = UDim2.fromScale(0.03, 0.05)
+words.BackgroundTransparency = 1
+words.Text = "GIANT OBBY\n" .. Config.Obby.Stages .. " STAGES"
+words.TextScaled = true
+words.TextColor3 = Color3.new(1, 1, 1)
+words.FontFace = roblox.Font.fromEnum(Enum.Font.FredokaOne)
+words.Parent = face
 
 local finish = sectionFrame(#Config.Obby.Sections) * CFrame.new(0, PER * RISE, -SIDE)
 part(scenery, "TrophyBase", Vector3.new(3, 9, 9), finish * CFrame.new(0, 1.5, -5) * UPRIGHT, "7A4BE0", { shape = CYLINDER })
