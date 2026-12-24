@@ -7,3 +7,4 @@ lune run map/obby
 rojo build -o build/OneMillionCookies.rbxlx
 lune run tests/rules
 lune run tests/playtest
+lune run tests/playtest 3d

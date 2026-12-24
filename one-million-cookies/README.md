@@ -14,6 +14,11 @@ A Roblox collector game: you're tiny, a giant dropped 1,000,000 crumbs, and you'
 Four pay-once passes in `Config.Passes`. Create each one in the Creator Dashboard, then put its number in `Id` and make sure
 the prices match. While `Id` is 0, Studio gives the pass free for testing and the live game says "Not on sale yet".
 
+## The 3D giant
+`model/CookieGiant.glb` is made by `model/giant.py`. In Studio: File > Import, choose the file, Import, then save the place.
+Press Play and the game finds him, lines him up and swaps him in. Without the import, the simple giant is used.
+Every new copy of the place file needs him importing again.
+
 ## Playing together
 Worldwide top tens, +10% crumbs per friend in the server (up to 3), and a party jar that everyone's sales fill.
 

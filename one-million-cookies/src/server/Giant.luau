@@ -15,7 +15,7 @@ end
 local function openEyes(model: Instance, open: boolean)
 	for _, part in model:GetChildren() do
 		if part:IsA("BasePart") then
-			if part.Name == "EyeWhite" or part.Name == "Pupil" or part.Name == "Glint" then
+			if part.Name == "EyeWhite" or part.Name == "Iris" or part.Name == "Pupil" or part.Name == "Glint" then
 				part.Transparency = if open then 0 else 1
 			elseif part.Name == "Lid" or part.Name == "Lash" then
 				part.Transparency = if open then 1 else 0

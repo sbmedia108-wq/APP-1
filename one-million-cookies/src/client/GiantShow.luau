@@ -5,9 +5,11 @@ local RunService = game:GetService("RunService")
 
 local GiantShow = {}
 
-local STILL = { Arm = true, Hand = true, Finger = true, Cuff = true } -- these stay on the table
+local STILL = { Arm = true, Hand = true, Finger = true, Cuff = true, Nail = true } -- these stay on the table
 local SLEEP_DROP = -465
-local moving: { { part: any, home: CFrame, eye: boolean } } = {}
+local moving: { { part: any, home: CFrame, eye: boolean, center: Vector3? } } = {}
+local lids: { any } = {}
+local nextBlink = 0
 local head: any
 local headHome: CFrame
 local lift = SLEEP_DROP
@@ -42,18 +44,47 @@ local function update(seconds: number)
 	if mood == "Awake" and camera then
 		look = Vector3.new(math.clamp((camera.CFrame.Position.X - pivot.X) * 0.05, -9, 9), -8, 0)
 	end
+	if mood ~= "Awake" then
+		nextBlink = now + 1.5
+	elseif now > nextBlink + 0.13 then
+		nextBlink = now + 1.5 + math.random() * 2
+	end
+	for _, item in lids do
+		if mood ~= "Awake" then
+			item.Transparency = 0
+		else
+			item.Transparency = if now > nextBlink then 0 else 1
+		end
+	end
 	for _, item in moving do
 		local to = shift * item.home
-		item.part.CFrame = if item.eye then to + look else to
+		if item.center and mood == "Awake" and camera then
+			-- 3D eyes roll in their sockets
+			local gap = camera.CFrame.Position - (shift * item.center)
+			local side = math.clamp(math.atan2(gap.X, gap.Z), -0.5, 0.5)
+			local up = math.clamp(math.atan2(gap.Y, math.sqrt(gap.X ^ 2 + gap.Z ^ 2)), -0.4, 0.3)
+			local eye = CFrame.new(item.center)
+			item.part.CFrame = shift * eye * CFrame.Angles(0, side, 0) * CFrame.Angles(-up, 0, 0) * eye:Inverse() * item.home
+		elseif item.eye and not item.center then
+			item.part.CFrame = to + look
+		else
+			item.part.CFrame = to
+		end
 	end
 end
 
 function GiantShow.start(giant: any)
+	while #giant:GetChildren() < (giant:GetAttribute("Pieces") or 1) do
+		task.wait(0.1) -- still arriving from the server
+	end
 	head = giant:WaitForChild("Head")
 	headHome = head.CFrame
 	for _, part in giant:GetChildren() do
 		if part:IsA("BasePart") and not STILL[part.Name] then
-			table.insert(moving, { part = part, home = part.CFrame, eye = part.Name == "Pupil" or part.Name == "Glint" })
+			table.insert(moving, { part = part, home = part.CFrame, eye = part.Name == "Pupil" or part.Name == "Glint", center = part:GetAttribute("EyeCenter") })
+		end
+		if part.Name == "Lid" or part.Name == "Lash" then
+			table.insert(lids, part)
 		end
 	end
 	RunService.Heartbeat:Connect(update)

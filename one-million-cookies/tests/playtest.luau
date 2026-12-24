@@ -1,4 +1,5 @@
--- lune run tests/playtest   (build the place first)
+-- lune run tests/playtest        (build the place first)
+-- lune run tests/playtest 3d     the same, after a pretend import of model/CookieGiant.glb
 -- Opens the built place and runs the real scripts with a pretend player. It checks logic and wiring,
 -- NOT physics, looks, feel or sound: those still need a proper playtest in Studio.
 local fs = require("@lune/fs")
@@ -11,6 +12,23 @@ local SPEED = 10 -- run faster than real life
 local game = roblox.deserializePlace(fs.readFile("build/OneMillionCookies.rbxlx"))
 local workspace = game:GetService("Workspace")
 local failures = 0
+
+local PARTS, GROW = nil, 3
+if process.args[1] == "3d" then
+	local env = setmetatable({ Vector3 = roblox.Vector3, Enum = roblox.Enum }, { __index = getfenv and getfenv() or _G })
+	PARTS = luau.load(luau.compile(fs.readFile("src/server/GiantParts.luau")), { environment = env })()
+	-- the way Studio's importer nests and renames things: shrunk, moved and facing backwards
+	local model = roblox.Instance.new("Model"); model.Name = "CookieGiant"; model.Parent = workspace
+	local at = roblox.CFrame.new(400, 50, 300) * roblox.CFrame.Angles(0, math.pi, 0)
+	for name, info in PARTS do
+		local node = roblox.Instance.new("Model"); node.Name = name .. "_Node"; node.Parent = model
+		local mesh = roblox.Instance.new("MeshPart"); mesh.Name = name
+		mesh.Size = roblox.Vector3.new(info.Height * 0.13 * 1.5, info.Height * 0.13, info.Height * 0.13)
+		mesh.CFrame = at * roblox.CFrame.new(info.Center * 0.13)
+		roblox.Instance.new("SurfaceAppearance").Parent = mesh
+		mesh.Parent = node
+	end
+end
 
 local function guard(f, ...)
 	local ok, err = pcall(f, ...)
@@ -352,9 +370,37 @@ signal(hud.TravelPanel.Area3, "Activated"):Fire(); wait(1.2)
 check("travel to a locked area is refused", said("still locked") and math.abs(root.Position.Z - 96) < 2)
 
 -- giant
+if PARTS then
+	local giant, wrong, count = workspace.Map.Giant, 0, 0
+	for name, info in PARTS do
+		count += 1
+		local home = roblox.Vector3.new(0, 0, -1472) + info.Center * GROW
+		local ok = false
+		for _, part in giant:GetChildren() do
+			local at = part.CFrame.Position
+			local still = ({ Arm = true, Hand = true, Cuff = true, Nail = true })[name]
+			if name:find(part.Name, 1, true) == 1 and math.abs(at.X - home.X) < 0.5 and math.abs(at.Z - home.Z) < 0.5
+				and (not still or math.abs(at.Y - home.Y) < 0.5) and math.abs(part.Size.Y - info.Height * GROW) < 0.5
+				and part.CFrame.LookVector.Z < -0.99 and #part:GetChildren() == 0 and part.Anchored and not part.CanCollide then
+				ok = true
+			end
+		end
+		if not ok then wrong += 1; print("       misplaced:", name) end
+	end
+	check("3D giant is lined up, " .. count .. " pieces", wrong == 0 and #giant:GetChildren() == count)
+	check("the import is tidied away", workspace:FindFirstChild("CookieGiant") == nil)
+end
 sweep(3, 0)
 while mood() ~= "Stirring" do wait(0.2) end
-task.spawn(function() while true do signal(game:GetService("RunService"), "Heartbeat"):Fire(0.16); realTask.wait(0.016) end end)
+local blinks, wasShut = 0, true
+task.spawn(function()
+	while true do -- often enough to see every blink, which lasts 0.13 seconds
+		signal(game:GetService("RunService"), "Heartbeat"):Fire(0.05); realTask.wait(0.005)
+		local shut = workspace.Map.Giant.Lid.Transparency == 0
+		if mood() == "Awake" and shut and not wasShut then blinks += 1 end
+		wasShut = shut
+	end
+end)
 local head = workspace.Map.Giant.Head
 local low = head.CFrame.Position.Y
 wait(0.3); check("warning shows", hud.Warning.Visible)
@@ -362,7 +408,11 @@ snapshot("waking")
 sweep(1, 0); goTo(20, 25)
 while mood() ~= "Awake" do wait(0.05) end
 wait(2); check("giant rises into view", head.CFrame.Position.Y > low + 200)
+check("his eyes open", workspace.Map.Giant.EyeWhite.Transparency == 0 and workspace.Map.Giant.Pupil.Transparency == 0)
+if PARTS then check("3D iris shows", workspace.Map.Giant.Iris.Transparency == 0) end
 while mood() == "Awake" do wait(0.2) end
+wait(0.5); check("he blinks", blinks >= 1 and blinks <= 4)
+check("his eyes shut again", workspace.Map.Giant.Lid.Transparency == 0 and workspace.Map.Giant.Pupil.Transparency == 1)
 check("standing still is safe", not said("ACHOO") and not said("He saw you"))
 sweep(6, 0)
 while mood() ~= "Awake" do sweep(0.5, 0) end
