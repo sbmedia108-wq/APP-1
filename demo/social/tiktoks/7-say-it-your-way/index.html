@@ -1,0 +1,127 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Ask Mavis TikTok 7: say it your way</title>
+<link rel="stylesheet" href="../../month-1/posts/common.css">
+<style>
+/* TikTok 7. 1080 x 1920, timed to the voiceover. Keep words inside y 170-1480 and x 80-940: TikTok's own buttons cover the rest. */
+body { padding:0; background:#000; } #v { width:1080px; height:1920px; position:relative; overflow:hidden; color:#fff; }
+.sc { position:absolute; inset:0; visibility:hidden; }
+.h { position:absolute; left:80px; width:880px; font-weight:800; font-size:132px; line-height:1; letter-spacing:-4px; }
+.w { display:inline-block; white-space:pre; will-change:transform; }
+.bubble { position:absolute; background:#fff; color:var(--ink); border-radius:56px; font-weight:800; letter-spacing:-3px; line-height:1.02; box-shadow:0 14px 0 rgba(0,0,0,.18), 0 40px 60px rgba(0,0,0,.3); }
+.bubble::after { content:""; position:absolute; left:90px; bottom:-52px; border:28px solid transparent; border-top-color:#fff; border-left-color:#fff; }
+.telly { position:absolute; left:80px; width:880px; height:560px; }
+.telly .set { position:absolute; inset:0 0 34px; border-radius:26px; background:#141821; box-shadow:inset 0 0 0 3px #39404e, 0 40px 60px rgba(0,0,0,.35); }
+.telly .leg { position:absolute; bottom:0; width:150px; height:18px; border-radius:9px; background:#141821; }
+.telly .pic { position:absolute; inset:18px 18px 52px; border-radius:12px; overflow:hidden; background:radial-gradient(80% 90% at 45% 40%, #3d7bff, #0c37d6 70%, #0a2bb0); }
+.nosig { position:absolute; left:40px; top:34px; font-size:38px; font-weight:600; color:#dfe8ff; }
+.pola { position:absolute; width:340px; height:380px; }
+.pola .hole { position:absolute; inset:0; border:7px dashed rgba(255,255,255,.35); border-radius:18px; }
+.pola .card { position:absolute; inset:0; background:#fff; border-radius:12px; padding:22px 22px 76px; box-shadow:0 20px 40px rgba(0,0,0,.4); }
+.pola svg { width:100%; height:100%; display:block; border-radius:4px; }
+.phone .scr img { position:absolute; inset:0; }
+.tap { position:absolute; width:110px; height:110px; margin:-55px; border-radius:50%; background:rgba(255,199,44,.45); border:7px solid #FFC72C; z-index:5; }
+.wave { position:absolute; border:14px solid #FFC72C; border-left-color:transparent; border-top-color:transparent; border-bottom-color:transparent; border-radius:50%; }
+.mini { position:absolute; background:#fff; color:var(--ink); border-radius:34px; font-weight:800; font-size:46px; padding:22px 34px; white-space:nowrap; box-shadow:0 16px 30px rgba(90,60,0,.3); }
+.conf { position:absolute; width:22px; height:34px; border-radius:5px; }
+#A5 i { width:84px; height:84px; border-radius:50%; background:#9fb0cc; display:block; }
+.keys4 { position:absolute; display:flex; gap:34px; } .keys4 .btn { width:112px; height:112px; }
+</style></head><body><div id="v">
+
+<div class="sc f-red" id="A">
+  <div class="h" id="A1" style="top:300px">Nobody rings up and&nbsp;says</div>
+  <div class="bubble" id="A2" style="left:80px; top:830px; width:860px; padding:64px 60px 74px; font-size:158px"><span id="A4">&ldquo;It&rsquo;s my HDMI input.&rdquo;</span><div id="A5" style="position:absolute; left:0; right:0; top:0; bottom:0; display:flex; align-items:center; justify-content:center; gap:44px"><i></i><i></i><i></i></div><svg id="A3" style="position:absolute; left:20px; top:20px; width:820px; height:420px; overflow:visible" viewBox="0 0 820 420" fill="none" stroke="#C8102E" stroke-width="30" stroke-linecap="round"><path pathLength="1" d="M30 370 C 260 270, 520 160, 790 50"/><path pathLength="1" d="M40 60 C 280 150, 540 270, 780 370"/></svg></div>
+</div>
+
+<div class="sc f-yellow" id="B">
+  <div class="h" id="B0" style="top:210px; font-size:88px; letter-spacing:-2px">They say:</div>
+  <div class="h" id="B1" style="top:320px; font-size:164px; letter-spacing:-6px"></div>
+  <div class="telly" id="B2" style="top:850px"><div class="leg" style="left:120px"></div><div class="leg" style="right:120px"></div><div class="set"><div class="pic" style="inset:18px"><div class="nosig">No signal</div></div></div></div>
+</div>
+
+<div class="sc f-blue" id="C"><div class="h" id="C1" style="top:600px; width:900px; font-size:208px; letter-spacing:-8px; line-height:.95; transform-origin:0 50%">&ldquo;The writing&rsquo;s too small.&rdquo;</div></div>
+
+<div class="sc f-ink" id="D">
+  <div class="h" id="D1" style="top:240px; font-size:150px; letter-spacing:-6px"></div>
+  <div id="polas"></div>
+</div>
+
+<div class="sc f-yellow" id="E">
+  <div class="h" id="E1" style="top:260px"></div>
+  <div class="mini" id="m0">&ldquo;The telly&rsquo;s gone blue&rdquo;</div><div class="mini" id="m1">&ldquo;The writing&rsquo;s too small&rdquo;</div><div class="mini" id="m2">&ldquo;My photos have gone&rdquo;</div>
+  <div class="tile" id="E2" style="--s:480px; position:absolute; left:280px; top:850px"></div>
+</div>
+
+<div class="sc f-blue" id="F">
+  <div class="h" id="F1" style="top:190px; font-size:112px; letter-spacing:-3px"></div>
+  <div class="phone" id="F2" style="--w:540px; left:240px; top:450px"><div class="scr" id="scr"></div><div class="cam"></div></div>
+  <div id="waves"></div>
+</div>
+
+<div class="sc f-green" id="G">
+  <div class="h" id="G0" style="top:210px; font-size:88px; letter-spacing:-2px">And when it works?</div>
+  <div class="h" id="G1" style="z-index:3; top:320px; font-size:190px; letter-spacing:-7px"></div>
+  <div class="telly" id="G2" style="top:850px"><div class="leg" style="left:120px"></div><div class="leg" style="right:120px"></div><div class="set"><div class="pic" style="inset:18px">
+    <svg id="show" viewBox="0 0 844 490" preserveAspectRatio="xMidYMid slice" style="position:absolute; inset:0; width:100%; height:100%"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f58f4a"/><stop offset=".6" stop-color="#ffd27a"/><stop offset="1" stop-color="#ffeab8"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fff7d6"/><stop offset=".45" stop-color="#fff0b0"/><stop offset="1" stop-color="#fff0b0" stop-opacity="0"/></radialGradient></defs><rect width="844" height="490" fill="url(#sky)"/><circle cx="560" cy="230" r="190" fill="url(#sun)"/><circle cx="560" cy="230" r="62" fill="#fffbe6"/><path d="M0 300 C150 220 260 260 420 300 S 700 250 844 290 V490 H0Z" fill="#6f9a5c"/><path d="M0 370 C200 290 380 350 520 370 S 760 340 844 360 V490 H0Z" fill="#3f7a48"/><path d="M0 440 C220 380 420 420 844 410 V490 H0Z" fill="#1f5a35"/></svg></div></div></div>
+  <div id="confs"></div>
+</div>
+
+<div class="sc f-blue" id="H">
+  <div class="tile" id="H0" style="--s:340px; position:absolute; left:80px; top:330px"></div>
+  <div class="h" id="H1" style="top:750px; font-size:180px; letter-spacing:-7px; white-space:nowrap">Ask Mavis</div>
+  <div class="h" id="H2" style="top:985px; font-size:78px; letter-spacing:-1.5px; line-height:1.12; font-weight:600">It&rsquo;s free. Coming to Android in&nbsp;January.</div>
+  <div class="keys4" id="H3" style="left:80px; top:1240px"><div class="btn" style="background:#E0233F"></div><div class="btn" style="background:#19A35A"></div><div class="btn" style="background:#FFC72C"></div><div class="btn" style="background:#5b97f5"></div></div>
+</div>
+</div>
+<script>
+const $ = i => document.getElementById(i), OFF = 0.15;           // the voice starts 0.15 s in
+const clamp = x => Math.min(1, Math.max(0, x)), P = (t, a, d) => clamp((t - a) / d);
+const out = x => 1 - Math.pow(1 - x, 3), io = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const back = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.2 * Math.pow(x - 1, 3) + 1.2 * Math.pow(x - 1, 2);
+const mix = (a, b, x) => a + (b - a) * x;
+// words that pop in as they are spoken
+function words(id, list) { const el = $(id); const W = list.map(([w, t]) => { if (w === '\n') { el.append(document.createElement('br')); return null; } const s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.append(s, ' '); return [s, t]; }).filter(Boolean);
+  return v => W.forEach(([s, t]) => { const p = P(v, t - .06, .26); s.style.opacity = p > 0 ? clamp(p * 3) : 0; s.style.transform = `translateY(${mix(46, 0, back(p))}px) scale(${mix(.86, 1, back(p))})`; }); }
+const B1 = words('B1', [['“The',5.28],['telly’s',5.36],['gone',5.84],['blue!”',6.08]]);
+const D1 = words('D1', [['“My',8.8],['photos',8.96],['have',9.6],['gone!”',9.68]]);
+const E1 = words('E1', [['And',10.96],['that’s',11.12],['all',11.52],['Mavis',11.68],['needs.',12.16]]);
+const G1 = words('G1', [['You',23.28],['did',23.6],['that.',23.84]]);
+// headlines over the phone: [text, from, to]
+const HL = [['Say it\nyour way.',13.0,14.42],['She finds\nthe fix…',14.42,15.8],['…and reads\nit out loud,',15.8,17.22],['one big step\nat a time.',17.22,19.3],['No jargon.',19.3,20.42],['No jargon.\nNo rush.',20.42,30]];
+// the real app, captured from the real build: [picture, when]
+const SH = [['01-home',0],['03-heard',13.42],['04-confirm',14.3],['05-guide',14.98],['06-step1',15.75],['07-step2',17.62],['08-step3',19.3]];
+const TAPS = [[13.28,195,362],[14.88,195,414],[15.62,195,576],[17.5,195,790],[19.18,195,790]];   // in app pixels, 390 wide
+const imgs = SH.map(([f]) => { const i = new Image(); i.src = `img/${f}.jpg`; $('scr').append(i); return i; });
+const taps = TAPS.map(() => { const d = document.createElement('div'); d.className = 'tap'; $('scr').append(d); return d; });
+const waves = [0,1,2].map(i => { const d = document.createElement('div'); d.className = 'wave'; const s = 130 + i * 110; Object.assign(d.style, { width:s+'px', height:s+'px', left:(760 - s/2)+'px', top:(760 - s/2)+'px' }); $('waves').append(d); return d; });
+{ const c = $('show').cloneNode(true); c.id = 'show0'; $('B2').querySelector('.pic').prepend(c); }
+const PH = ['<rect width="100" height="100" fill="#9fd4ef"/><circle cx="74" cy="26" r="11" fill="#fff3b8"/><rect y="56" width="100" height="24" fill="#2f86b8"/><path d="M0 78 Q50 68 100 80 V100 H0Z" fill="#f0d59a"/>','<rect width="100" height="100" fill="#ffc98a"/><circle cx="34" cy="50" r="15" fill="#fff0c0"/><path d="M0 66 L28 40 L52 64 L72 46 L100 70 V100 H0Z" fill="#7a5a86"/><path d="M0 82 Q50 70 100 84 V100 H0Z" fill="#4d3a63"/>','<rect width="100" height="100" fill="#cfe9c8"/><path d="M0 70 Q50 58 100 72 V100 H0Z" fill="#5f9a56"/><g fill="#d8344f"><circle cx="26" cy="62" r="9"/><circle cx="52" cy="54" r="11"/><circle cx="78" cy="64" r="9"/></g><g stroke="#2f6b35" stroke-width="3"><path d="M26 71V92M52 65V92M78 73V92"/></g>','<rect width="100" height="100" fill="#22345f"/><circle cx="70" cy="28" r="12" fill="#fdf3cf"/><path d="M0 74 Q30 60 60 72 T100 70 V100 H0Z" fill="#eef4ff"/><path d="M28 34 L44 72 H12Z" fill="#2c7a4d"/>'];
+const polas = [[110,790,-4,9.55],[530,760,3,9.68],[120,1190,2.5,9.82],[520,1170,-3,9.95]].map(([x, y, r, t], i) => { const d = document.createElement('div'); d.className = 'pola'; d.style.cssText = `left:${x}px;top:${y - 60}px;transform:rotate(${r}deg)`; d.innerHTML = `<div class="hole"></div><div class="card"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${PH[i]}</svg></div>`; $('polas').append(d); return [d.lastChild, t, i % 2 ? 1 : -1]; });
+let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const confs = Array.from({ length: 70 }, () => { const d = document.createElement('div'); d.className = 'conf'; d.style.background = ['#FFC72C','#fff','#E0233F','#5b97f5'][Math.floor(rnd() * 4)]; $('confs').append(d); return { d, a: -Math.PI * (.12 + rnd() * .76), s: 900 + rnd() * 1300, r: rnd() * 900 - 450, k: rnd() * 6 }; });
+// scenes: [id, voice time it starts, where the new colour grows from]
+const SC = [['A',-9],['B',4.3,300,1500],['C',6.86,540,1120],['D',8.62,300,900],['E',10.72,520,1090],['F',12.86,520,1090],['G',21.72,520,1300],['H',24.72,250,500]];
+window.DUR = 30.9;
+window.render = T => { const v = T - OFF;
+  SC.forEach(([id, s, x, y], i) => { const next = SC[i + 1], el = $(id), on = v >= s && (!next || v < next[1] + .42); el.style.visibility = on ? 'visible' : 'hidden'; el.style.zIndex = i; if (!on) return; const p = i ? io(P(v, s, .4)) : 1; el.style.clipPath = p >= 1 ? 'none' : `circle(${p * 2050}px at ${x}px ${y}px)`; });
+  // A
+  { const p = P(v, 1.66, .3); $('A4').style.opacity = clamp(p * 4); $('A5').style.opacity = 1 - clamp(p * 6); [...$('A5').children].forEach((d, i) => d.style.transform = `translateY(${-34 * Math.max(0, Math.sin(v * 8 - i * .8))}px)`); $('A2').style.transform = `rotate(-2deg) scale(${1 + .07 * Math.sin(Math.PI * p)})`; const L = $('A3').children; [3.62, 3.8].forEach((t, i) => { const q = out(P(v, t, .2)); L[i].style.strokeDasharray = `${q} 2`; L[i].style.opacity = q > 0 ? 1 : 0; }); $('A1').style.transform = `scale(${mix(1.0, 1.035, P(v, -.2, 4.5))})`; $('A1').style.transformOrigin = '0 50%'; }
+  // B
+  B1(v); { const p = back(P(v, 4.55, .5)); $('B2').style.transform = `translateY(${mix(700, 0, p)}px)`; const f = v > 6.05 ? 1 : 0; $('B2').querySelector('.pic').style.background = ''; $('show0').style.opacity = f ? 0 : 1; $('B2').querySelector('.nosig').style.opacity = f; $('B2').querySelector('.pic').style.filter = f ? `brightness(${1 + .9 * (1 - out(P(v, 6.05, .35)))})` : 'none'; $('B2').querySelector('.set').style.boxShadow = f ? 'inset 0 0 0 3px #39404e, 0 0 120px rgba(30,80,255,.65), 0 40px 60px rgba(0,0,0,.35)' : ''; }
+  // C: starts tiny, ends huge
+  $('C1').style.transform = `scale(${mix(.11, 1, io(P(v, 7.62, .55)))})`;
+  // D
+  D1(v); polas.forEach(([c, t, d]) => { const p = P(v, t, .55); c.style.transform = `translate(${d * 260 * p}px, ${1500 * p * p}px) rotate(${d * 50 * p}deg)`; });
+  // E
+  E1(v); { const p = back(P(v, 11.0, .45)), hit = [12.18, 12.3, 12.42].reduce((s, h) => s + .05 * Math.sin(Math.PI * P(v, h, .22)), 0); $('E2').style.transform = `scale(${mix(.3, 1, p) + hit}) rotate(${mix(-14, 0, p)}deg)`; $('E2').style.opacity = clamp(P(v, 11.0, .1)); [[80,610,11.86],[300,725,11.98],[110,1400,12.1]].forEach(([x, y, t], i) => { const m = $('m' + i), a = back(P(v, 10.95 + i * .14, .3)), q = Math.pow(P(v, t, .34), 2); m.style.left = x + 'px'; m.style.top = y + 'px'; const cx = 520 - (x + m.offsetWidth / 2), cy = 1090 - (y + m.offsetHeight / 2); m.style.transform = `translate(${cx * q}px, ${cy * q}px) scale(${a * mix(1, .1, q)})`; m.style.opacity = q >= 1 ? 0 : 1; m.style.zIndex = q > 0 ? 3 : 1; }); }
+  // F
+  { const h = HL.find(x => v < x[2]) || HL[5]; const p = v > 20.3 ? 1 : P(v, h[1], .24); const el = $('F1'); const html = h[0].replace('\n', '<br>'); if (el.dataset.t !== html) { el.innerHTML = html; el.dataset.t = html; } el.style.transform = `translateY(${mix(34, 0, out(p))}px)`; el.style.opacity = h[1] === 13.0 ? 1 : clamp(p * 2.5);
+    const pp = out(P(v, 12.9, .5)); $('F2').style.transform = `translateY(${mix(900, 0, pp)}px) rotate(${mix(8, 0, pp)}deg)`;
+    imgs.forEach((im, i) => { const q = i ? out(P(v, SH[i][1], .22)) : 1; im.style.visibility = q > 0 ? 'inherit' : 'hidden'; im.style.transform = i > 3 ? `translateX(${mix(100, 0, q)}%)` : 'none'; im.style.opacity = i && i <= 3 ? q : 1; });
+    const k = 516 / 390; taps.forEach((d, i) => { const [t, x, y] = TAPS[i], q = P(v, t - .2, .5); d.style.left = x * k + 'px'; d.style.top = y * k + 'px'; d.style.opacity = q > 0 && q < 1 ? Math.sin(Math.PI * q) : 0; d.style.transform = `scale(${mix(1.5, .85, out(P(v, t - .2, .22)))})`; });
+    waves.forEach((d, i) => { const on = v > 15.95 && v < 17.3; d.style.opacity = on ? clamp(Math.sin((v - 15.95) * 9 - i * .9) * .6 + .5) : 0; }); }
+  // G
+  { G1(v); $('G0').style.opacity = clamp(P(v, 21.95, .15)); const f = v > 23.0; $('show').style.opacity = f ? 1 : 0; $('G2').querySelector('.pic').style.filter = f ? `brightness(${1 + 1.2 * (1 - out(P(v, 23.0, .4)))})` : 'none'; const e = v - 23.75; confs.forEach(c => { c.d.style.opacity = e > 0 ? 1 : 0; if (e > 0) { const x = 520 + Math.cos(c.a) * c.s * e * .75, y = 1000 + Math.sin(c.a) * c.s * e + 1300 * e * e; c.d.style.transform = `translate(${x}px, ${y}px) rotate(${c.r * e}deg) scaleX(${Math.cos(e * 8 + c.k)})`; } }); }
+  // H
+  { const p = back(P(v, 24.95, .45)); $('H0').style.transform = `scale(${mix(.2, 1, p)}) rotate(${mix(-18, 0, p)}deg)`; [['H1',25.0],['H2',26.05]].forEach(([i, t]) => { const q = out(P(v, t, .3)); $(i).style.opacity = q; $(i).style.transform = `translateY(${mix(50, 0, q)}px)`; }); [...$('H3').children].forEach((b, i) => { const q = back(P(v, 27.3 + i * .13, .35)); b.style.transform = `scale(${q}) translateY(${-14 * Math.sin(Math.PI * P(v, 28.95 + i * .1, .3))}px)`; }); }
+};
+render(0);
+</script></body></html>
