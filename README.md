@@ -73,8 +73,13 @@ The Anthropic API key stays on the server and is never put inside the phone app.
 cd server
 npm install
 export ANTHROPIC_API_KEY=sk-ant-...      # from console.anthropic.com
+export FISH_API_KEY=...                  # optional: Mavis's own voice, from fish.audio (API keys)
 npm start                                # listens on http://localhost:8787
 ```
+
+**Mavis's voice (Fish Audio).** With `FISH_API_KEY` set, every step is read in Mavis's own voice: Maeve, Fish Audio's warm British voice, the same one as in the TikToks. The server asks Fish Audio for each sentence once and saves it in `server/.voice-cache`, so a built-in guide step is only paid for the first time anyone hears it. If the key isn't set, Fish Audio is out of credit, or the phone has no signal, the app quietly uses the phone's own voice instead. People can also choose "Phone" under Settings › Voice.
+
+Optional settings: `FISH_VOICE_ID` (another Fish Audio voice), `FISH_MODEL` (default `s3-pro`), `VOICE_CACHE_DIR`, and `VOICE_NEW_CLIPS_PER_HOUR` (new clips one address can ask for each hour, default 120, so nobody can run up the bill). Check it without spending credit: `npx tsx scripts/test-voice.ts`.
 
 ### 2. Start the app
 

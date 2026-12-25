@@ -14,6 +14,14 @@ import {
   MODEL,
   type Photo,
 } from "./claude.js";
+import {
+  FISH_VOICE_ID,
+  getSpeech,
+  voiceAvailable,
+  VoiceRateLimitError,
+  VoiceUnavailableError,
+  type SpeechSpeed,
+} from "./voice.js";
 
 const PORT = Number(process.env.PORT ?? 8787);
 function send(res: http.ServerResponse, status: number, body: unknown) {
@@ -49,7 +57,38 @@ function sendError(res: http.ServerResponse, err: unknown) {
 
 const server = http.createServer(async (req, res) => {
   if (req.method === "OPTIONS") return send(res, 204, {});
-  if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true });
+  if (req.method === "GET" && req.url === "/health") return send(res, 200, { ok: true, voice: voiceAvailable() });
+
+  // Mavis reading a line out loud: GET /api/speak?text=...&speed=normal|slow
+  // A GET, so the phone can play the address straight away and keep it.
+  if (req.method === "GET" && req.url?.startsWith("/api/speak?")) {
+    const q = new URL(req.url, "http://localhost").searchParams;
+    const text = q.get("text") ?? "";
+    const speed: SpeechSpeed = q.get("speed") === "slow" ? "slow" : "normal";
+    if (!text.trim()) return send(res, 400, { error: "Nothing to read." });
+    const who = String(req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "?").split(",")[0].trim();
+    try {
+      const { audio, cached } = await getSpeech(text, speed, who);
+      res.writeHead(200, {
+        "Content-Type": "audio/mpeg",
+        "Content-Length": audio.length,
+        // The same words always sound the same, so the phone can keep it for good.
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "Access-Control-Allow-Origin": "*",
+        "X-Voice-Cache": cached ? "hit" : "miss",
+      });
+      return res.end(audio);
+    } catch (err) {
+      // Any answer but 200 makes the app use the phone's own voice instead.
+      if (err instanceof VoiceUnavailableError) {
+        console.error("Voice unavailable:", err.message);
+        return send(res, 503, { error: "Mavis's voice isn't switched on." });
+      }
+      if (err instanceof VoiceRateLimitError) return send(res, 429, { error: "Busy right now." });
+      console.error("Voice error:", err);
+      return send(res, 502, { error: "Could not make the voice." });
+    }
+  }
 
   if (req.method === "POST" && req.url === "/api/help") {
     try {
@@ -93,4 +132,5 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`Ask Mavis server listening on http://localhost:${PORT} (model: ${MODEL})`);
+  console.log(voiceAvailable() ? `Mavis's voice is on (Fish Audio voice ${FISH_VOICE_ID})` : "Mavis's voice is off: set FISH_API_KEY to use Fish Audio. The app will use the phone's voice.");
 });

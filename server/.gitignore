@@ -2,3 +2,4 @@ node_modules/
 .env
 model-comparison.html
 model-comparison.json
+.voice-cache/

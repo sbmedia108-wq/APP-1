@@ -35,7 +35,7 @@ import { Fireworks } from "./src/Fireworks";
 import { recordFix, recordVisit, type Badge } from "./src/achievements";
 import { LevelCard, MyBadges, NewBadges, RewardsTile, withRewards, type Snapshot } from "./src/Rewards";
 import { playSound, setSoundsEnabled } from "./src/sounds";
-import { setSpeechSpeed, speak, stopSpeaking } from "./src/speech";
+import { MAVIS_VOICE_AVAILABLE, setSpeechSpeed, setVoiceChoice, speak, stopSpeaking } from "./src/speech";
 import { BigButton, Card, colors, ScaleContext, T, useScale } from "./src/ui";
 import { useSettings } from "./src/useSettings";
 import { useVoice } from "./src/useVoice";
@@ -88,6 +88,7 @@ function Main({
   const voice = useVoice();
 
   useEffect(() => setSpeechSpeed(settings.speechSpeed), [settings.speechSpeed]);
+  useEffect(() => setVoiceChoice(settings.voice), [settings.voice]);
   useEffect(() => {
     recordVisit(); // counts towards the "coming back" badges
   }, []);
@@ -1127,6 +1128,37 @@ function SettingsScreen({
           />
         ))}
       </View>
+
+      {MAVIS_VOICE_AVAILABLE && (
+        <>
+          <T size={22} bold style={{ marginTop: 20 }}>
+            Voice
+          </T>
+          <T size={18} color={colors.muted}>
+            Mavis's voice needs the internet. Without it, the phone's own voice reads instead.
+          </T>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            {(
+              [
+                { label: "Mavis", value: "mavis" },
+                { label: "Phone", value: "phone" },
+              ] as const
+            ).map((o) => (
+              <BigButton
+                key={o.value}
+                label={o.label}
+                variant={settings.voice === o.value ? "primary" : "secondary"}
+                onPress={() => {
+                  update({ voice: o.value });
+                  setVoiceChoice(o.value);
+                  speak("Hello, this is the voice I'll use to read the steps to you.");
+                }}
+                style={{ flex: 1 }}
+              />
+            ))}
+          </View>
+        </>
+      )}
 
       <T size={22} bold style={{ marginTop: 24 }}>
         Someone to call if you're stuck

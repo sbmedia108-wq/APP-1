@@ -23,6 +23,8 @@ export type Settings = {
   textScale: 1 | 1.2 | 1.4;
   readAloud: boolean;
   speechSpeed: "normal" | "slow";
+  /** "mavis": Mavis's own voice from the server (falls back to the phone's); "phone": always the phone's voice. */
+  voice: "mavis" | "phone";
   sounds: boolean;
 };
 
@@ -32,5 +34,6 @@ export const DEFAULT_SETTINGS: Settings = {
   textScale: 1.2,
   readAloud: true,
   speechSpeed: "normal",
+  voice: "mavis",
   sounds: true,
 };
