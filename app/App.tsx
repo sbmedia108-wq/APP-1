@@ -35,7 +35,7 @@ import { Fireworks } from "./src/Fireworks";
 import { recordFix, recordVisit, type Badge } from "./src/achievements";
 import { LevelCard, MyBadges, NewBadges, RewardsTile, withRewards, type Snapshot } from "./src/Rewards";
 import { playSound, setSoundsEnabled } from "./src/sounds";
-import { MAVIS_VOICE_AVAILABLE, setSpeechSpeed, setVoiceChoice, speak, stopSpeaking } from "./src/speech";
+import { MAVIS_VOICE_AVAILABLE, prepareSpeech, setSpeechSpeed, setVoiceChoice, speak, stopSpeaking } from "./src/speech";
 import { BigButton, Card, colors, ScaleContext, T, useScale } from "./src/ui";
 import { useSettings } from "./src/useSettings";
 import { useVoice } from "./src/useVoice";
@@ -56,6 +56,16 @@ type Screen =
   | { name: "photo" }
   | { name: "browse" }
   | { name: "teaser" };
+
+/** What Mavis says on a guide's screen: index -1 is the start, then each step, then "Did that fix it?". */
+function spokenLine(guide: Guide, index: number): string {
+  const total = guide.steps.length;
+  const step = index >= 0 && index < total ? guide.steps[index] : null;
+  if (!guide.understood) return guide.clarifyingQuestion;
+  if (index === -1)
+    return `${guide.reassurance} ${guide.safetyWarning ? `Important: ${guide.safetyWarning}` : ""} There are ${total} steps.`;
+  return step ? `Step ${index + 1}. ${step.instruction}` : "Did that fix it?";
+}
 
 function say(text: string, enabled: boolean) {
   if (enabled && text) speak(text);
@@ -802,13 +812,13 @@ function GuideScreen({
   const total = guide.steps.length;
   const current = index >= 0 && index < total ? guide.steps[index] : null;
 
-  const spoken = !guide.understood
-    ? guide.clarifyingQuestion
-    : index === -1
-      ? `${guide.reassurance} ${guide.safetyWarning ? `Important: ${guide.safetyWarning}` : ""} There are ${total} steps.`
-      : current
-        ? `Step ${index + 1}. ${current.instruction}`
-        : "Did that fix it?";
+  const spoken = spokenLine(guide, index);
+
+  // Get Mavis's voice ready for every line of this guide while the first one is read.
+  useEffect(() => {
+    if (!settings.readAloud || !guide.understood) return;
+    prepareSpeech(Array.from({ length: total + 2 }, (_, i) => spokenLine(guide, i - 1)));
+  }, [guide, settings.readAloud, total]);
 
   useEffect(() => {
     say(spoken, settings.readAloud);

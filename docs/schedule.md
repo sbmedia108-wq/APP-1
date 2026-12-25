@@ -40,6 +40,7 @@ Sign up 20 testers, so losing a few doesn't take you below 12. **The app can lau
 |---|---|
 | **Mon 4: start the closed test** | You, with Claude's build |
 | Get a Claude API key with a £20 monthly limit, and choose a host in the UK or EU | You |
+| Get a Fish Audio API key for Mavis's voice, on a plan that allows use in an app, with a monthly limit | You |
 | Back end 1: limit how often one phone can ask, set a daily spending stop, cut off slow requests | Claude |
 | Back end 2: only accept requests from the app, and never store what people typed or their photos | Claude |
 | Back end 3: automatic tests, including rude, empty, huge and nonsense requests | Claude |
@@ -48,6 +49,8 @@ Sign up 20 testers, so losing a few doesn't take you below 12. **The app can lau
 | Job | Who |
 |---|---|
 | Back end 4: put it online, with an alert if it goes down or costs jump | Claude, with your host account |
+| Mavis's voice: set `FISH_API_KEY` on the server, keep `.voice-cache` on lasting storage, and put the server's https address into the app build (`EXPO_PUBLIC_API_URL` as an EAS environment variable) | Claude, with your host account |
+| Privacy: say in the app's privacy notice and the Play Store data safety form that the words Mavis reads out are sent to Fish Audio to make her voice (no names, numbers or photos) | Claude drafts, you approve |
 | Back end 5: in the app, use the built-in guide first and only ask the server when there isn't a clear match. At the moment, with the server on, every question goes to it | Claude |
 | Back end 6: compare the cheaper and stronger Claude models on real questions, then pick one (about £1) | Claude; you decide |
 | Fix what testers find. Watch 3 older people use it and don't help them | You, then Claude |
@@ -56,7 +59,7 @@ Sign up 20 testers, so losing a few doesn't take you below 12. **The app can lau
 | Job | Who |
 |---|---|
 | **Mon 18: apply for the live release**, if 12 or more testers stayed in for all 14 days | You |
-| Try the server version with testers: photos, scam checks, no signal, slow Wi-Fi | Both |
+| Try the server version with testers: photos, scam checks, Mavis's voice versus the phone's, no signal, slow Wi-Fi | Both |
 | **Decide on Fri 22:** back end in the launch version, or in the first update? If there's any doubt, leave it for the update | You |
 
 ### Week 5: 25 to 31 January. Launch

@@ -60,21 +60,22 @@ export function speak(text: string) {
 
   let started = false;
   let settled = false;
-  const fallBack = () => {
+  // An error (no server, no signal, voice off) means wait a while before trying again.
+  // Merely slow (a brand-new line still being made) means use the phone this once only.
+  const fallBack = (backOff: boolean) => {
     if (settled || mine !== turn) return;
     settled = true;
-    mavisDownUntil = Date.now() + BACK_OFF_MS;
+    if (backOff) mavisDownUntil = Date.now() + BACK_OFF_MS;
     releasePlayer();
     phoneVoice(text);
   };
 
   try {
-    const url = `${API_URL}/api/speak?speed=${speed}&text=${encodeURIComponent(text)}`;
-    const p = createAudioPlayer({ uri: url });
+    const p = createAudioPlayer({ uri: speakUrl(text) });
     player = p;
     p.addListener("playbackStatusUpdate", (s) => {
       if (mine !== turn || settled) return;
-      if (s.error) return fallBack();
+      if (s.error) return fallBack(true);
       if (s.isLoaded && !started) {
         started = true;
         settled = true;
@@ -84,11 +85,39 @@ export function speak(text: string) {
       if (s.didJustFinish) releasePlayer();
     });
     setTimeout(() => {
-      if (!started) fallBack();
+      if (!started) fallBack(false);
     }, START_TIMEOUT_MS);
   } catch {
-    fallBack();
+    fallBack(true);
   }
+}
+
+function speakUrl(text: string) {
+  return `${API_URL}/api/speak?speed=${speed}&text=${encodeURIComponent(text)}`;
+}
+
+/**
+ * Ask the server to get these lines ready, one after another, in the background
+ * (for example every step of a guide as soon as it opens), so each one starts
+ * straight away when it's needed. Lines the server already has cost nothing.
+ */
+let preparing = 0;
+export function prepareSpeech(lines: string[]) {
+  if (!API_URL || choice === "phone" || Date.now() < mavisDownUntil) return;
+  const mine = ++preparing;
+  (async () => {
+    for (const line of lines) {
+      if (mine !== preparing) return; // a newer guide has opened
+      if (!line.trim()) continue;
+      try {
+        const res = await fetch(speakUrl(line));
+        if (!res.ok) return; // voice off or busy: stop, the phone's voice will do
+        await res.arrayBuffer();
+      } catch {
+        return; // no signal
+      }
+    }
+  })();
 }
 
 export function stopSpeaking() {
