@@ -12,3 +12,9 @@ A one-page "Join the waitlist" website, plus a privacy notice page. Plain HTML, 
 ## Putting it online for free
 
 Cloudflare Pages: sign in, choose Workers & Pages, then Create, then Pages, then Connect to Git. Pick this repository, set the build output directory to `website`, and leave the build command empty. Then add your domain under Custom domains.
+
+## How it's online now (GitHub Pages, free)
+
+The live site is served by GitHub Pages from the `site` branch, which holds only the files the page uses (copied from this folder, plus `.nojekyll` and, once the domain is known, a `CNAME` file). To update the live site, copy the changed files from `website/` onto the `site` branch and push it.
+
+Domain DNS at Fasthosts: four A records for the bare domain (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME for `www` pointing to `sbmedia108-wq.github.io`.
