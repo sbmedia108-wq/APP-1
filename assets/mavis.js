@@ -60,3 +60,24 @@ document.querySelectorAll("form[data-not-open]").forEach((f) => {
     note.textContent = f.dataset.notOpen;
   }, true);
 });
+
+/* Sound: tap a "Hear Mavis" button to play; tap again to stop. Only one plays at a time. */
+(function () {
+  var buttons = document.querySelectorAll('.mv-listen[data-audio]');
+  if (!buttons.length) return;
+  var audio = null, current = null;
+  function reset() { if (current) { current.classList.remove('is-playing'); current.setAttribute('aria-pressed', 'false'); } current = null; }
+  buttons.forEach(function (btn) {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function () {
+      if (current === btn && audio && !audio.paused) { audio.pause(); audio.currentTime = 0; reset(); return; }
+      if (audio) { audio.pause(); reset(); }
+      audio = new Audio(btn.getAttribute('data-audio'));
+      current = btn; btn.classList.add('is-playing'); btn.setAttribute('aria-pressed', 'true');
+      audio.addEventListener('ended', reset);
+      audio.addEventListener('error', reset);
+      var p = audio.play(); if (p && p.catch) p.catch(reset);
+    });
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && audio) { audio.pause(); reset(); } });
+})();
