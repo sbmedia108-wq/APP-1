@@ -1,1 +1,4 @@
 website/.taste-skill/
+
+# App builds (APKs) downloaded from EAS; get them from expo.dev instead
+dist/
