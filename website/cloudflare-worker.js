@@ -1,6 +1,6 @@
 // The Cloudflare Worker "ask-mavis" that serves askmavis.online (deployed through the Cloudflare connector).
 // It serves the files of the `site` branch on GitHub, with the right content types and short caching.
-const T = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon", json: "application/json", txt: "text/plain; charset=utf-8", woff2: "font/woff2", mp4: "video/mp4" };
+const T = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", svg: "image/svg+xml", ico: "image/x-icon", json: "application/json", txt: "text/plain; charset=utf-8", woff2: "font/woff2", mp4: "video/mp4", mp3: "audio/mpeg" };
 const SRC = "https://raw.githubusercontent.com/sbmedia108-wq/app-1/site";
 export default {
   async fetch(request) {
