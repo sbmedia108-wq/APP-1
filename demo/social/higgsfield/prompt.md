@@ -40,3 +40,9 @@ If it only makes one shot per go, add "Generate SHOT 1 only" (then 2, 3, 4, 5) a
 
 ## Afterwards
 Send the clips back and Claude adds the real app screen with Maeve reading the step after shot 2, and the Ask Mavis end card.
+
+## Take 1 (26 Dec)
+- Made with MAGI-2 for 65 credits: `higgsfield-raw-take-1.mp4`.
+- Problems: in the first shot the TV is beside her and the remote isn't pointed at it, and both women had the same voice.
+- Edited version: `../videos/the-tellys-gone-blue-ad.mp4`. It opens after she's lowered the remote, adds the real app screen with Maeve reading step 1, Ask Mavis captions and a logo badge, and the end card. "Go on, Mum." is re-voiced with a different Fish Audio voice ("British female", 82a3ef45…).
+- For a better take 2, add to shot 1: "The TV is directly in front of her, across the room; the camera is behind her shoulder so we see her and the TV in one line. She aims the remote straight at the TV."
