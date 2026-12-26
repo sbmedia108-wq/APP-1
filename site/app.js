@@ -180,6 +180,32 @@ $('maker').addEventListener('submit', e => {
   add({ title: 'Personalised Wood Slice', note: `“${n}”${l ? `, “${l}”` : ''}, ${pick === 'own' ? 'with my own drawing (picture to follow)' : pick + ' doodle'}` });
 });
 
+/* ---------- fairy lights ---------- */
+let lit = 0;
+function hang() {
+  const w = $('lights').clientWidth, n = Math.max(5, Math.round(w / 165)), gap = w / (n - 1);
+  if (hang.w === w) return; hang.w = w;
+  // The string peaks in the middle, as it does in the logo.
+  const pts = Array.from({ length: n }, (_, i) => [i === 0 ? 24 : i === n - 1 ? w - 24 : i * gap, 10 + 34 * Math.abs(i / (n - 1) - .5) * 2]);
+  let d = `M-10 48L${pts[0].join(' ')}`;
+  pts.slice(1).forEach(([x, y], i) => d += `Q${(x + pts[i][0]) / 2} ${(y + pts[i][1]) / 2 + 14} ${x} ${y}`);
+  d += `L${w + 10} 48`; lit = n;
+  $('lights').innerHTML = `<svg width="${w}" height="150"><defs>
+    <radialGradient id="lg"><stop offset="0" stop-color="#FFE39A"/><stop offset=".45" stop-color="#FFD583" stop-opacity=".5"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lb"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#FFF3CC"/><stop offset="1" stop-color="#FFDC8A"/></radialGradient>
+    <linearGradient id="lc"><stop offset="0" stop-color="#A9671A"/><stop offset=".4" stop-color="#F0B95A"/><stop offset="1" stop-color="#9A5A14"/></linearGradient></defs>
+    <path d="${d}" fill="none" stroke="#C98A2E" stroke-width="3"/>` + pts.map(([x, y], i) => `<g transform="translate(${x} ${y})"><g class="sway" style="animation-delay:-${i * 1.3}s"><g class="bulb">
+    <circle class="glow" cy="50" r="52" fill="url(#lg)"/><path class="glass" d="M-8 27C-9 34-21 38-21 52a21 21 0 0 0 42 0C21 38 9 34 8 27Z" fill="url(#lb)" stroke="#F2C871"/><path d="M-4 0h8v5h-8zM-9 5h18l-1 22c-5 3-11 3-16 0Z" fill="url(#lc)"/></g></g></g>`).join('') + '</svg>';
+}
+$('lights').addEventListener('click', e => {
+  const b = e.target.closest('.bulb'); if (!b) return;
+  lit += b.classList.toggle('off') ? -1 : 1;
+  if (lit) return;
+  toast('Oi, who turned the lights off?');
+  document.querySelectorAll('.bulb').forEach((x, i) => setTimeout(() => { if (x.classList.contains('off')) { x.classList.remove('off'); lit++; } }, 900 + i * 130));
+});
+hang(); addEventListener('resize', hang);
+
 /* ---------- rummage on the stall ---------- */
 // Positions are % across and down the stall photo.
 const SPOTS = [['ornament', 78, 28], ['adopt-a-dog', 30, 45], ['breed-ornament', 48.5, 47], ['mug', 68, 55], ['jar', 89, 64], ['bauble-set', 47, 68], ['candle', 60, 84], ['magic-key', 21.5, 81]];
