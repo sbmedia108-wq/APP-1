@@ -46,3 +46,11 @@ Send the clips back and Claude adds the real app screen with Maeve reading the s
 - Problems: in the first shot the TV is beside her and the remote isn't pointed at it, and both women had the same voice.
 - Edited version: `../videos/the-tellys-gone-blue-ad.mp4`. It opens after she's lowered the remote, adds the real app screen with Maeve reading step 1, Ask Mavis captions and a logo badge, and the end card. "Go on, Mum." is re-voiced with a different Fish Audio voice ("British female", 82a3ef45…).
 - For a better take 2, add to shot 1: "The TV is directly in front of her, across the room; the camera is behind her shoulder so we see her and the TV in one line. She aims the remote straight at the TV."
+
+## Take 2 (26 Dec): made shot by shot
+- `take-2/s1.mp4`: facing the TV, remote aimed at it (12.5 credits)
+- `take-2/phone.mp4`: over the shoulder, green-screen phone (15 credits). `comp2.py` tracks the phone's four corners each frame and fits the real app recording onto the screen, keeping her finger on top.
+- `take-2/s3.mp4`: over the shoulder, TV changes from blue to tulips (12.5)
+- `take-2/s4.mp4`: close-up reaction, "I did it myself" (12.5)
+- Pauline's voice kept consistent by giving MAGI-2 a voice sample from take 1.
+- Final edit: `../videos/the-tellys-gone-blue-ad.mp4` (33 s).
