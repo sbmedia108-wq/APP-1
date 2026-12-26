@@ -105,15 +105,33 @@ document.querySelectorAll("form[data-not-open]").forEach((f) => {
   var input = box.querySelector(".guides__search"), chips = box.querySelector(".guides__chips"), list = box.querySelector(".guides__list"),
       count = box.querySelector(".guides__count"), more = box.querySelector(".guides__more");
   var data = null, cat = "", showAll = false, LIMIT = 12;
+  // Everyday words people use, and what the guides call them.
+  var SAME = {
+    telly: ["tv", "telly", "television"], television: ["tv", "television", "telly"], tele: ["tv"], box: ["tv", "box"],
+    mobile: ["phone", "mobile"], mobiles: ["phone"], smartphone: ["phone"], cellphone: ["phone"], iphone: ["phone", "iphone"],
+    ipad: ["tablet", "ipad"], tab: ["tablet"], computer: ["computer", "laptop", "email", "internet"], laptop: ["laptop", "computer", "internet"],
+    doctor: ["doctor", "gp"], doctors: ["doctor", "gp"], surgery: ["gp", "doctor"], chemist: ["prescription", "pharmacy"], pharmacy: ["prescription", "pharmacy"], tablets: ["prescription", "tablet"],
+    pictures: ["photo", "picture"], pics: ["photo"], camera: ["camera", "photo"], video: ["video", "facetime", "zoom"],
+    internet: ["internet", "wifi", "online"], broadband: ["wifi", "internet", "broadband"], router: ["wifi", "router"],
+    message: ["message", "text", "whatsapp"], messages: ["message", "text", "whatsapp"], texts: ["text", "message"], sms: ["text"],
+    bank: ["bank"], banking: ["bank"], money: ["bank", "pay", "money"], card: ["card", "pay"],
+    fraud: ["scam"], scammer: ["scam"], scams: ["scam"], dodgy: ["scam"], suspicious: ["scam"],
+    sound: ["sound", "volume", "loud", "quiet"], volume: ["volume", "sound"], quiet: ["quiet", "sound", "volume", "silent"], loud: ["loud", "volume", "sound"],
+    writing: ["text size", "bigger", "writing"], bigger: ["bigger", "text size"], font: ["text size"],
+    battery: ["battery", "charg"], charger: ["charg"], charging: ["charg"],
+    netflix: ["netflix"], iplayer: ["iplayer"], bbc: ["iplayer", "bbc"], youtube: ["youtube"],
+    password: ["password"], pin: ["pin", "password", "code"], login: ["sign in", "password", "log in"], "sign-in": ["sign in"]
+  };
+  var STOP = ["my", "the", "a", "an", "is", "it", "its", "to", "on", "in", "of", "how", "do", "i", "with", "and", "not", "wont", "doesnt", "cant", "working", "help"];
   var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var norm = function (t) { return t.toLowerCase().replace(/[’']/g, "").replace(/wi-?fi/g, "wifi"); };
   function render() {
-    var words = norm(input.value).split(/\s+/).filter(Boolean), emoji = {};
+    var words = norm(input.value).replace(/\bwhats app\b/g, "whatsapp").split(/\s+/).filter(function (w) { return w && STOP.indexOf(w) === -1; }), emoji = {};
     data.cats.forEach(function (c) { emoji[c.id] = c.emoji; });
     var hits = data.guides.filter(function (g) {
       if (cat && g.c !== cat) return false;
       var hay = norm(g.t + " " + g.k + " " + (data.label[g.c] || ""));
-      return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      return words.every(function (w) { return (SAME[w] || [w]).some(function (x) { return hay.indexOf(x) !== -1; }); });
     });
     var shown = (showAll || words.length || cat) ? hits : hits.slice(0, LIMIT);
     list.innerHTML = shown.map(function (g) {
