@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Atk;src:url(atk400.woff2);font-weight:400}
+@font-face{font-family:Atk;src:url(atk700.woff2);font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FFF8EC;font-family:Atk,sans-serif;color:#102A56}
+#cap{position:absolute;left:60px;right:60px;top:70px;height:250px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:76px;line-height:1.12;transition:opacity .25s}
+#cap mark{display:inline-block;line-height:1.05;margin-top:6px;background:#FFC72C;color:#102A56;padding:0 14px;border-radius:14px}
+#phone{position:absolute;left:50%;top:360px;transform:translateX(-50%);width:663px;height:1435px;padding:18px;border-radius:72px;background:#102A56;box-shadow:0 30px 80px rgba(16,42,86,.25)}
+#phone .scr{width:663px;height:1435px;border-radius:56px;overflow:hidden;background:#FFF8EC}
+#app{width:390px;height:844px;border:0;zoom:1.7}
+#tap{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(255,199,44,.55);border:6px solid #FFC72C;opacity:0;pointer-events:none;transition:opacity .15s, transform .4s;transform:scale(.6)}
+#tap.on{opacity:1;transform:scale(1)}
+#badge{position:absolute;left:50%;top:1560px;transform:translateX(-50%) scale(.8);background:#102A56;color:#fff;font-size:52px;font-weight:700;padding:26px 44px;border-radius:999px;opacity:0;transition:all .35s;white-space:nowrap}
+#badge.on{opacity:1;transform:translateX(-50%) scale(1)}
+#hero{position:absolute;left:70px;right:70px;top:345px;height:1510px;border-radius:56px;overflow:hidden;box-shadow:0 30px 80px rgba(16,42,86,.25);transition:opacity .45s;z-index:5}
+#hero img{width:100%;height:100%;object-fit:cover;object-position:42% 30%;transform:scale(1.04)}
+#hero.go img{animation:kb 5s ease-out forwards}
+@keyframes kb{to{transform:scale(1.14)}}
+#hero.off{opacity:0}
+#end .face{width:300px;height:300px;border-radius:50%;border:10px solid #FFC72C;background:url(p3.jpg) 52% 32%/180% auto no-repeat;margin-bottom:44px}
+#end{position:absolute;inset:0;background:#102A56;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .5s;padding:0 80px}
+#end.on{opacity:1}
+
+#end h1{font-size:120px;margin:0 0 30px}
+#end p{font-size:66px;line-height:1.2;margin:0 0 70px}
+#end .pill{background:#FFC72C;color:#102A56;font-size:56px;font-weight:700;padding:28px 54px;border-radius:999px}
+</style></head><body>
+<div id="cap"></div>
+<div id="hero"><img src="p1.jpg"></div>
+<div id="phone"><div class="scr"><iframe id="app" src="/"></iframe></div></div>
+<div id="badge">✈️ Works without the internet</div>
+<div id="tap"></div>
+<div id="end"><div class="face"></div><h1><img src="stage-logo.png" style="width:110px;height:110px;margin:0 22px -18px 0">Ask Mavis</h1><p>Tech help that never makes you feel daft.</p><div class="pill">Coming soon to Android</div></div>
+<script>
+const cap=document.getElementById('cap');
+window.cap=(h)=>{cap.style.opacity=0;setTimeout(()=>{cap.innerHTML='<div>'+h+'</div>';cap.style.opacity=1},250)};
+window.tap=(x,y)=>{const t=document.getElementById('tap');t.style.left=x+'px';t.style.top=y+'px';t.classList.add('on');setTimeout(()=>t.classList.remove('on'),450)};
+window.badge=(on)=>document.getElementById('badge').classList.toggle('on',on);
+window.hero=(on)=>document.getElementById('hero').classList.toggle('off',!on);
+window.endCard=()=>document.getElementById('end').classList.add('on');
+</script></body></html>

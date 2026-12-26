@@ -1,0 +1,5 @@
+@font-face{font-family:Atk;src:url(atk400.woff2);font-weight:400}
+@font-face{font-family:Atk;src:url(atk700.woff2);font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:Atk,sans-serif;color:#102A56}
+.pill{display:inline-block;background:#FFC72C;color:#102A56;font-weight:700;border-radius:999px}
+mark{background:#FFC72C;color:#102A56;padding:0 .18em;border-radius:.2em}

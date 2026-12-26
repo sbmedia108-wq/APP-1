@@ -24,9 +24,9 @@ import { celebrate } from "./celebrate";
 import type { useVoice } from "./useVoice";
 
 const LOOK = {
-  high: { bg: "#FDECEA", border: "#B3261E", ink: "#B3261E", icon: "🛑" },
+  high: { bg: "#FDECEA", border: "#C8102E", ink: "#C8102E", icon: "🛑" },
   medium: { bg: "#FFF4E0", border: "#B26A00", ink: "#8A4F00", icon: "⚠️" },
-  low: { bg: "#EEF1F5", border: "#6B7785", ink: "#2A2522", icon: "🔎" },
+  low: { bg: "#EAF2FF", border: "#4A5A78", ink: "#102A56", icon: "🔎" },
 };
 
 export function ScamCheck({

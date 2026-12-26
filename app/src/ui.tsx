@@ -9,19 +9,22 @@ import {
 } from "react-native";
 
 // High contrast, big, warm. Designed for older eyes and less steady hands.
+// The Ask Mavis palette (docs/plan-to-feb.md, section 5). Same colours as the
+// website, social posts, videos and Play Store. All text colours pass WCAG AA on Cream.
 export const colors = {
-  bg: "#FFF9F0",
-  card: "#FFFFFF",
-  text: "#1A1A1A",
-  muted: "#4A4A4A",
-  primary: "#1F5FBF", // calm blue
+  bg: "#FFF8EC", // Cream
+  card: "#FFFFFF", // White
+  text: "#102A56", // Ink
+  muted: "#4A5A78", // Slate
+  primary: "#1F5FBF", // Mavis Blue
   primaryText: "#FFFFFF",
-  success: "#1E7B34",
-  danger: "#B3261E",
+  success: "#0B7A3E", // Go Green
+  danger: "#C8102E", // Alert Red
   dangerBg: "#FDECEA",
-  listening: "#C62828",
-  border: "#D6CFC4",
-  hintBg: "#EAF2FF",
+  listening: "#C8102E", // Alert Red
+  border: "#E5DCCB",
+  hintBg: "#EAF2FF", // Mist
+  highlight: "#FFC72C", // Sunshine: never for text
 };
 
 export const ScaleContext = createContext(1.2);
