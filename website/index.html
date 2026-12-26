@@ -298,14 +298,14 @@
       <div class="span-5 stack-5" data-rise-group>
         <h2 id="join-h">Be first to get the app</h2>
         <p class="t-lead">Leave your name and email. We'll write once, on the day Ask Mavis is ready.</p>
-        <!-- the form service: paste the Tally or Formspree address into data-endpoint and action -->
-        <form class="form" action="#join" method="post" data-endpoint="" data-not-open="Thank you! The waitlist opens very soon, so we're not taking names just yet. Please pop back in a few days." data-sent="You're on the waitlist. We'll email you the day it's ready." novalidate>
+        <form class="form" action="/api/join" method="post" data-endpoint="/api/join" data-sent="Thank you! You're on the waitlist. We'll email you the day Ask Mavis is ready." data-failed="Sorry, that didn't go through. Please check your email address and try again in a minute." novalidate>
           <div class="field"><label for="f-name">Your name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Write your first name.</p></div>
           <div class="field"><label for="f-email">Email</label>
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
             <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="mv-hp" aria-hidden="true"><label for="f-company">Leave this empty</label><input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="btn-row"><button class="btn btn--primary" type="submit">Join the waitlist</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
