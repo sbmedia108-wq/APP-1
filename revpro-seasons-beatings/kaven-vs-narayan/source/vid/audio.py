@@ -26,8 +26,8 @@ def glass():
 def sleigh(): t=T(.16);return sum(np.sin(2*np.pi*f*t) for f in(5210,6130,7420,8350))*.08*np.exp(-t*26)+filt(nz(.16),'high',6000)*np.exp(-t*32)*.16
 # Impact FX laid under Rev Pro's own intro music
 BT=60/99;bt=lambda k:.12+k*BT
-H=dict(o1=bt(0),o2=bt(1),card1=bt(2),card2=bt(3),city=bt(4),jj=bt(6),sha=bt(8),face=bt(10),vs=bt(12),title=bt(14),bars=bt(15))
-for k,g in dict(o1=.65,o2=.65,card1=.5,card2=.6,city=.6,jj=.7,sha=.7,face=.55,vs=1.1,title=.6,bars=1.).items():
+H=dict(card1=bt(0),card2=bt(2),city=bt(4),jj=bt(6),sha=bt(8),face=bt(10),vs=bt(12),title=bt(14),bars=bt(15))
+for k,g in dict(card1=.5,card2=.6,city=.6,jj=.7,sha=.7,face=.55,vs=1.1,title=.6,bars=1.).items():
     put(boom(),H[k],g)
     if k in('jj','sha','face','vs'):put(whoosh(),H[k]-.45,.5,{'jj':-.6,'sha':.6}.get(k,0))
 put(glass(),H['vs'],.8);put(glass(),H['card2'],.4);put(glass(),H['bars'],.25)

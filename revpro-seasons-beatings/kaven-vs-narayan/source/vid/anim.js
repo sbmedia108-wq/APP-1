@@ -4,8 +4,8 @@ const H=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)},m
 const V=!!window.VERT,WW=V?1080:1920,HH=V?1920:1080,VX=V?540:960,VY=V?1215:345,VS=V?.53:.86;
 // cut to Rev Pro intro music, 99 BPM, from 87.443s; beat k lands at T0+k*BT. Entrances start early so the IMPACT is on the beat
 const BT=60/99,T0=.12,bt=k=>T0+k*BT,SOLO=4*BT/2+BT*0;
-const C={o1:bt(0),o2:bt(1),card1:bt(2),card2:bt(3),city:bt(4),jj:bt(6)-.2,sha:bt(8)-.2,face:bt(10)-.22,vs:bt(12)-.16,title:bt(14)-.14,n:bt(14.5)-.12,info:bt(14.75)-.1,bars:bt(15)-.12,end:13.4};
-const HIT=[[C.o1,18],[C.o2,18],[C.card1,16],[C.card2,22],[C.city,14],[C.jj+.2,20],[C.sha+.2,20],[C.face+.22,16],[C.vs+.16,34],[C.title+.14,22],[C.n+.12,12],[C.info+.1,12],[C.bars+.12,26]];
+const C={card1:0,card2:bt(2),city:bt(4),jj:bt(6)-.2,sha:bt(8)-.2,face:bt(10)-.22,vs:bt(12)-.16,title:bt(14)-.14,n:bt(14.5)-.12,info:bt(14.75)-.1,bars:bt(15)-.12,end:13.4};
+const HIT=[[C.card1,16],[C.card2,22],[C.city,14],[C.jj+.2,20],[C.sha+.2,20],[C.face+.22,16],[C.vs+.16,34],[C.title+.14,22],[C.n+.12,12],[C.info+.1,12],[C.bars+.12,26]];
 const FIRE='rgba(255,90,20,',ICE='rgba(70,160,255,';
 const cb=$('cb').getContext('2d'),cf=$('cf').getContext('2d');
 const set=(id,tr,op,f)=>{const s=$(id).style;s.transform=tr;s.opacity=op;s.filter=f||s.filter0||''};
@@ -38,7 +38,7 @@ window.seek=async t=>{const fi=$('fire');fi.src=(V?'vfire/':'fire/')+String(Math
   let sx=0,sy=0,sr=0;for(const [a,m] of HIT){const u=t-a;if(u>=0&&u<.7){const e=m*Math.exp(-u*7);sx+=e*Math.sin(u*71+a);sy+=e*Math.cos(u*83+a*2);sr+=e*.03*Math.sin(u*59)}}
   $('cam').style.transform=`translate(${sx}px,${sy}px) rotate(${sr}deg) scale(${1+(Math.abs(sx)+Math.abs(sy))*.0014+Math.abs(sr)*.03})`;
   // title cards
-  const open=t<C.card1;const c=$('card');c.style.alignItems='center';c.style.fontSize='250px';if(t<C.card1||t>=C.jj)c.style.opacity=0;else if(t>=C.city){const u=t-C.city;c.textContent='Southampton';c.style.alignItems='flex-end';c.style.fontSize=V?'186px':'262px';c.style.opacity=1;c.style.color='#fff';c.style.textShadow='0 8px 0 #1a0206,-14px 0 60px rgba(255,70,10,.8),14px 0 60px rgba(40,130,255,.8)';c.style.transform=`translateY(${V?-560:-40}px) scale(${1+.7*Math.exp(-u*15)+u*.04})`}else{const second=t>=C.card2;c.style.textAlign='center';c.style.lineHeight=V?.95:'';const a=second?C.card2:C.card1;c.innerHTML=second?(V?'For a<br>beating':'For a beating'):(V?"'Tis the<br>season":"'Tis the season");const u=t-a;
+  const open=false;const c=$('card');c.style.alignItems='center';c.style.fontSize='250px';if(t<C.card1||t>=C.jj)c.style.opacity=0;else if(t>=C.city){const u=t-C.city;c.textContent='Southampton';c.style.alignItems='flex-end';c.style.fontSize=V?'186px':'262px';c.style.opacity=1;c.style.color='#fff';c.style.textShadow='0 8px 0 #1a0206,-14px 0 60px rgba(255,70,10,.8),14px 0 60px rgba(40,130,255,.8)';c.style.transform=`translateY(${V?-560:-40}px) scale(${1+.7*Math.exp(-u*15)+u*.04})`}else{const second=t>=C.card2;c.style.textAlign='center';c.style.lineHeight=V?.95:'';const a=second?C.card2:C.card1;c.innerHTML=second?(V?'For a<br>beating':'For a beating'):(V?"'Tis the<br>season":"'Tis the season");const u=t-a;
     c.style.opacity=1;c.style.color=second?'#ff2a2a':'#fff';c.style.textShadow=second?'0 8px 0 #4a0004,0 0 70px rgba(255,40,0,.9)':'0 8px 0 #0a2a6a,0 0 70px rgba(40,130,255,.9)';c.style.transform=`scale(${1+.9*Math.exp(-u*16)+u*.05}) rotate(${second?-3:0}deg)`}
   // city
   const city=t>=C.city||open;$('bg').style.opacity=city?1:0;
@@ -82,7 +82,7 @@ window.seek=async t=>{const fi=$('fire');fi.src=(V?'vfire/':'fire/')+String(Math
   cf.globalAlpha=1;burst(cf,t,C.jj+.2,VX,V?1330:900,90,1900,20,0,'#ffb060');burst(cf,t,C.sha+.2,VX,V?1330:900,90,1900,60,0,'#a8d8ff');burst(cf,t,C.title+.14,VX,V?270:700,60,1700,90);burst(cf,t,C.bars+.12,60,V?1700:980,60,2300,300);burst(cf,t,C.bars+.12,WW-60,V?1700:980,60,2300,370);cf.globalCompositeOperation='source-over';
   burst(cf,t,C.card2,VX,HH/2,60,2600,130,1);cracks(cf,t,C.vs+.16,VX,VY);burst(cf,t,C.vs+.16,VX,VY,150,2900,200,1);
   const w=t-C.vs-.16;if(w>0&&w<.6){cf.globalAlpha=(1-w/.6)*.8;const LG=cf.createLinearGradient(VX-200,0,VX+200,0);LG.addColorStop(0,'#ff8a3c');LG.addColorStop(1,'#6ab8ff');cf.strokeStyle=LG;cf.lineWidth=26*(1-w/.6)+1;cf.beginPath();cf.arc(VX,VY,1500*out(w/.6),0,7);cf.stroke();cf.globalAlpha=1}
-  let F=0;for(const [a,m] of [[C.o2,.3],[C.card1,.15],[C.city,.7],[C.jj+.2,.3],[C.sha+.2,.3],[C.vs+.16,.6],[C.bars+.12,.35]]){const u=t-a;if(u>=0)F=Math.max(F,m*Math.exp(-u*9))}$('flash').style.opacity=F>.01?F:0;
+  let F=0;for(const [a,m] of [[C.city,.7],[C.jj+.2,.3],[C.sha+.2,.3],[C.vs+.16,.6],[C.bars+.12,.35]]){const u=t-a;if(u>=0)F=Math.max(F,m*Math.exp(-u*9))}$('flash').style.opacity=F>.01?F:0;
   $('black').style.opacity=P(t,13,.35);
 };
 
