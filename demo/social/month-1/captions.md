@@ -869,3 +869,39 @@ Got a new phone or tablet for Christmas? Start with these three:
 Take it slowly. There's no rush, and most things can be changed later.
 
 Ask Mavis arrives on Android in January, ready for the trickier bits.
+
+---
+
+## 56. Sat 2026-12-26, 12:00 · LinkedIn · Boxing Day: the notes on the telly
+
+Image: `posts/2026-12-26-boxing-day-sticky-notes.png`
+
+Boxing Day. The new telly's up, the visitors have gone, and the screen's covered in sticky notes.
+
+Press HOME first. NOT the red button. If it goes blue, press SOURCE.
+
+I love those notes. They're one person taking the time to write it down, in plain words, for someone they care about. The trouble is they fall off, or the telly updates itself and the button's moved.
+
+That's more or less what I'm building with Ask Mavis. The note that doesn't fall off. You say what's wrong in your own words and it reads you the fix, one step at a time.
+
+It's free, and it's coming to Android in January.
+
+What's the best note you've ever left, or been left?
+
+#DigitalInclusion #PlainEnglish #AgeingWell #BoxingDay
+
+---
+
+## 57. Sat 2026-12-26, 18:30 · Facebook · Boxing Day: the notes on the telly
+
+Image: `posts/2026-12-26-boxing-day-sticky-notes.png`
+
+They set up the new telly. They left you a note. Then they drove home.
+
+Whose house has sticky notes on the telly right now? 🙋
+
+If the note's gone missing, two to remember: if the screen goes blue or says "No signal", press SOURCE or INPUT on the remote and try each one. And the Wi-Fi password is usually on a sticker on the router.
+
+From January you'll be able to ask Mavis instead. Say what's wrong in your own words, and it reads you the fix one step at a time. Free on Android.
+
+Tell us the best note you've left or been left, and tag whoever wrote it.
