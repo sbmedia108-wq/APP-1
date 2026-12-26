@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doodle Daze</title>
+<meta name="claude:search" content="Shop website for Doodle Daze, a small maker of personalised gifts in Hythe, Hampshire. Browse products with prices, tap things on the stall photo, dress a dog in a bandana, draw on a wood slice, build an order list and send it by message. Sage green and cream with stall photographs.">
+<meta name="description" content="Personalised gifts and keepsakes from Hythe, Hampshire: engraved wood slices, vanilla soy candles, dog bandanas, tooth fairy boards and custom orders.">
+<meta name="theme-color" content="#8AA190">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Lora:wght@400;600&family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<header>
+  <a class="logo" href="#top" aria-label="Doodle Daze, back to top"><img src="img/wordmark-ink.png" width="699" height="493" alt=""></a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#dressup">Dress the dog</a>
+    <a href="#personalise">Personalise</a>
+    <a href="#ordering">How to order</a>
+  </nav>
+  <button class="listbtn" type="button" data-open-list>My list <span id="count">0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Make <span>your world</span> <span>your own</span></h1>
+        <p>Engraved keepsakes, soy candles, dog bandanas and slightly cheeky jars from a little stall in Hythe, Hampshire. Everything on the shelf is under £10.</p>
+        <p class="acts"><a class="btn" href="#shop">Have a looksie</a> <a href="#personalise">Personalise yours</a></p>
+      </div>
+      <figure class="polaroid">
+        <div id="stall"><img src="img/stall-full-table.jpg" width="1600" height="1200" alt="The Doodle Daze stall: engraved wood slices, soy candles, a mug, light jars and plush dogs, each with a chalkboard price tag"></div>
+        <figcaption>go on, have a rummage</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="shop" class="wrap" aria-label="Shop"></section>
+
+  <section id="dressup">
+    <div class="wrap">
+      <form id="tailor">
+        <h2>Dress the dog</h2>
+        <p>Pick a tartan and something for them to say. Boops are free.</p>
+        <fieldset><legend>Tartan</legend><div id="tartans"></div></fieldset>
+        <fieldset><legend>Slogan</legend><div id="slogans"></div></fieldset>
+        <label for="own">Or your own words</label>
+        <input id="own" maxlength="24" autocomplete="off" placeholder="Gerald’s favourite">
+        <button class="btn">Add this bandana, £3.99</button>
+      </form>
+      <svg id="dog" viewBox="0 0 440 460" role="img" aria-labelledby="dogt">
+        <title id="dogt">A black and white dog wearing your bandana. Tap its nose to boop it.</title>
+        <defs id="plaid"></defs>
+        <path id="tail" d="M318 420c58-8 88-44 82-96-2-16-22-16-26-2-8 34-34 54-72 60Z" fill="#232725"/>
+        <path d="M112 460c-4-90 34-150 108-150s112 60 108 150Z" fill="#232725"/>
+        <path d="M168 460c-4-70 14-120 52-120s56 50 52 120Z" fill="#FFFDF8"/>
+        <path id="cloth" d="M118 288c60 34 144 34 204 0 8 6 10 14 6 22L228 440c-5 7-11 7-16 0L112 310c-4-8-2-16 6-22Z" stroke="#1F2421" stroke-opacity=".25" stroke-width="2"/>
+        <g id="says" text-anchor="middle" fill="#FFFDF8" stroke="#1F2421" stroke-opacity=".55" stroke-width="4" paint-order="stroke" stroke-linejoin="round"></g>
+        <g id="head">
+          <path class="ear" d="M112 96C66 72 34 100 34 154c0 44 20 78 46 74 26-3 36-48 48-88Z" fill="#232725"/>
+          <path class="ear" d="M328 96c46-24 78 4 78 58 0 44-20 78-46 74-26-3-36-48-48-88Z" fill="#232725"/>
+          <path d="M220 50c-76 0-124 52-124 124 0 80 54 126 124 126s124-46 124-126c0-72-48-124-124-124Z" fill="#232725"/>
+          <path d="M220 50c-18 0-26 6-24 30 3 40-6 66-34 92-24 22-34 40-30 66 12 40 46 62 88 62s76-22 88-62c4-26-6-44-30-66-28-26-37-52-34-92 2-24-6-30-24-30Z" fill="#FFFDF8"/>
+          <g id="eyes"><g><circle cx="158" cy="150" r="17" fill="#FFFDF8"/><g class="pupil"><circle cx="158" cy="150" r="13" fill="#4a2d18"/><circle cx="158" cy="150" r="8" fill="#111"/><circle cx="162" cy="145" r="4" fill="#fff"/></g></g>
+          <g><circle cx="282" cy="150" r="17" fill="#FFFDF8"/><g class="pupil"><circle cx="282" cy="150" r="13" fill="#4a2d18"/><circle cx="282" cy="150" r="8" fill="#111"/><circle cx="286" cy="145" r="4" fill="#fff"/></g></g></g>
+          <path id="tongue" d="M202 250h38v22c0 26-38 26-38 0Z" fill="#E36F63"/>
+          <path d="M220 222v22M176 238c10 20 36 20 44 6 8 14 34 14 44-6" fill="none" stroke="#232725" stroke-width="6" stroke-linecap="round"/>
+          <g id="nose" tabindex="0" role="button" aria-label="Boop the nose"><circle cx="220" cy="208" r="40" fill="transparent"/><path d="M220 190c20 0 32 6 32 16 0 12-20 24-32 24s-32-12-32-24c0-10 12-16 32-16Z" fill="#111"/><path d="M206 199c4-3 12-4 18-3" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="personalise">
+    <div class="wrap">
+      <svg id="slice" viewBox="0 0 400 400" role="img" aria-labelledby="slicet">
+        <title id="slicet">Preview of your engraved wood slice</title>
+        <path fill="#6B4529" d="M201 8c54-3 101 17 137 54 35 36 55 83 53 137-2 55-18 100-56 137-37 36-82 57-136 56-53-1-99-20-136-57C27 298 7 252 9 199c2-54 20-99 57-136C103 27 147 11 201 8Z"/>
+        <path fill="#EAD6B2" d="M201 24c49-2 92 15 125 49 32 33 50 76 49 126-2 50-18 92-52 125-33 33-75 52-124 51-49-1-90-18-124-52-33-34-51-75-50-124 2-49 18-91 52-125 34-32 75-48 124-50Z"/>
+        <g fill="none" stroke="#B8935F" stroke-opacity=".45" stroke-width="1.6">
+          <ellipse cx="203" cy="198" rx="158" ry="155"/><ellipse cx="205" cy="197" rx="134" ry="130"/><ellipse cx="207" cy="196" rx="104" ry="102"/><ellipse cx="208" cy="195" rx="70" ry="67"/><ellipse cx="209" cy="195" rx="34" ry="32"/>
+        </g>
+        <circle cx="200" cy="44" r="7" fill="#6B4529"/>
+        <clipPath id="burn"><rect x="0" y="0" width="400" height="162"/><rect x="0" y="162" width="400" height="80"/><rect x="0" y="242" width="400" height="158"/></clipPath>
+        <g clip-path="url(#burn)">
+        <g id="doodle" transform="translate(200 112)" fill="none" stroke="#3B2415" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></g>
+        <text id="t1" x="200" y="222" text-anchor="middle" fill="#3B2415"></text>
+        <text id="t2" x="200" y="276" text-anchor="middle" fill="#3B2415"></text>
+        <path id="ink" fill="none" stroke="#3B2415" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g id="laser"></g>
+      </svg>
+      <form id="maker">
+        <h2>Try your name on it</h2>
+        <p>Type a name, then pick a doodle or draw your own straight onto the wood. It’s a rough idea, and we’ll check the details with you before we make it.</p>
+        <label for="name">Name</label>
+        <input id="name" maxlength="16" autocomplete="off" value="Biscuit">
+        <label for="line">Second line <small>(optional)</small></label>
+        <input id="line" maxlength="26" autocomplete="off" value="best boy since 2021">
+        <fieldset><legend>Doodle</legend><div id="picks"></div></fieldset>
+        <p id="drawing" class="small" hidden>Draw on the wood with your finger or mouse. We can’t see drawings from here, so take a screenshot and send it with your list. <button type="button" class="rm" id="wipe">Start again</button></p>
+        <p class="acts"><button class="btn">Add this slice to my list</button> <button type="button" class="btn alt" id="fire">Fire up the laser</button></p>
+        <p class="small">We’ll quote you a price when we reply.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="custom" class="wrap">
+    <img src="img/ornament-tree.jpg" width="1200" height="1600" loading="lazy" alt="Engraved ornaments hanging on a lit twig tree above a framed sign that says we accept orders">
+    <div>
+      <h2>Can’t see it on the table?</h2>
+      <p>If you’ve got something in mind, let’s have a chat. We might be able to make it happen. Names, dates, pet portraits, that phrase only your family understands.</p>
+      <label for="idea">Tell us your idea</label>
+      <textarea id="idea" rows="4" maxlength="500" placeholder="A mug for my grandad with his allotment on it"></textarea>
+      <button class="btn" type="button" id="addidea">Add my idea to the list</button>
+    </div>
+  </section>
+
+  <section id="ordering">
+    <div class="wrap">
+      <h2>How ordering works</h2>
+      <ol>
+        <li><h3>Make a list</h3><p>Add what you like, with any names or dates you’d want on it.</p></li>
+        <li><h3>Send it to us</h3><p>Email it, or paste it into a message to Doodle Daze on Facebook. You don’t pay anything yet.</p></li>
+        <li><h3>We’ll write back</h3><p>We’ll confirm the total, postage or collection, and how to pay. Then we get making.</p></li>
+      </ol>
+      <button class="btn" type="button" data-open-list>Open my list</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/wordmark-cream.png" width="699" height="493" loading="lazy" alt="Doodle Daze. Make your world your own.">
+    <div>
+      <h2>Say hello</h2>
+      <p><a href="mailto:doodle_daze@outlook.com">doodle_daze@outlook.com</a><br>Doodle Daze on Facebook<br>Hythe, Hampshire</p>
+    </div>
+    <div>
+      <h2>Catch us at a fair</h2>
+      <p>We pop up at local fairs and fêtes around the New Forest. New dates go on our Facebook page first.</p>
+    </div>
+    <p class="hand">made with love in Hythe x</p>
+    <p class="small">Your list is kept on your own device until you choose to send it. This site doesn’t use tracking cookies.</p>
+  </div>
+</footer>
+
+<dialog id="list" aria-labelledby="listh">
+  <div class="top"><h2 id="listh">My list</h2><button type="button" class="x" id="close" aria-label="Close my list">Close</button></div>
+  <div id="empty"><p>Nothing here yet. Pop a few things in and we’ll take it from there.</p></div>
+  <div id="full">
+    <ul id="rows"></ul>
+    <p class="total"><span id="totall">Total before postage</span> <b id="total"></b></p>
+    <label for="who">Your name</label>
+    <input id="who" autocomplete="name" maxlength="60">
+    <label for="how">Getting it to you</label>
+    <select id="how"><option>Post it to me, please</option><option>I’ll collect in Hythe</option><option>Not sure yet</option></select>
+    <div class="send"><a class="btn" id="email" href="#">Email my list</a><button type="button" class="btn alt" id="copy">Copy my list</button></div>
+    <p class="small" id="said" role="status">Send it to doodle_daze@outlook.com, or paste it into a Facebook message. No payment now.</p>
+  </div>
+</dialog>
+<p id="toast" role="status"></p>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
