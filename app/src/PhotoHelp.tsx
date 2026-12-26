@@ -1,13 +1,16 @@
-// "Show Mavis a photo": take or choose a photo of a confusing screen or error
-// message, add a few words if you like, and get a step-by-step guide.
-// Needs the online helper, so the home screen only offers it when one is set up.
+// "Show Mavis a photo": take or choose a photo of a confusing screen (the TV,
+// a computer, an error message), say or type what it shows, and get a guide.
+// With the online helper Mavis reads the photo itself; without it the words
+// find a built-in guide, and the photo can be sent to the family helper.
 
 import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 import * as ImagePicker from "expo-image-picker";
-import { useState } from "react";
+import * as Sharing from "expo-sharing";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Image,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -15,7 +18,9 @@ import {
   View,
 } from "react-native";
 
-import { getHelp } from "./api";
+import { getHelp, ONLINE_HELP_AVAILABLE } from "./api";
+import type { Settings } from "./types";
+import type { useVoice } from "./useVoice";
 import type { Guide } from "./types";
 import { BigButton, Card, colors, T, useScale } from "./ui";
 
@@ -36,15 +41,26 @@ async function shrink(uri: string): Promise<Picked> {
 export function PhotoHelp({
   onHome,
   onGuide,
+  voice,
+  settings,
 }: {
   onHome: () => void;
-  onGuide: (g: Guide) => void;
+  onGuide: (g: Guide, offline: boolean) => void;
+  voice: ReturnType<typeof useVoice>;
+  settings: Settings;
 }) {
   const scale = useScale();
   const [photo, setPhoto] = useState<Picked | null>(null);
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Before the phone's own camera question, say what's coming and what to tap.
+  const [cameraHeadsUp, setCameraHeadsUp] = useState(false);
+  const helper = settings.helperName.trim() || "your helper";
+
+  useEffect(() => {
+    if (!voice.listening && voice.transcript) setNote(voice.transcript);
+  }, [voice.listening, voice.transcript]);
 
   const pick = async (from: "camera" | "library") => {
     setError(null);
@@ -53,7 +69,9 @@ export function PhotoHelp({
         const perm = await ImagePicker.requestCameraPermissionsAsync();
         if (!perm.granted) {
           setError(
-            "To take a photo, please allow the camera in your phone's Settings.",
+            Platform.OS === "android"
+              ? "Mavis can't use the camera yet. You can choose a photo you've already taken instead. Or, to allow the camera: press and hold the Ask Mavis icon, “App info”, “Permissions”, “Camera”, then “Allow only while using the app”."
+              : "Mavis can't use the camera yet. You can choose a photo you've already taken instead, or allow the camera in your phone's Settings.",
           );
           return;
         }
@@ -75,22 +93,43 @@ export function PhotoHelp({
 
   const send = async () => {
     if (!photo) return;
+    const words = note.trim();
+    if (!ONLINE_HELP_AVAILABLE && !words) {
+      setError(
+        "Tell me what the screen says, or what's wrong, in a few words. For example: “No signal” or “the TV is blue”.",
+      );
+      return;
+    }
     setBusy(true);
     setError(null);
     const result = await getHelp(
-      note.trim() ||
+      words ||
         "Here is a photo of my screen. What does it mean, and what should I do?",
-      {
-        mediaType: "image/jpeg",
-        data: photo.base64,
-      },
+      ONLINE_HELP_AVAILABLE
+        ? { mediaType: "image/jpeg", data: photo.base64 }
+        : undefined,
     );
     setBusy(false);
-    if (result?.source === "online") onGuide(result.guide);
+    if (result && (result.source === "online" || words))
+      onGuide(result.guide, result.source === "offline");
     else
       setError(
-        "I couldn't look at the photo just now. Please check you're connected to the internet, or tell me what it says instead.",
+        "I couldn't look at the photo just now. Tell me what the screen says in a few words, and I'll find the right steps.",
       );
+  };
+
+  const shareWithHelper = async () => {
+    if (!photo) return;
+    setError(null);
+    try {
+      if (!(await Sharing.isAvailableAsync())) throw new Error("no sharing");
+      await Sharing.shareAsync(photo.uri, {
+        mimeType: "image/jpeg",
+        dialogTitle: `Send this photo to ${helper}`,
+      });
+    } catch {
+      setError("Sorry, this phone can't send the photo from here.");
+    }
   };
 
   if (busy) {
@@ -103,7 +142,7 @@ export function PhotoHelp({
       >
         <ActivityIndicator size="large" color={colors.primary} />
         <T size={28} bold center style={{ marginTop: 20 }}>
-          Looking at your photo…
+          {ONLINE_HELP_AVAILABLE ? "Looking at your photo…" : "Finding the steps…"}
         </T>
       </View>
     );
@@ -127,8 +166,8 @@ export function PhotoHelp({
         Show me a photo
       </T>
       <T size={22} color={colors.muted} style={{ marginVertical: 8 }}>
-        Take a photo of the screen or message that's confusing you, like the TV
-        or a computer. I'll tell you what it means.
+        Take a photo of the screen that's confusing you, like the TV or a
+        computer. Then tell me what it says, and I'll show you what to do.
       </T>
 
       {photo ? (
@@ -140,16 +179,27 @@ export function PhotoHelp({
             accessibilityLabel="Your photo"
           />
           <T size={22} bold style={{ marginTop: 8 }}>
-            Anything to add? (you can skip this)
+            {ONLINE_HELP_AVAILABLE
+              ? "Anything to add? (you can skip this)"
+              : "What does the screen say, or what's wrong?"}
           </T>
+          <BigButton
+            label={
+              voice.listening ? "Listening… tap when you've finished" : "Say it"
+            }
+            icon={voice.listening ? "⏹" : "🎤"}
+            variant={voice.listening ? "danger" : "primary"}
+            onPress={voice.listening ? voice.stop : voice.start}
+          />
+          {!!voice.error && <T size={20}>{voice.error}</T>}
           <TextInput
-            value={note}
+            value={voice.listening ? voice.transcript : note}
             onChangeText={setNote}
-            placeholder="For example: this came up on the TV"
+            placeholder="For example: No signal, or the TV is blue"
             placeholderTextColor="#777"
             multiline
             style={[styles.input, { fontSize: 22 * scale }]}
-            accessibilityLabel="Anything to add about the photo"
+            accessibilityLabel="What the screen says"
           />
           <BigButton
             label="Help me with this"
@@ -158,9 +208,41 @@ export function PhotoHelp({
             onPress={send}
           />
           <BigButton
+            label={`Send this photo to ${helper}`}
+            icon="📤"
+            variant="secondary"
+            onPress={shareWithHelper}
+          />
+          <BigButton
             label="Take a different photo"
             variant="secondary"
-            onPress={() => setPhoto(null)}
+            onPress={() => {
+              setPhoto(null);
+              setNote("");
+              voice.setTranscript("");
+            }}
+          />
+        </>
+      ) : cameraHeadsUp ? (
+        <>
+          <Card style={{ backgroundColor: colors.hintBg }}>
+            <T size={24}>
+              Your phone may ask if Ask Mavis can use the camera. That's fine:
+              touch “While using the app” or “Allow”.
+            </T>
+          </Card>
+          <BigButton
+            label="OK, open the camera"
+            icon="📷"
+            onPress={() => {
+              setCameraHeadsUp(false);
+              pick("camera");
+            }}
+          />
+          <BigButton
+            label="Go back"
+            variant="secondary"
+            onPress={() => setCameraHeadsUp(false)}
           />
         </>
       ) : (
@@ -168,7 +250,11 @@ export function PhotoHelp({
           <BigButton
             label="Take a photo"
             icon="📷"
-            onPress={() => pick("camera")}
+            onPress={async () => {
+              const p = await ImagePicker.getCameraPermissionsAsync();
+              if (p.granted) pick("camera");
+              else setCameraHeadsUp(true);
+            }}
           />
           <BigButton
             label="Choose a photo I've already taken"

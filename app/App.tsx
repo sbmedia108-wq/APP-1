@@ -189,7 +189,10 @@ function Main({
             voice.setTranscript("");
             setScreen({ name: "scam" });
           }}
-          onPhoto={() => setScreen({ name: "photo" })}
+          onPhoto={() => {
+            voice.setTranscript("");
+            setScreen({ name: "photo" });
+          }}
           onBrowse={() => setScreen({ name: "browse" })}
           onTeaser={() => setScreen({ name: "teaser" })}
           onBadges={() => setScreen({ name: "badges" })}
@@ -224,9 +227,11 @@ function Main({
     case "photo":
       return (
         <PhotoHelp
+          voice={voice}
+          settings={settings}
           onHome={goHome}
-          onGuide={(g) =>
-            setScreen({ name: "guide", guide: g, offline: false })
+          onGuide={(g, offline) =>
+            setScreen({ name: "guide", guide: g, offline })
           }
         />
       );
@@ -567,14 +572,12 @@ function HomeScreen({
         )}
       </Pressable>
       <RewardsTile onPress={onBadges} refresh={quiz} />
-      {ONLINE_HELP_AVAILABLE && (
-        <BigButton
-          label="Show Mavis a photo of the screen"
-          icon="📷"
-          variant="secondary"
-          onPress={onPhoto}
-        />
-      )}
+      <BigButton
+        label="Take a photo of the screen"
+        icon="📷"
+        variant="secondary"
+        onPress={onPhoto}
+      />
 
       <T size={22} bold style={{ marginTop: 24 }}>
         Or type it here:

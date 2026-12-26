@@ -23,9 +23,17 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.askmavis.app",
-      "versionCode": 9,
+      "versionCode": 10,
       "permissions": [
         "android.permission.RECORD_AUDIO"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
       ]
     },
     "web": {
@@ -43,7 +51,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Ask Mavis lets you choose a photo of a confusing screen so it can help you.",
-          "cameraPermission": "Ask Mavis uses the camera when you take a photo of a confusing screen, so it can help you."
+          "cameraPermission": "Ask Mavis uses the camera when you take a photo of a confusing screen, so it can help you.",
+          "microphonePermission": false
         }
       ],
       "expo-audio"
