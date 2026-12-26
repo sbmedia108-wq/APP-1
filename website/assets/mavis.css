@@ -92,3 +92,4 @@
   #photo .frame-phone.is-in::after, #scams .frame-phone.is-in .device { animation: none; }
   .nav__logo:hover img { transform: none; }
 }
+.mv-note { margin-top: 14px; padding: 14px 18px; border-radius: 16px; background: #eaf2ff; color: var(--p-ink); font-weight: 700; }

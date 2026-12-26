@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ask Mavis: tech help app for older people</title>
+<meta name="claude:search" content="The marketing website for Ask Mavis, an Android app that talks older people through tech problems one big step at a time. Visitors see the app on a moving phone with speech bubbles, read how it works, photo help, scam checks and questions, and can join a waitlist. A friendly cream, blue and sunshine-yellow landing page.">
 <meta name="description" content="Say what's wrong with your phone, telly or tablet and Mavis talks you through the fix, one big step at a time. Free to download, made in the UK.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ask Mavis: tech help app for older people">
@@ -248,8 +249,8 @@
     <div class="wrap grid">
       <div class="span-5 stack-4">
         <h2 id="faq-h">Questions</h2>
-        <p class="muted">Something else on your mind? Write to us.</p>
-        <a class="link" href="mailto:hello@askmavis.example">Email Ask Mavis</a>
+        <p class="muted">Something else on your mind? You'll be able to email us here very soon.</p>
+        <!-- EMAIL: when there's an address, add back: <a class="link" href="mailto:ADDRESS">Email Ask Mavis</a> -->
       </div>
       <div class="faq span-6 start-7" data-rise-group>
         <div class="faq__item"><h3>Is Mavis a real person?</h3><p>No. Mavis is the app's name. She works from guides we wrote and checked, and never asks for bank details.</p></div>
@@ -267,7 +268,7 @@
         <h2 id="join-h">Be first to get the app</h2>
         <p class="t-lead">Leave your name and email. We'll write once, on the day Ask Mavis is ready.</p>
         <!-- the form service: paste the Tally or Formspree address into data-endpoint and action -->
-        <form class="form" action="mailto:hello@askmavis.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You're on the waitlist. We'll email you the day it's ready." novalidate>
+        <form class="form" action="#join" method="post" data-endpoint="" data-not-open="Thank you! The waitlist opens very soon, so we're not taking names just yet. Please pop back in a few days." data-sent="You're on the waitlist. We'll email you the day it's ready." novalidate>
           <div class="field"><label for="f-name">Your name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
             <p class="field__error" id="f-name-err" hidden>Write your first name.</p></div>
@@ -303,7 +304,7 @@
         </div>
         <div class="span-2 start-7 footer__col"><h3>The app</h3><ul><li><a href="#help">Help</a></li><li><a href="#how">How it works</a></li><li><a href="#photo">Photo help</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Extras</h3><ul><li><a href="#scams">Scam check</a></li><li><a href="#practice">Practice</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Talk to us</h3><ul><li><a href="#faq">Questions</a></li><li><a href="mailto:hello@askmavis.example">Email</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Talk to us</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Ask Mavis &nbsp; <a href="privacy.html">Privacy</a></span>

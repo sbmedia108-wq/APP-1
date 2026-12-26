@@ -49,3 +49,14 @@ if (device) {
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
   }
 }
+
+// Until the waitlist has somewhere to go, say so kindly instead of pretending to save it.
+document.querySelectorAll("form[data-not-open]").forEach((f) => {
+  if (f.dataset.endpoint) return;
+  f.addEventListener("submit", (e) => {
+    e.preventDefault(); e.stopImmediatePropagation();
+    let note = f.querySelector(".mv-note");
+    if (!note) { note = document.createElement("p"); note.className = "mv-note"; note.setAttribute("role", "status"); f.appendChild(note); }
+    note.textContent = f.dataset.notOpen;
+  }, true);
+});
