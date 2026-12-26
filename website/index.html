@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/mavis.css">
 <style>:root {
   --p-bg:#fff8ec; --p-surface:#ffffff; --p-ink:#102a56; --p-muted:#4a5a78; --p-accent:#1f5fbf; --p-accent-ink:#ffffff; --p-action:#1f5fbf; --p-action-ink:#ffffff;
   --p-inv-bg:#102a56; --p-inv-surface:#1f3861; --p-inv-ink:#ffffff; --p-inv-muted:#b4c0d3; --p-inv-accent:#ffffff; --p-inv-accent-ink:#102a56; --p-inv-action:#ffffff; --p-inv-action-ink:#102a56;
@@ -77,7 +78,7 @@
      deal: hero split, nav nav-centre, close close-type, footer footer-statement, rhythm space, buttons arrow, mark: the client's own logo, ground sky
      moments: marquee-row in #help (the real problems people bring, sliding past)
      palette: the client's own Four Buttons colours through start.mjs brand (ink #102A56, blue #1F5FBF), Atkinson Hyperlegible Next for its readers
-     effects and CSS grounds waived: the readers are older people, so the page stays still and plain apart from the moment and the hover layer -->
+     personality layer: assets/mavis.css + mavis.js (hero story with speech bubbles, stickers, gentle scroll reveals); all of it holds still under prefers-reduced-motion -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
@@ -111,7 +112,7 @@
   <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
-        <h1 id="hero-h">Tech help app for older people</h1>
+        <h1 id="hero-h">Tech help app for <span class="mark-sun">older people</span></h1>
         <p class="hero__lead">Say what's wrong in your own words. Mavis shows you the fix one big step at a time and reads each step out loud in a warm, friendly voice. Stuck on a strange screen? Take a photo of it.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#join">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
@@ -135,7 +136,7 @@
 
   <section class="section" id="help" aria-labelledby="help-h">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head" data-rise>
         <h2 id="help-h">Help with the telly, the phone and the shops. <span class="muted">Ask the way you'd ask a grandchild.</span></h2>
       </div>
       <div data-moment="marquee-row" data-moment-opts='{"speed": 36}'>
@@ -154,7 +155,7 @@
 
   <section class="section" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="how-h">Fix it in 3 steps</h2></div>
+      <div class="section-head" data-rise><h2 id="how-h">Fix it in 3 steps</h2></div>
       <div class="grid">
         <article class="card card--row card--open span-4">
           <span class="step-num">1</span>
@@ -180,7 +181,7 @@
 
   <section class="section" id="photo" aria-labelledby="photo-h">
     <div class="wrap grid">
-      <div class="span-5 stack-5">
+      <div class="span-5 stack-5" data-rise-group>
         <h2 id="photo-h">Take a photo of the screen</h2>
         <p class="t-lead">Telly gone blue? Strange message on the phone? Take a photo of it, say what it shows, and Mavis finds the right steps.</p>
         <ul class="facts">
@@ -197,7 +198,7 @@
 
   <section class="section" id="family" aria-labelledby="family-h">
     <div class="wrap grid">
-      <div class="span-5 stack-5">
+      <div class="span-5 stack-5" data-rise-group>
         <h2 id="family-h">Made with our own nan in mind</h2>
         <p class="t-lead">Ask Mavis is made in Southampton by a family who know the “Can you pop round?” call well. We built it for people like our nan, Pauline: patient big writing, one step at a time, and never a word of jargon.</p>
         <p class="muted">Tech help that never makes you feel daft.</p>
@@ -210,7 +211,7 @@
 
   <section class="section" id="scams" aria-labelledby="scams-h">
     <div class="wrap grid">
-      <div class="span-5 stack-5">
+      <div class="span-5 stack-5" data-rise-group>
         <h2 id="scams-h">Check a scam text with Mavis</h2>
         <p class="t-lead">Tell Mavis what the message says. She points out the warning signs and tells you what to do next.</p>
         <ul class="facts">
@@ -228,7 +229,7 @@
 
   <section class="section ground-inverse" id="practice" aria-labelledby="practice-h">
     <div class="wrap grid">
-      <div class="span-5 stack-5">
+      <div class="span-5 stack-5" data-rise-group>
         <h2 id="practice-h">Practise the ordering screen in the app</h2>
         <p class="t-lead">A pretend touch screen like the ones in burger bars, to try with no queue behind you.</p>
         <ul class="facts">
@@ -250,7 +251,7 @@
         <p class="muted">Something else on your mind? Write to us.</p>
         <a class="link" href="mailto:hello@askmavis.example">Email Ask Mavis</a>
       </div>
-      <div class="faq span-6 start-7">
+      <div class="faq span-6 start-7" data-rise-group>
         <div class="faq__item"><h3>Is Mavis a real person?</h3><p>No. Mavis is the app's name. She works from guides we wrote and checked, and never asks for bank details.</p></div>
         <div class="faq__item"><h3>How much does the app cost?</h3><p>Free to download, with every guide. A Plus plan is planned at £3.99 a month.</p></div>
         <div class="faq__item"><h3>Does the app work on an iPhone?</h3><p>Not yet. Android phones and tablets come first, iPhone after.</p></div>
@@ -262,7 +263,7 @@
 
   <section class="section" id="join" aria-labelledby="join-h">
     <div class="wrap grid">
-      <div class="span-5 stack-5">
+      <div class="span-5 stack-5" data-rise-group>
         <h2 id="join-h">Be first to get the app</h2>
         <p class="t-lead">Leave your name and email. We'll write once, on the day Ask Mavis is ready.</p>
         <!-- the form service: paste the Tally or Formspree address into data-endpoint and action -->
@@ -288,7 +289,7 @@
 <footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
-      <div class="section-head">
+      <div class="section-head" data-rise>
         <h2 id="close-h">Join the Ask Mavis waitlist</h2>
         <p>Free to download. Android first.</p>
       </div>
@@ -313,5 +314,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/mavis.js"></script>
 </body>
 </html>
