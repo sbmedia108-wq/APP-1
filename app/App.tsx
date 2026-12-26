@@ -1,8 +1,9 @@
 import { StatusBar } from "expo-status-bar";
 import * as Linking from "expo-linking";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  BackHandler,
   Image,
   Pressable,
   ScrollView,
@@ -35,7 +36,8 @@ import { Fireworks } from "./src/Fireworks";
 import { recordFix, recordVisit, type Badge } from "./src/achievements";
 import { LevelCard, MyBadges, NewBadges, RewardsTile, withRewards, type Snapshot } from "./src/Rewards";
 import { playSound, setSoundsEnabled } from "./src/sounds";
-import { guideLine, SPEED_SAMPLE, triageLine, VOICE_SAMPLE } from "./src/voiceLines";
+import { guideLine, LEAVE_QUESTION, NUDGE_LINE, SPEED_SAMPLE, triageLine, VOICE_SAMPLE } from "./src/voiceLines";
+import { clearResume, loadResume, saveResume, type Resume } from "./src/resume";
 import { MAVIS_VOICE_AVAILABLE, prepareSpeech, setSpeechSpeed, setVoiceChoice, speak, stopSpeaking } from "./src/speech";
 import { BigButton, Card, colors, ScaleContext, T, useScale } from "./src/ui";
 import { useSettings } from "./src/useSettings";
@@ -46,7 +48,7 @@ type Screen =
   | { name: "confirm" }
   | { name: "loading" }
   | { name: "notFound" }
-  | { name: "guide"; guide: Guide; offline: boolean }
+  | { name: "guide"; guide: Guide; offline: boolean; startAt?: number }
   | { name: "fixed"; fresh: Badge[]; snap: Snapshot }
   | { name: "badges" }
   | { name: "notFixed"; guide: Guide }
@@ -100,6 +102,17 @@ function Main({
     voice.setTranscript("");
     setScreen({ name: "home" });
   };
+
+  // The phone's Back button returns to the start rather than closing the app.
+  // (A guide handles Back itself, a step at a time.)
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (screen.name === "home") return false;
+      goHome();
+      return true;
+    });
+    return () => sub.remove();
+  });
 
   const showGuide = (g: Guide) =>
     setScreen({ name: "guide", guide: g, offline: true });
@@ -166,6 +179,10 @@ function Main({
             setScreen({ name: "guide", guide: g, offline: true })
           }
           onSettings={() => setScreen({ name: "settings" })}
+          onResume={(r) => {
+            const g = guideById(r.guideId);
+            if (g) setScreen({ name: "guide", guide: g, offline: true, startAt: r.index });
+          }}
           onPractice={() => setScreen({ name: "practice" })}
           onPickTriage={(triage) => setScreen({ name: "triage", triage })}
           onScam={() => {
@@ -283,16 +300,19 @@ function Main({
           guide={screen.guide}
           offline={screen.offline}
           settings={settings}
+          startAt={screen.startAt}
           onFixed={async () => {
+            clearResume();
             celebrate("big");
             const { after, fresh } = await withRewards(() =>
               recordFix((screen.guide as OfflineGuide).category),
             );
             setScreen({ name: "fixed", fresh, snap: after });
           }}
-          onNotFixed={() =>
-            setScreen({ name: "notFixed", guide: screen.guide })
-          }
+          onNotFixed={() => {
+            clearResume();
+            setScreen({ name: "notFixed", guide: screen.guide });
+          }}
           onAskAgain={goHome}
           onHome={goHome}
           onPractice={() => setScreen({ name: "practice" })}
@@ -376,6 +396,7 @@ function HomeScreen({
   onSubmitText,
   onPickGuide,
   onSettings,
+  onResume,
   onPractice,
   onPickTriage,
   onScam,
@@ -388,6 +409,7 @@ function HomeScreen({
   onSubmitText: (t: string) => void;
   onPickGuide: (g: Guide) => void;
   onSettings: () => void;
+  onResume: (r: Resume) => void;
   onPractice: () => void;
   onPickTriage: (t: Triage) => void;
   onScam: () => void;
@@ -402,6 +424,11 @@ function HomeScreen({
     loadProgress().then(setQuiz);
   }, []);
   const teaserDone = quiz?.lastPlayed === todayKey();
+  const [resume, setResume] = useState<Resume | null>(null);
+  useEffect(() => {
+    loadResume().then(setResume);
+  }, []);
+  const resumeGuide = resume ? guideById(resume.guideId) : null;
   const scale = useScale();
 
   return (
@@ -437,6 +464,16 @@ function HomeScreen({
       <T size={36} bold maxScale={1.2} style={{ marginTop: 2 }}>
         What's not working?
       </T>
+
+      {resume && resumeGuide && (
+        <BigButton
+          label={`Carry on: ${resumeGuide.title} (step ${resume.index + 1})`}
+          icon="▶️"
+          variant="success"
+          onPress={() => onResume(resume)}
+          style={{ marginTop: 12 }}
+        />
+      )}
 
       <Pressable
         accessibilityRole="button"
@@ -784,9 +821,11 @@ function GuideScreen({
   onHome,
   onPractice,
   onChoose,
+  startAt,
 }: {
   guide: Guide;
   offline: boolean;
+  startAt?: number;
   settings: Settings;
   onFixed: () => void;
   onNotFixed: () => void;
@@ -796,8 +835,50 @@ function GuideScreen({
   onChoose: (choice: string) => void;
 }) {
   // -1 = intro page, 0..n-1 = steps, n = "did it work?"
-  const [index, setIndex] = useState(-1);
+  const [index, setIndex] = useState(startAt ?? -1);
   const total = guide.steps.length;
+  const [askLeave, setAskLeave] = useState(false);
+  const stepShownAt = useRef(0);
+  useEffect(() => {
+    stepShownAt.current = Date.now();
+  }, [index]);
+  const guideId = (guide as OfflineGuide).id;
+
+  // Remember where they are, so they can carry on if they wander off.
+  useEffect(() => {
+    if (!guideId) return;
+    if (index >= 0 && index < total) saveResume(guideId, index);
+    else if (index === total) clearResume();
+  }, [guideId, index, total]);
+
+  // Been on one step a long while without touching anything? A gentle word, once.
+  const nudged = useRef(false);
+  useEffect(() => {
+    if (index < 0 || index >= total || nudged.current) return;
+    const t = setTimeout(() => {
+      nudged.current = true;
+      say(NUDGE_LINE, settings.readAloud);
+    }, 90_000);
+    return () => clearTimeout(t);
+  }, [index, total, settings.readAloud]);
+
+  // Leaving part-way through asks first, so one wrong touch doesn't lose their place.
+  const midway = index >= 0 && index < total;
+  const leave = () => (midway ? setAskLeave(true) : onHome());
+  useEffect(() => {
+    if (askLeave) say(LEAVE_QUESTION, settings.readAloud);
+  }, [askLeave, settings.readAloud]);
+
+  // The phone's own Back button goes back a step, not out of the app.
+  useEffect(() => {
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      if (askLeave) setAskLeave(false);
+      else if (index >= 0) setIndex(index - 1);
+      else onHome();
+      return true;
+    });
+    return () => sub.remove();
+  }, [index, askLeave, onHome]);
   const current = index >= 0 && index < total ? guide.steps[index] : null;
 
   const spoken = guideLine(guide, index);
@@ -847,13 +928,43 @@ function GuideScreen({
     );
   }
 
+  if (askLeave) {
+    return (
+      <Centered>
+        <T size={30} bold center>
+          {LEAVE_QUESTION}
+        </T>
+        <T size={22} center style={{ marginVertical: 12 }}>
+          You're on step {index + 1} of {total}.
+        </T>
+        <BigButton
+          label="No, carry on"
+          icon="▶️"
+          variant="success"
+          onPress={() => setAskLeave(false)}
+          style={{ alignSelf: "stretch" }}
+        />
+        <BigButton
+          label="Yes, go to the start"
+          icon="🏠"
+          variant="secondary"
+          onPress={() => {
+            clearResume();
+            onHome();
+          }}
+          style={{ alignSelf: "stretch" }}
+        />
+      </Centered>
+    );
+  }
+
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={styles.scroll}>
         <View style={styles.topRow}>
           <Pressable
             accessibilityRole="button"
-            onPress={onHome}
+            onPress={leave}
             style={styles.settingsLink}
           >
             <T size={18} color={colors.primary} bold>
@@ -1006,6 +1117,9 @@ function GuideScreen({
             icon="✅"
             variant="success"
             onPress={() => {
+              // A double tap or a shaky hand shouldn't skip a step unread:
+              // the button only counts once the step has been showing a moment.
+              if (Date.now() - stepShownAt.current < 800) return;
               playSound("step");
               setIndex(index + 1);
             }}

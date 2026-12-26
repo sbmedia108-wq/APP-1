@@ -86,7 +86,6 @@ export const EVERYDAY_GUIDES: OfflineGuide[] = [
       "inhaler",
     ],
     boost: [
-      "tablets",
       "pills",
       "prescription",
       "repeat",

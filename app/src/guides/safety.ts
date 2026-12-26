@@ -44,7 +44,7 @@ export const SAFETY_GUIDES = [
     label: "Someone controlled my phone",
     title: "Someone asked you to install an app so they could “fix” your phone or computer",
     words: ["remote access", "anydesk", "teamviewer", "quick support", "they took control of my computer", "let someone into my computer", "they said my internet was hacked", "microsoft called", "bt called about my internet", "install app so they can help"],
-    boost: ["anydesk", "teamviewer", "remote"],
+    boost: ["anydesk", "teamviewer", "remote access"],
     steps: [
       ["Hang up and switch off the Wi-Fi: swipe down from the top and touch “Wi-Fi” so it goes grey. This cuts them off.", ""],
       ["Delete the app they asked you to install (AnyDesk, TeamViewer, QuickSupport or similar): press and hold it, “Uninstall”.", ""],

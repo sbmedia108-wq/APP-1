@@ -12,6 +12,8 @@ import type { Category, Item, Line, Stage } from "../../src/PracticeKiosk";
 import {
   forVoice,
   guideLine,
+  LEAVE_QUESTION,
+  NUDGE_LINE,
   SCAM_INTRO,
   SPEED_SAMPLE,
   splitSentences,
@@ -50,6 +52,8 @@ add(SCAM_INTRO, "scam intro");
 // Settings samples.
 add(SPEED_SAMPLE, "settings");
 add(VOICE_SAMPLE, "settings");
+add(NUDGE_LINE, "guide nudge");
+add(LEAVE_QUESTION, "guide leave");
 
 // Practice ordering coach: run it for every situation.
 const src = readFileSync(path.join(here, "../../src/PracticeKiosk.tsx"), "utf8");

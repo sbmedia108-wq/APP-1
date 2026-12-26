@@ -6450,6 +6450,16 @@
   "from": "settings"
  },
  {
+  "text": "When you've done that, touch the green button at the bottom.",
+  "voice": "When you've done that, touch the green button at the bottom.",
+  "from": "guide nudge"
+ },
+ {
+  "text": "Do you want to stop this and go back to the start?",
+  "voice": "Do you want to stop this and go back to the start?",
+  "from": "guide leave"
+ },
+ {
   "text": "This is a pretend ordering screen, like the ones in takeaways.",
   "voice": "This is a pretend ordering screen, like the ones in takeaways.",
   "from": "practice"

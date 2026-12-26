@@ -88,3 +88,7 @@ export const SCAM_INTRO =
   "Is this a scam? Tell me what the message or phone call said, and I'll check it for warning signs.";
 export const SPEED_SAMPLE = "This is how fast I'll read the steps to you.";
 export const VOICE_SAMPLE = "Hello, this is the voice I'll use to read the steps to you.";
+/** Said once if someone has been on the same step for a while. */
+export const NUDGE_LINE = "Take your time. When you've done that, touch the green button at the bottom.";
+/** Asked before leaving a guide part-way through. */
+export const LEAVE_QUESTION = "Do you want to stop this and go back to the start?";

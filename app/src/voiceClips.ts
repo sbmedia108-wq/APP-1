@@ -1291,6 +1291,8 @@ export const CLIPS: Record<string, number> = {
   "Tell me what the message or phone call said, and I'll check it for warning signs.": require("../assets/voice/28be6b7b4c8f.mp3"),
   "This is how fast I'll read the steps to you.": require("../assets/voice/89c08a19c99d.mp3"),
   "Hello, this is the voice I'll use to read the steps to you.": require("../assets/voice/63bf8fe92567.mp3"),
+  "When you've done that, touch the green button at the bottom.": require("../assets/voice/4ae391217635.mp3"),
+  "Do you want to stop this and go back to the start?": require("../assets/voice/476f88bffc82.mp3"),
   "This is a pretend ordering screen, like the ones in takeaways.": require("../assets/voice/1522970ddf86.mp3"),
   "Nothing here is real, so you can't get it wrong.": require("../assets/voice/9de25393f8ee.mp3"),
   "Touch the screen to start.": require("../assets/voice/6b3a5ed79f33.mp3"),

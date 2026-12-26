@@ -74,6 +74,7 @@ export const TRIAGES: Triage[] = [
         guideId: "subtitles",
       },
       { emoji: "🔇", label: "There's no sound", guideId: "tv-sound" },
+      { emoji: "🔥", label: "The Fire Stick isn't working", guideId: "tv-firestick" },
     ],
   },
   {

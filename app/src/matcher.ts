@@ -22,6 +22,8 @@ export type Matchable = {
   unless?: string[];
 };
 
+import { PEOPLES_FIXES, PEOPLES_WORDS } from "./peoplesWords";
+
 // Mishearings and spellings, fixed before anything else. Keys are matched as
 // whole words on the tidied text.
 const FIXES: [RegExp, string][] = [
@@ -122,7 +124,7 @@ const STOP = new Set(
     "it its it s this that these those there here do does did doing how what whats what s why when which " +
     "t s ll ve d re m won isn doesn didn don wasn aren " +
     "can cant can t could couldnt would wont won t will should please help want wanna need trying try tried " +
-    "just keep keeps keeps still again now some any all up out off over about one thing things way " +
+    "work works working worked just keep keeps keeps still again now some any all up out off over about one thing things way " +
     "dont don t have has had got getting know tell bit " +
     "so very really then than also too as by if am he she they them their we us our him her his hers " +
     "mum dad nan grandson granddaughter daughter son husband wife friend someone somebody"
@@ -131,6 +133,7 @@ const STOP = new Set(
 
 export function tidy(s: string): string {
   let t = ` ${s.replace(/@/g, " at sign ").toLowerCase().replace(/[’']/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim()} `;
+  for (const [re, to] of PEOPLES_FIXES) t = t.replace(re, to);
   for (const [re, to] of FIXES) t = t.replace(re, to);
   return t.replace(/\s+/g, " ");
 }
@@ -166,10 +169,18 @@ type Indexed<G> = {
 export type Ranked<G> = { guide: G; score: number };
 
 export function buildMatcher<G extends Matchable>(guides: G[]) {
-  const index: Indexed<G>[] = guides.map((g) => {
+  const index: Indexed<G>[] = guides.map((g0) => {
+    // Add the words real people use for this guide (src/peoplesWords.ts).
+    const extra = PEOPLES_WORDS[g0.id] ?? {};
+    const g = {
+      ...g0,
+      keywords: [...g0.keywords, ...(extra.words ?? [])],
+      boost: [...(g0.boost ?? []), ...(extra.boost ?? [])],
+      unless: [...(g0.unless ?? []), ...(extra.unless ?? [])],
+    };
     const all = [g.title, g.shortLabel, ...g.keywords];
     return {
-      guide: g,
+      guide: g0,
       terms: new Set(all.flatMap(terms)),
       titleTerms: new Set([g.title, g.shortLabel].flatMap(terms)),
       phrases: g.keywords.map(terms).filter((p) => p.length > 1),
@@ -238,7 +249,9 @@ export function buildMatcher<G extends Matchable>(guides: G[]) {
       !second ||
       first.score >= second.score * 1.3 ||
       first.score - second.score >= 2.5 ||
-      (first.score >= second.score * 1.05 && titleHits(first) > titleHits(second));
+      (first.score >= second.score * 1.05 && titleHits(first) > titleHits(second) &&
+        // Two words or fewer ("can't hear") is too little to break a near-tie: ask instead.
+        (new Set(terms(problem)).size > 2 || first.score >= second.score * 1.15));
     if (clear && first.score >= 3) return { guide: first.guide, choices: [] as G[] };
     const choices = ranked
       .filter((r) => r.score >= first.score * 0.55)
