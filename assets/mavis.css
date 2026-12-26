@@ -136,3 +136,4 @@
   .mv-listen.is-playing .mv-listen__disc::after, .mv-listen.is-playing .mv-wave i { animation: none; }
   .mv-listen.is-playing .mv-wave i { height: 16px; }
 }
+.mv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
