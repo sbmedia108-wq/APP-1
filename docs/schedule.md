@@ -40,7 +40,7 @@ Sign up 20 testers, so losing a few doesn't take you below 12. **The app can lau
 |---|---|
 | **Mon 4: start the closed test** | You, with Claude's build |
 | Get a Claude API key with a £20 monthly limit, and choose a host in the UK or EU | You |
-| Get a Fish Audio API key for Mavis's voice, on a plan that allows use in an app, with a monthly limit | You |
+| Mavis's voice is recorded into the app (done 26 Dec, Fish Audio Plus plan). Check the Plus plan's licence covers using Maeve's voice in an app and on social media. For live answers from the server, add Fish Audio API credit with a monthly limit | You |
 | Back end 1: limit how often one phone can ask, set a daily spending stop, cut off slow requests | Claude |
 | Back end 2: only accept requests from the app, and never store what people typed or their photos | Claude |
 | Back end 3: automatic tests, including rude, empty, huge and nonsense requests | Claude |
@@ -49,8 +49,8 @@ Sign up 20 testers, so losing a few doesn't take you below 12. **The app can lau
 | Job | Who |
 |---|---|
 | Back end 4: put it online, with an alert if it goes down or costs jump | Claude, with your host account |
-| Mavis's voice: set `FISH_API_KEY` on the server, keep `.voice-cache` on lasting storage, and put the server's https address into the app build (`EXPO_PUBLIC_API_URL` as an EAS environment variable) | Claude, with your host account |
-| Privacy: say in the app's privacy notice and the Play Store data safety form that the words Mavis reads out are sent to Fish Audio to make her voice (no names, numbers or photos) | Claude drafts, you approve |
+| Mavis's voice for live answers: set `FISH_API_KEY` on the server, keep `.voice-cache` on lasting storage, and put the server's https address into the app build (`EXPO_PUBLIC_API_URL` as an EAS environment variable). The built-in help already speaks without this | Claude, with your host account |
+| Privacy: the built-in help is read from recordings on the phone, so nothing is sent anywhere. Once the server is on, say in the privacy notice and the Play Store data safety form that the words of live answers are sent to Fish Audio to make her voice (no names, numbers or photos) | Claude drafts, you approve |
 | Back end 5: in the app, use the built-in guide first and only ask the server when there isn't a clear match. At the moment, with the server on, every question goes to it | Claude |
 | Back end 6: compare the cheaper and stronger Claude models on real questions, then pick one (about £1) | Claude; you decide |
 | Fix what testers find. Watch 3 older people use it and don't help them | You, then Claude |
@@ -91,7 +91,7 @@ Six pieces a week: three Facebook, two LinkedIn, one TikTok. That's less than De
 
 | Week | Mon, Facebook | Tue, Facebook | Wed, LinkedIn | Thu, TikTok | Fri, Facebook | Fri, LinkedIn |
 |---|---|---|---|---|---|---|
-| 28 Dec | New phone: move your photos | Read the address twice (option 1, ready) | **Testers wanted: 20 people with Android phones** | "The telly's gone blue" (ready, once the voice is sorted) | New Year: one tech thing to learn | What I'm building in January |
+| 28 Dec | New phone: move your photos | Read the address twice (option 1, ready) | **Testers wanted: 20 people with Android phones** | "The telly's gone blue" (ready; check the Fish Audio licence covers it) | New Year: one tech thing to learn | What I'm building in January |
 | 4 Jan | Your first online shop (option 2, ready) | January sale too good to be true (option 7, ready) | Testing starts: what I'm asking testers to do | "Add to basket" doesn't buy it | Brain teaser | Why a free app needs a spending limit |
 | 11 Jan | Never shopped online? Just ask (option 8, ready) | Bank transfer? Don't pay (option 4, ready) | What testers got stuck on | Spot the scam text | Who taught you? (option 6, ready; change the mince pie line) | Why the scam check never says "safe" on the server either |
 | 18 Jan | Free website checker (option 9, ready) | Fake tax refund text | Built-in guides first, AI second | A tester's phrase, acted out (with permission) | Brain teaser | Partners wanted: libraries, carers' groups |
@@ -106,4 +106,4 @@ Your sessions: make next week's posts on Thursday, about an hour to check and ap
 
 1. Open the Google Play account. Everything else waits on it.
 2. Message 20 people with Android phones.
-3. Sort the voice on the new TikTok: upgrade Fish Audio or swap to Lily.
+3. Fish Audio is now on the Plus plan: check its licence covers Maeve's voice on the TikTok and in the app.

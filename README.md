@@ -77,9 +77,13 @@ export FISH_API_KEY=...                  # optional: Mavis's own voice, from fis
 npm start                                # listens on http://localhost:8787
 ```
 
-**Mavis's voice (Fish Audio).** With `FISH_API_KEY` set, every step is read in Mavis's own voice: Maeve, Fish Audio's warm British voice, the same one as in the TikToks. The server asks Fish Audio for each sentence once and saves it in `server/.voice-cache`, so a built-in guide step is only paid for the first time anyone hears it. If the key isn't set, Fish Audio is out of credit, or the phone has no signal, the app quietly uses the phone's own voice instead. People can also choose "Phone" under Settings › Voice.
+**Mavis's voice (Fish Audio).** Every sentence of the built-in help (all 156 guides, the "which one do you mean?" questions, the brain teaser, the practice coach and the scam check) is recorded in Mavis's own voice: Maeve, Fish Audio's warm British voice, the same one as in the TikToks. The recordings are inside the app in `app/assets/voice` (1,352 clips, about 27 MB), so they work with no server and no signal, and "Slower" plays the same recordings more slowly. People can choose "Phone" under Settings › Voice to use the phone's own voice instead.
 
-Optional settings: `FISH_VOICE_ID` (another Fish Audio voice), `FISH_MODEL` (default `s3-pro`), `VOICE_CACHE_DIR`, and `VOICE_NEW_CLIPS_PER_HOUR` (new clips one address can ask for each hour, default 120, so nobody can run up the bill). Check it without spending credit: `npx tsx scripts/test-voice.ts`.
+Anything the app doesn't have a recording for, such as an answer written live by the server, goes to the server's `/api/speak` (with `FISH_API_KEY` set), which asks Fish Audio once per sentence and keeps the result in `server/.voice-cache`. Without the key, or with no signal, the phone's own voice reads those lines.
+
+If you change or add guide text, re-record the new sentences: `npx tsx scripts/voice/collect.ts` (in `app/`) lists every sentence and shows which have no recording yet after `python3 scripts/voice/make-index.py`; until they're recorded, those lines are read by the server or the phone. The other scripts in `app/scripts/voice/` cut, check and place recordings.
+
+Optional server settings: `FISH_VOICE_ID` (another Fish Audio voice), `FISH_MODEL` (default `s3-pro`), `VOICE_CACHE_DIR`, and `VOICE_NEW_CLIPS_PER_HOUR` (new clips one address can ask for each hour, default 120, so nobody can run up the bill). Check it without spending credit: `npx tsx scripts/test-voice.ts`.
 
 ### 2. Start the app
 

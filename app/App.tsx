@@ -1133,7 +1133,7 @@ function SettingsScreen({
             Voice
           </T>
           <T size={18} color={colors.muted}>
-            Mavis's voice needs the internet. Without it, the phone's own voice reads instead.
+            Mavis reads the help in her own voice, even with no signal. Choose Phone to use your phone's voice instead.
           </T>
           <View style={{ flexDirection: "row", gap: 8 }}>
             {(
