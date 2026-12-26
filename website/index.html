@@ -45,6 +45,7 @@
   .frame-phone { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--ground-bg); aspect-ratio: 5 / 4; }
   .frame-phone .device { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); }
   #scams .frame-phone { background: #c8102e; }
+  .family-photo { display:block; width:100%; max-width:440px; margin-left:auto; aspect-ratio:4/5; object-fit:cover; border-radius: var(--r-lg); }
   .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-3); }
   .facts li { padding-left: 28px; position: relative; }
   .facts li::before { content: ""; position: absolute; left: 0; top: .45em; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); }
@@ -93,6 +94,7 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
+      <div class="nav__item"><a class="nav__link" href="#photo">Photo help</a></div>
       <div class="nav__item"><a class="nav__link" href="#scams">Scams</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
@@ -110,7 +112,7 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h">Tech help app for older people</h1>
-        <p class="hero__lead">Say what's wrong in your own words. Mavis shows you the fix one big step at a time and reads each step out loud.</p>
+        <p class="hero__lead">Say what's wrong in your own words. Mavis shows you the fix one big step at a time and reads each step out loud in a warm, friendly voice. Stuck on a strange screen? Take a photo of it.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="#join">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
           <a class="btn btn--secondary" href="#how">See how it works</a>
@@ -123,7 +125,7 @@
       </div>
       <div class="hero__media phone-frame span-6 start-7">
         <div class="phone-stage">
-          <div class="device" role="img" aria-label="Ask Mavis on a phone, showing step 2 of fixing No Signal on the telly: press the Source button">
+          <div class="device" role="img" aria-label="Ask Mavis on a phone, showing step 1 of fixing No Signal on the telly: find the Source button on the remote">
             <img src="img/tv-step.jpg" alt="" fetchpriority="high" data-source="client" data-subject="the Ask Mavis app">
           </div>
         </div>
@@ -176,6 +178,36 @@
     </div>
   </section>
 
+  <section class="section" id="photo" aria-labelledby="photo-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-5">
+        <h2 id="photo-h">Take a photo of the screen</h2>
+        <p class="t-lead">Telly gone blue? Strange message on the phone? Take a photo of it, say what it shows, and Mavis finds the right steps.</p>
+        <ul class="facts">
+          <li>Works for the TV, phone, tablet or computer</li>
+          <li>Say it out loud or type it in</li>
+          <li>Or send the photo to a family helper in one tap</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <div class="frame-phone"><div class="device" role="img" aria-label="Ask Mavis photo help, showing a photo of a TV with a blue screen and the words: the TV has gone blue"><img src="img/photo.jpg" alt="" loading="lazy" data-source="client" data-subject="the Ask Mavis app"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="family" aria-labelledby="family-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-5">
+        <h2 id="family-h">Made with our own nan in mind</h2>
+        <p class="t-lead">Ask Mavis is made in Southampton by a family who know the “Can you pop round?” call well. We built it for people like our nan, Pauline: patient big writing, one step at a time, and never a word of jargon.</p>
+        <p class="muted">Tech help that never makes you feel daft.</p>
+      </div>
+      <div class="span-6 start-7">
+        <img class="family-photo" src="img/pauline.jpg" alt="Pauline, smiling gently, sitting at a table by a big window overlooking the harbour" loading="lazy" width="800" height="1000">
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="scams" aria-labelledby="scams-h">
     <div class="wrap grid">
       <div class="span-5 stack-5">
@@ -222,6 +254,7 @@
         <div class="faq__item"><h3>Is Mavis a real person?</h3><p>No. Mavis is the app's name. She works from guides we wrote and checked, and never asks for bank details.</p></div>
         <div class="faq__item"><h3>How much does the app cost?</h3><p>Free to download, with every guide. A Plus plan is planned at £3.99 a month.</p></div>
         <div class="faq__item"><h3>Does the app work on an iPhone?</h3><p>Not yet. Android phones and tablets come first, iPhone after.</p></div>
+        <div class="faq__item"><h3>Whose voice is Mavis?</h3><p>Mavis reads every step out loud in a warm British voice. You can turn it off in Settings.</p></div>
         <div class="faq__item"><h3>Does Mavis need the internet?</h3><p>The guides work without it. Talking to Mavis works best on Wi-Fi or mobile data.</p></div>
       </div>
     </div>
@@ -267,7 +300,7 @@
           <a class="nav__logo" href="#top"><img src="img/logo.png" alt="" width="36" height="36" style="border-radius:10px">Ask Mavis</a>
           <p class="footer__lede">Tech help for older people, made in Southampton.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>The app</h3><ul><li><a href="#help">Help</a></li><li><a href="#how">How it works</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>The app</h3><ul><li><a href="#help">Help</a></li><li><a href="#how">How it works</a></li><li><a href="#photo">Photo help</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Extras</h3><ul><li><a href="#scams">Scam check</a></li><li><a href="#practice">Practice</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Talk to us</h3><ul><li><a href="#faq">Questions</a></li><li><a href="mailto:hello@askmavis.example">Email</a></li></ul></div>
       </div>
