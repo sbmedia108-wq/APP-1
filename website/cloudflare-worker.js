@@ -44,6 +44,7 @@ async function join(request, env) {
   const rec = { name, email, at, country };
   await env.WAITLIST.put("e:" + email, at);
   await env.WAITLIST.put("s:" + at + ":" + crypto.randomUUID().slice(0, 8), JSON.stringify(rec));
+  let mail = "off";
   if (env.MAILER && env.NOTIFY_TO) {
     try {
       const raw = [
@@ -54,7 +55,8 @@ async function join(request, env) {
         "Someone joined the Ask Mavis waitlist.", "", "Name:  " + name, "Email: " + email,
         "When:  " + at + (country ? "  (" + country + ")" : ""), "", "Reply to this email to write to them."].join("\r\n");
       await env.MAILER.send(new EmailMessage("waitlist@askmavis.online", env.NOTIFY_TO, raw));
-    } catch (e) { console.log("email failed", String(e)); }
+      mail = "sent";
+    } catch (e) { mail = "failed"; console.log("email failed", String(e)); await env.WAITLIST.put("log:mailerr", String(e).slice(0, 500), { expirationTtl: 86400 }); }
   }
-  return json({ ok: true });
+  return json({ ok: true, mail });
 }

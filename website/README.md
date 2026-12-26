@@ -20,3 +20,9 @@ Cloudflare Pages: sign in, choose Workers & Pages, then Create, then Pages, then
 - The Worker's code is kept in `website/cloudflare-worker.js` for reference.
 - The domain is registered at Fasthosts; its nameservers must be Cloudflare's: `ignacio.ns.cloudflare.com` and `magdalena.ns.cloudflare.com`.
 - The `site` branch also has a `CNAME` file and `.nojekyll`, left over from the GitHub Pages option. They do no harm.
+
+## Email
+
+- Waitlist sign-ups are saved in the Cloudflare KV namespace `ask-mavis-waitlist` and each one is emailed to the owner's Gmail (Cloudflare Email Routing + the Worker's `send_email` binding). To see everyone who has signed up: Cloudflare dashboard → Storage & Databases → KV → ask-mavis-waitlist (keys starting `s:`).
+- `hello@askmavis.online` forwards to the owner's Gmail (Cloudflare Email Routing rule "hello to Gmail").
+- Visitor counts: Cloudflare dashboard → Analytics & Logs → Web Analytics (askmavis.online). No cookies.
