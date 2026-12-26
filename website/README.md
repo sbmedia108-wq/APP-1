@@ -13,8 +13,10 @@ A one-page "Join the waitlist" website, plus a privacy notice page. Plain HTML, 
 
 Cloudflare Pages: sign in, choose Workers & Pages, then Create, then Pages, then Connect to Git. Pick this repository, set the build output directory to `website`, and leave the build command empty. Then add your domain under Custom domains.
 
-## How it's online now (GitHub Pages, free)
+## How it's online now (Cloudflare, free plan)
 
-The live site is served by GitHub Pages from the `site` branch, which holds only the files the page uses (copied from this folder, plus `.nojekyll` and, once the domain is known, a `CNAME` file). To update the live site, copy the changed files from `website/` onto the `site` branch and push it.
-
-Domain DNS at Fasthosts: four A records for the bare domain (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a CNAME for `www` pointing to `sbmedia108-wq.github.io`.
+- `askmavis.online` and `www.askmavis.online` are on the owner's Cloudflare account (Free plan). `www` redirects to the bare domain.
+- They are served by a small Cloudflare Worker called `ask-mavis` (test address: https://ask-mavis.askmavis.workers.dev). It reads the files straight from the `site` branch of this repository on GitHub, so **to update the live site, update the `site` branch**: copy the changed files from `website/` onto it and push. Changes show within about 5 minutes.
+- The Worker's code is kept in `website/cloudflare-worker.js` for reference.
+- The domain is registered at Fasthosts; its nameservers must be Cloudflare's: `ignacio.ns.cloudflare.com` and `magdalena.ns.cloudflare.com`.
+- The `site` branch also has a `CNAME` file and `.nojekyll`, left over from the GitHub Pages option. They do no harm.
