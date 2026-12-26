@@ -188,3 +188,21 @@ html[data-text="bigger"] { zoom: 1.3; }
 .share-card .share-card__status { margin: 12px 0 0; min-height: 1.4em; color: #ffe58f; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .guides__list li { animation: none; } .share-btn, .mv-textsize { transition: none; } .share-btn:hover, .mv-textsize:hover { transform: none; } }
 @media (max-width: 900px) { .nav.is-open .nav__actions .mv-textsize { width: 100%; justify-content: center; height: 48px; margin: 0 0 4px; font-size: var(--t-body); } .nav.is-open .mv-textsize__label { display: inline; } }
+
+/* ---- Fixes from the site check (26 Dec) ---- */
+/* guide cards fit the smallest phones */
+.guides__list { grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+/* bigger small print for older eyes */
+.footer ul, .footer__legal, .footer__legal a { font-size: 16px; }
+.mv-listen__text small { font-size: 1rem; }
+@media (max-width: 760px) { .mv-sticker { font-size: 15px; } }
+.t-small, small { font-size: max(15px, var(--t-small)); }
+/* easier to tap */
+.mo-mq .mo-mq__pause { width: 44px; height: 44px; }
+.link, .footer a { min-height: 44px; display: inline-flex; align-items: center; }
+/* Sections grow when their content needs more than a screen (the guide list, bigger text, short
+   laptop screens) instead of spilling over the next one: the tablet rule, on wide screens too. */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { flex: 1 0 auto; height: auto; min-height: 0; }
+}
