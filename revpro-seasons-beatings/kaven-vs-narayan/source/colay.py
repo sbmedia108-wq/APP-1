@@ -31,12 +31,14 @@ def fig(n,sc,ox,oy,dark):   # ox,oy = poster position of the crop's corner
         gr=c[...,1];lum=gr;tr=np.clip(gr*1.02+.205*np.sqrt(np.clip(gr,0,1))*np.clip(1.3-gr,0,1),0,1);tb=np.clip(gr*.80,0,1);red=np.clip((c[...,0]-tr-.045)/.10,0,1);k=cv2.GaussianBlur(red,(0,0),7)[...,None];dk=1-.20*k;c=c*(1-k)+np.dstack([tr,gr,tb])*k*dk
     sk=np.clip(c,0,1);lu=sk@F([.3,.59,.11]);sk=lu[...,None]+(sk-lu[...,None])*(1.0 if n=='k' else 1.10);sk=sk*(F([1.03,1,.97]) if n=='k' else F([1.03,.99,.97]));T=F([[sc*Q/4,0,ox*Q],[0,sc*Q/4,oy*Q]])
     wa=lambda z:cv2.warpAffine(z,T,(W,H),flags=cv2.INTER_AREA);p=np.clip(wa(sk*m[...,None]),0,1);a=np.clip(wa(m),0,1);p=np.clip(p/np.maximum(a,1e-3)[...,None],0,1)**2.2*dark
+    if n=='e':
+        fm=np.exp(-((X-1525)/78)**2-((Y-285)/72)**2);ll=np.clip(p@F([.3,.59,.11]),0,1);p=np.clip(p*(1+1.25*fm*(1-np.clip(ll*1.6,0,1))**1.5)[...,None],0,1)
     p=np.clip(p,0,1);l=np.clip(p@F([.3,.59,.11]),0,1);sh=l**.55;e=G(a,6);ex,ey=cv2.Sobel(e,5,1,0),cv2.Sobel(e,5,0,1);D=cv2.distanceTransform((a>.5).astype(np.uint8),cv2.DIST_L2,5);ri=np.exp(-(D/11)**1.4)+.22*np.exp(-D/34)
     u,q=cx*Q-xx,cy*Q-yy;nn=np.hypot(u,q)+1;s_=np.hypot(ex,ey)+1e-6;kc=np.clip(-(ex*u+ey*q)/nn/s_,0,1)*ri*a;ko=np.clip((ex if n=='k' else -ex)/s_,0,1)*ri*a
     kc,ko=G(kc,1.5),G(ko,1.5);p=p*(1-.35*np.clip(kc+ko,0,1))[...,None]
     p+=g(kc*(.03+sh)*np.clip(l*14,0,1),F([1.,.80,.62]))*.95+g(ko*(.06+sh)*np.clip(.3+l*10,0,1),R*1.3 if n=='k' else B*1.2)*1.0
     a=a*(1-np.clip((Y-742)/95,0,1)**1.2);
-    o=np.clip(p/(1+p*.20),0,1)**(1/2.2);o=o*.62+(3*o**2-2*o**3)*.38;cv2.imwrite('vid/'+n+'_l.png',cv2.resize(np.dstack([o[...,::-1],a]),(1920,1080),interpolation=3).__mul__(255).clip(0,255).astype(np.uint8));return
+    o=np.clip(p/(1+p*.20),0,1)**(1/2.2);o=o*.62+(3*o**2-2*o**3)*.38;cv2.imwrite('vid/'+n+'_l.png',cv2.resize(np.dstack([o[...,::-1],a]),(W,H),interpolation=3).__mul__(255).clip(0,255).astype(np.uint8));return
     hal=G(a,26);I=I*(1-np.clip(hal,0,1)*.42)[...,None]+g(G(a,60)*(1-a),R if n=='k' else B)*.55
     I=I*(1-a[...,None])+p*a[...,None];Aall=np.maximum(Aall,a)
 fig('k',1.20,52,94,1.04);fig('e',1.20,1138,86,1.36)

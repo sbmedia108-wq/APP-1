@@ -32,6 +32,8 @@ def fig(n,sc,ox,oy,dark):   # ox,oy = poster position of the crop's corner
         gr=c[...,1];lum=gr;tr=np.clip(gr*1.02+.205*np.sqrt(np.clip(gr,0,1))*np.clip(1.3-gr,0,1),0,1);tb=np.clip(gr*.80,0,1);red=np.clip((c[...,0]-tr-.045)/.10,0,1);k=cv2.GaussianBlur(red,(0,0),7)[...,None];dk=1-.20*k;c=c*(1-k)+np.dstack([tr,gr,tb])*k*dk
     sk=np.clip(c,0,1);lu=sk@F([.3,.59,.11]);sk=lu[...,None]+(sk-lu[...,None])*(1.0 if n=='k' else 1.10);sk=sk*(F([1.03,1,.97]) if n=='k' else F([1.03,.99,.97]));T=F([[sc*Q/4,0,ox*Q],[0,sc*Q/4,oy*Q]])
     wa=lambda z:cv2.warpAffine(z,T,(W,H),flags=cv2.INTER_AREA);p=np.clip(wa(sk*m[...,None]),0,1);a=np.clip(wa(m),0,1);p=np.clip(p/np.maximum(a,1e-3)[...,None],0,1)**2.2*dark
+    if n=='e':
+        fm=np.exp(-((X-1525)/78)**2-((Y-285)/72)**2);ll=np.clip(p@F([.3,.59,.11]),0,1);p=np.clip(p*(1+1.25*fm*(1-np.clip(ll*1.6,0,1))**1.5)[...,None],0,1)
     p=np.clip(p,0,1);l=np.clip(p@F([.3,.59,.11]),0,1);sh=l**.55;e=G(a,6);ex,ey=cv2.Sobel(e,5,1,0),cv2.Sobel(e,5,0,1);D=cv2.distanceTransform((a>.5).astype(np.uint8),cv2.DIST_L2,5);ri=np.exp(-(D/11)**1.4)+.22*np.exp(-D/34)
     u,q=cx*Q-xx,cy*Q-yy;nn=np.hypot(u,q)+1;s_=np.hypot(ex,ey)+1e-6;kc=np.clip(-(ex*u+ey*q)/nn/s_,0,1)*ri*a;ko=np.clip((ex if n=='k' else -ex)/s_,0,1)*ri*a
     kc,ko=G(kc,1.5),G(ko,1.5);p=p*(1-.35*np.clip(kc+ko,0,1))[...,None]
@@ -42,7 +44,7 @@ fig('k',1.20,52,94,1.04);fig('e',1.20,1138,86,1.36)
 # broken glass and sparks blown out of the middle
 safe=G((Aall>.05).astype(F),4)
 face=lambda x,y:(235<x<510 and 110<y<480)or(1400<x<1650 and 90<y<480)or(1200<x<1340 and 265<y<390)
-for i in range(190):
+for i in range(85):
     t=r.uniform(0,6.283);d=100+r.gamma(2.2,150);x,y=cx+d*np.cos(t)*1.35,cy+d*np.sin(t)*.95
     if not(0<x<1920 and 96<y<720):continue
     sz=r.uniform(3,9)+r.random()**4*34*(d/500+.3)
@@ -51,7 +53,7 @@ for i in range(190):
     n=r.integers(3,5);an=np.sort(r.uniform(0,6.283,n));pt=np.c_[x+sz*np.cos(an)*r.uniform(.5,1.6),y+sz*np.sin(an)];x0,y0=max(0,int((x-90)*Q)),max(0,int((y-90)*Q));x1,y1=min(W,int((x+90)*Q)),min(H,int((y+90)*Q));A=np.zeros((y1-y0,x1-x0),F);E=A.copy();ip=np.int32((pt*Q-[x0,y0])*16);cv2.fillPoly(A,[ip],1.,cv2.LINE_AA,4);cv2.polylines(E,[ip],True,1.,max(1,int(sz/11)),cv2.LINE_AA,4)
     bl=.5 if sz<14 else (sz-10)/9;A,E=cv2.GaussianBlur(A,(0,0),bl),cv2.GaussianBlur(E,(0,0),bl);sl=(slice(y0,y1),slice(x0,x1));s=float(side[min(H-1,int(y*Q)),min(W-1,int(x*Q))]);c=OR*s+B*(1-s);f=r.uniform(.05,.55);I[sl]=I[sl]*(1-.55*A[...,None])+A[...,None]*c*f+E[...,None]*(c*.5+.5)*r.uniform(.5,1.2)
 sp=np.zeros((H,W),F)
-for i in range(620):
+for i in range(270):
     t=r.uniform(0,6.283);d=60+r.gamma(1.8,190);x,y=cx+d*np.cos(t)*1.35,cy+d*np.sin(t);l=r.uniform(2,26)*(d/420+.2);iy,ix=int(np.clip(y*Q,0,H-1)),int(np.clip(x*Q,0,W-1))
     if face(x,y) or(safe[iy,ix]>.3 and r.random()<.86):continue
     cv2.line(sp,(int(x*Q),int(y*Q)),(int((x+l*np.cos(t))*Q),int((y+l*np.sin(t))*Q)),float(r.uniform(.3,1)),int(r.integers(1,4)),cv2.LINE_AA)
