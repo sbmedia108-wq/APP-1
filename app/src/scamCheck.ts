@@ -16,7 +16,7 @@ export type ScamResult = {
 
 type Sign = { level: "high" | "medium"; words: string[]; reason: string };
 
-const SIGNS: Sign[] = [
+export const SIGNS: Sign[] = [
   {
     level: "high",
     words: [

@@ -1,25 +1,35 @@
 // Reading aloud, in one place, so the voice and "Reading speed" settings apply everywhere.
 //
-// Mavis's own voice comes from the Ask Mavis server (Fish Audio, made once per
-// sentence and kept). If there's no server, no signal, or the voice is off,
-// the phone's built-in voice reads it instead, so nobody is ever left in silence.
+// Mavis's voice is Maeve, a warm British voice from Fish Audio. It comes from,
+// in order:
+//   1. Recordings inside the app: every sentence of the built-in help, recorded
+//      once. They work with no internet. A line is played from these when every
+//      one of its sentences has a recording.
+//   2. The Ask Mavis server, for anything else (answers written live), when one
+//      is set up and reachable.
+//   3. The phone's own voice, so nobody is ever left in silence.
 import { createAudioPlayer, type AudioPlayer } from "expo-audio";
 import * as Speech from "expo-speech";
+import { CLIPS } from "./voiceClips";
+import { splitSentences } from "./voiceLines";
 
 export type SpeechSpeed = "normal" | "slow";
 export type VoiceChoice = "mavis" | "phone";
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, "");
+const HAS_RECORDINGS = Object.keys(CLIPS).length > 0;
 
 let speed: SpeechSpeed = "normal";
 let choice: VoiceChoice = "mavis";
 let player: AudioPlayer | null = null;
 let turn = 0; // each speak() gets a number; anything from an older turn is ignored
-let mavisDownUntil = 0; // after a failure, use the phone's voice for a while instead of waiting each time
+let serverDownUntil = 0; // after a server failure, skip it for a while instead of waiting each time
 
-/** How long to wait for Mavis's voice to start before the phone's voice takes over. */
+/** How long to wait for the server's voice to start before the phone's voice takes over. */
 const START_TIMEOUT_MS = 3500;
 const BACK_OFF_MS = 5 * 60_000;
+/** "Slower" plays Maeve's recordings at this rate (pitch kept natural). */
+const SLOW_RATE = 0.82;
 
 export function setSpeechSpeed(s: SpeechSpeed) {
   speed = s;
@@ -29,8 +39,8 @@ export function setVoiceChoice(v: VoiceChoice) {
   choice = v;
 }
 
-/** True when Mavis's own voice can be used at all (a server is set up). */
-export const MAVIS_VOICE_AVAILABLE = !!API_URL;
+/** True when Mavis's own voice can be used at all (recordings in the app, or a server). */
+export const MAVIS_VOICE_AVAILABLE = HAS_RECORDINGS || !!API_URL;
 
 function phoneVoice(text: string) {
   Speech.speak(text, { rate: speed === "slow" ? 0.7 : 0.9 });
@@ -48,15 +58,60 @@ function releasePlayer() {
   }
 }
 
+/** The recordings for every sentence of this line, or null if any sentence has none. */
+function recordingsFor(text: string): number[] | null {
+  const sentences = splitSentences(text);
+  const clips = sentences.map((s) => CLIPS[s]);
+  return clips.length && clips.every((c) => c !== undefined) ? clips : null;
+}
+
+/** Play recordings one after another; the phone reads the rest if a recording won't play. */
+function playRecordings(clips: number[], text: string, mine: number) {
+  const sentences = splitSentences(text);
+  const playFrom = (n: number) => {
+    if (mine !== turn) return;
+    if (n >= clips.length) return releasePlayer();
+    releasePlayer();
+    let done = false;
+    try {
+      const p = createAudioPlayer(clips[n]);
+      player = p;
+      if (speed === "slow") p.setPlaybackRate(SLOW_RATE);
+      p.addListener("playbackStatusUpdate", (s) => {
+        if (mine !== turn || done) return;
+        if (s.error) {
+          done = true;
+          releasePlayer();
+          return phoneVoice(sentences.slice(n).join(" "));
+        }
+        if (s.didJustFinish) {
+          done = true;
+          playFrom(n + 1);
+        }
+      });
+      p.play();
+    } catch {
+      phoneVoice(sentences.slice(n).join(" "));
+    }
+  };
+  playFrom(0);
+}
+
+function speakUrl(text: string) {
+  return `${API_URL}/api/speak?speed=${speed}&text=${encodeURIComponent(text)}`;
+}
+
 export function speak(text: string) {
   stopSpeaking();
   if (!text) return;
   const mine = ++turn;
 
-  if (!API_URL || choice === "phone" || Date.now() < mavisDownUntil) {
-    phoneVoice(text);
-    return;
-  }
+  if (choice === "phone") return phoneVoice(text);
+
+  const clips = recordingsFor(text);
+  if (clips) return playRecordings(clips, text, mine);
+
+  if (!API_URL || Date.now() < serverDownUntil) return phoneVoice(text);
 
   let started = false;
   let settled = false;
@@ -65,7 +120,7 @@ export function speak(text: string) {
   const fallBack = (backOff: boolean) => {
     if (settled || mine !== turn) return;
     settled = true;
-    if (backOff) mavisDownUntil = Date.now() + BACK_OFF_MS;
+    if (backOff) serverDownUntil = Date.now() + BACK_OFF_MS;
     releasePlayer();
     phoneVoice(text);
   };
@@ -79,7 +134,7 @@ export function speak(text: string) {
       if (s.isLoaded && !started) {
         started = true;
         settled = true;
-        mavisDownUntil = 0;
+        serverDownUntil = 0;
         p.play();
       }
       if (s.didJustFinish) releasePlayer();
@@ -92,23 +147,20 @@ export function speak(text: string) {
   }
 }
 
-function speakUrl(text: string) {
-  return `${API_URL}/api/speak?speed=${speed}&text=${encodeURIComponent(text)}`;
-}
-
 /**
- * Ask the server to get these lines ready, one after another, in the background
- * (for example every step of a guide as soon as it opens), so each one starts
- * straight away when it's needed. Lines the server already has cost nothing.
+ * Ask the server to get these lines ready in the background (for example every
+ * step of a guide as soon as it opens), so each starts straight away. Lines
+ * already recorded inside the app are skipped.
  */
 let preparing = 0;
 export function prepareSpeech(lines: string[]) {
-  if (!API_URL || choice === "phone" || Date.now() < mavisDownUntil) return;
+  if (!API_URL || choice === "phone" || Date.now() < serverDownUntil) return;
+  const todo = lines.filter((l) => l.trim() && !recordingsFor(l));
+  if (!todo.length) return;
   const mine = ++preparing;
   (async () => {
-    for (const line of lines) {
+    for (const line of todo) {
       if (mine !== preparing) return; // a newer guide has opened
-      if (!line.trim()) continue;
       try {
         const res = await fetch(speakUrl(line));
         if (!res.ok) return; // voice off or busy: stop, the phone's voice will do

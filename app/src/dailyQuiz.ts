@@ -27,6 +27,24 @@ const q = (
   explain,
 });
 
+// Shared with the brain teaser screen and the voice recorder.
+export const KIND: Record<QuizKind, { label: string; icon: string }> = {
+  tech: { label: "Tech tip", icon: "💡" },
+  scam: { label: "Spot the scam", icon: "🛡️" },
+  word: { label: "Word puzzle", icon: "🧩" },
+};
+export const CHEERS = [
+  "Brilliant!",
+  "Spot on!",
+  "Well done!",
+  "Lovely, that's right!",
+];
+export const KIND_WORDS = [
+  "Not quite, but now you know!",
+  "Good try! Here's the answer.",
+  "Nearly! Here's how it works.",
+];
+
 const TECH: QuizQuestion[] = [
   q(
     "tech",
@@ -367,6 +385,9 @@ const WORD: QuizQuestion[] = [
 ];
 
 // A day number that is the same all day, wherever you are.
+/** Every question, for the voice recorder. */
+export const ALL_QUESTIONS = (): QuizQuestion[] => [...TECH, ...SCAM, ...WORD];
+
 export function todayKey(d = new Date()): string {
   const y = d.getFullYear(),
     m = String(d.getMonth() + 1).padStart(2, "0"),

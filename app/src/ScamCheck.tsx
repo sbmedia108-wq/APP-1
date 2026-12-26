@@ -15,6 +15,7 @@ import {
 import { checkScam } from "./api";
 import type { ScamResult } from "./scamCheck";
 import { speak, stopSpeaking } from "./speech";
+import { SCAM_INTRO } from "./voiceLines";
 import type { Settings } from "./types";
 import { BigButton, Card, colors, T, useScale } from "./ui";
 import { recordScamCheck, type Badge } from "./achievements";
@@ -53,10 +54,7 @@ export function ScamCheck({
   useEffect(() => {
     if (!settings.readAloud) return;
     if (result) speak(`${result.headline}. ${result.reasons.join(" ")}`);
-    else
-      speak(
-        "Is this a scam? Tell me what the message or phone call said, and I'll check it for warning signs.",
-      );
+    else speak(SCAM_INTRO);
     return () => stopSpeaking();
   }, [result, settings.readAloud]);
 

@@ -4,6 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 
 import {
+  CHEERS,
+  KIND,
+  KIND_WORDS,
   loadProgress,
   questionsFor,
   recordDay,
@@ -14,28 +17,13 @@ import {
 import { celebrate } from "./celebrate";
 import { playSound } from "./sounds";
 import { speak, stopSpeaking } from "./speech";
+import { teaserScoreLine } from "./voiceLines";
 import type { Settings } from "./types";
 import { BigButton, Card, colors, T } from "./ui";
 import type { Badge } from "./achievements";
 import { LevelCard, NewBadges, withRewards, type Snapshot } from "./Rewards";
 
-const KIND: Record<QuizKind, { label: string; icon: string }> = {
-  tech: { label: "Tech tip", icon: "💡" },
-  scam: { label: "Spot the scam", icon: "🛡️" },
-  word: { label: "Word puzzle", icon: "🧩" },
-};
 
-const CHEERS = [
-  "Brilliant!",
-  "Spot on!",
-  "Well done!",
-  "Lovely, that's right!",
-];
-const KIND_WORDS = [
-  "Not quite, but now you know!",
-  "Good try! Here's the answer.",
-  "Nearly! Here's how it works.",
-];
 
 export function BrainTeaser({
   settings,
@@ -107,9 +95,7 @@ export function BrainTeaser({
       if (got > 0) celebrate("big");
       else playSound("step");
       await new Promise((r) => setTimeout(r, 1200));
-      say(
-        `You got ${got} out of 3. ${p.streak > 1 ? `That's ${p.streak} days in a row!` : "Come back tomorrow for three new ones."}`,
-      );
+      say(teaserScoreLine(got, p.streak));
     }
     setIndex(questions.length);
   };
