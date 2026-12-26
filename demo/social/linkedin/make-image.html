@@ -1,0 +1,56 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;color:#102a56;background:#fff8ec;overflow:hidden}
+.c{position:relative;width:var(--w);height:var(--h);overflow:hidden;background:radial-gradient(circle at 88% 12%,#ffe39a 0,#ffe39a00 40%),radial-gradient(circle at 70% 100%,#d6e4f7 0,#d6e4f700 45%),#fff8ec}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px}
+.brand img{width:44px;height:44px}
+h1{font-weight:800;letter-spacing:-.02em;line-height:1.02}
+h1 .hl{background:linear-gradient(transparent 62%,#ffc83d 62%,#ffc83d 92%,transparent 92%);padding:0 4px}
+.sub{font-size:22px;line-height:1.4;color:#2b4270}
+.pill{display:inline-flex;align-items:center;gap:10px;background:#1f5fbf;color:#fff;font-weight:800;border-radius:999px;box-shadow:0 10px 24px rgba(31,95,191,.3)}
+.pill b{display:inline-block;width:12px;height:12px;border-radius:50%;background:#4be08a;box-shadow:0 0 0 5px rgba(75,224,138,.25)}
+.soon{font-weight:700;color:#4a5d80}
+.win{position:absolute;border-radius:18px;background:#fff;box-shadow:0 30px 60px rgba(16,42,86,.22);overflow:hidden;border:1px solid #e3e9f3}
+.bar{height:40px;background:#eef2f8;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid #e1e7f0}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff6159}.bar i:nth-child(2){background:#ffbd2e}.bar i:nth-child(3){background:#28c941}
+.url{margin-left:14px;flex:1;height:24px;border-radius:8px;background:#fff;font-size:14px;line-height:24px;padding-left:12px;color:#334;font-weight:600}
+.url::before{content:"🔒 ";font-size:11px}
+.win img{display:block;width:100%}
+.phone{position:absolute;border-radius:38px;background:#0d1b33;padding:10px;box-shadow:0 30px 60px rgba(16,42,86,.3)}
+.phone img{display:block;width:100%;border-radius:30px}
+.chip{position:absolute;padding:10px 16px;border-radius:999px;font-weight:800;font-size:18px;box-shadow:0 8px 18px rgba(16,42,86,.15)}
+.y{background:#ffc83d;color:#102a56}.g{background:#127a45;color:#fff}.w{background:#fff;color:#102a56}
+/* wide */
+.wide{--w:1200px;--h:627px}
+.wide .txt{position:absolute;left:64px;top:58px;width:500px}
+.wide h1{font-size:62px;margin:30px 0 20px}
+.wide .sub{margin-bottom:30px}
+.wide .pill{font-size:26px;padding:16px 28px}
+.wide .soon{margin-top:16px;font-size:18px}
+.wide .win{left:600px;top:92px;width:700px;transform:rotate(-2deg)}
+.wide .phone{left:930px;top:200px;width:230px;transform:rotate(4deg)}
+/* square */
+.sq{--w:1200px;--h:1200px}
+.sq .txt{position:absolute;left:80px;top:72px;right:80px}
+.sq h1{font-size:84px;margin:34px 0 22px}
+.sq .sub{font-size:28px;margin-bottom:34px}
+.sq .row{display:flex;align-items:center;gap:26px}
+.sq .pill{font-size:32px;padding:18px 34px}
+.sq .soon{font-size:22px}
+.sq .win{left:80px;top:610px;width:880px;transform:rotate(-1.5deg)}
+.sq .phone{left:830px;top:560px;width:300px;transform:rotate(4deg)}
+</style></head><body>
+<div class="c" id="card">
+  <div class="txt">
+    <div class="brand"><img src="logo.png" alt="">Ask Mavis</div>
+    <h1>Tech help for <span class="hl">older people</span>, now online</h1>
+    <p class="sub">Big writing. One small step at a time. Read out loud in a warm, friendly voice.</p>
+    <div class="row"><span class="pill"><b></b>askmavis.online</span><p class="soon">Coming soon to Android</p></div>
+  </div>
+  <div class="win"><div class="bar"><i></i><i></i><i></i><div class="url">askmavis.online</div></div><img src="hero1440.png" alt=""></div>
+  <div class="phone"><img src="heroM.png" alt=""></div>
+</div>
+<script>document.getElementById('card').classList.add(location.hash.slice(1)||'wide')</script>
+</body></html>

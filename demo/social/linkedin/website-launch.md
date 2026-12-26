@@ -1,6 +1,6 @@
 # LinkedIn post: Ask Mavis website is live
 
-Picture: `website-launch.png` (the top of the website). The video `../../website-video-demo.mp4` also works; LinkedIn plays it without sound at first, so the picture is the safer choice.
+Picture: `website-launch-square.png` (best in the feed) or `website-launch-1200x627.png` (wide). Made from `make-image.html`. The video `../../website-video-demo.mp4` also works; LinkedIn plays it without sound at first, so the picture is the safer choice.
 
 ---
 
