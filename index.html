@@ -97,12 +97,12 @@
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="#how">How it works</a></div>
-      <div class="nav__item"><a class="nav__link" href="#photo">Photo help</a></div>
+      <div class="nav__item"><a class="nav__link" href="#guides">Guides</a></div>
       <div class="nav__item"><a class="nav__link" href="#story">Our story</a></div>
-      <div class="nav__item"><a class="nav__link" href="#scams">Scams</a></div>
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
     <div class="nav__actions">
+      <button type="button" class="mv-textsize" data-textsize aria-label="Make the writing bigger"><span aria-hidden="true">A<b>A</b></span><span class="mv-textsize__label">Bigger text</span></button>
       <a class="btn btn--primary" href="#join">Join the waitlist</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -209,6 +209,27 @@
     </div>
   </section>
 
+  <section class="section" id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="guides__head" data-rise-group>
+        <h2 id="guides-h" data-rise>What can Mavis help with?</h2>
+        <p class="t-lead" data-rise>156 guides so far, and more on the way. Type a word to see if Mavis can help, like <em>Netflix</em>, <em>WhatsApp</em> or <em>password</em>.</p>
+      </div>
+      <div class="guides" data-guides>
+        <label class="guides__label" for="g-search">Search the guides</label>
+        <div class="guides__searchrow">
+          <svg class="guides__glass" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="g-search" class="guides__search" type="search" placeholder="For example: TV, photos, bank" autocomplete="off" aria-describedby="g-count">
+        </div>
+        <div class="guides__chips" role="group" aria-label="Show guides about"></div>
+        <p class="guides__count" id="g-count" role="status" aria-live="polite"></p>
+        <ul class="guides__list"></ul>
+        <button type="button" class="btn btn--secondary guides__more" hidden>Show all the guides</button>
+        <noscript><p>Ask Mavis has 156 guides covering the TV, phones and tablets, calls, WhatsApp, email, photos, Wi-Fi, apps, passwords, scams, banking, the GP and getting out and about.</p></noscript>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="family" aria-labelledby="family-h">
     <div class="wrap grid">
       <div class="span-5 stack-5" data-rise-group>
@@ -237,6 +258,34 @@
         <p data-rise>I’m Sam, and I live in Southampton. For years I’ve been the one my family rings when the TV loses its picture, the phone won’t ring or a strange message pops up. My nan, Pauline, is sharp as anything, but tech changes faster than anyone can keep up with, and most help is full of jargon and tiny buttons.</p>
         <p data-rise>So I built Mavis: a calm, kind helper with big writing and a warm voice, who takes you through the fix one small step at a time and never makes you feel daft. No rushing, no jargon, and a nudge if something looks like a scam.</p>
         <p class="founder__sign" data-rise>— Sam, founder of Ask Mavis</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="families" aria-labelledby="families-h">
+    <div class="wrap grid">
+      <div class="span-6 stack-5" data-rise-group>
+        <p class="founder__kicker" data-rise>For sons, daughters and grandchildren</p>
+        <h2 id="families-h" data-rise>Fewer “Can you pop round?” calls</h2>
+        <p class="t-lead" data-rise>You can’t always be there. Mavis can. Set it up once together, and the next time something goes wrong, there’s a patient helper right there on their phone.</p>
+        <ul class="families__list" data-rise>
+          <li><span aria-hidden="true">🙋</span><div><strong>Put your name in as their helper.</strong> If Mavis can’t fix it, they can send you a photo of the screen in one touch.</div></li>
+          <li><span aria-hidden="true">🛡️</span><div><strong>A second opinion on odd messages.</strong> Mavis points out the warning signs of a scam before they tap anything.</div></li>
+          <li><span aria-hidden="true">🐢</span><div><strong>No rushing.</strong> Big writing, one step at a time, read out loud as often as they like.</div></li>
+        </ul>
+      </div>
+      <div class="span-5 start-8">
+        <div class="share-card" data-rise>
+          <h3>Tell them about Mavis</h3>
+          <p>Send the link to someone who’d like a hand with tech.</p>
+          <a class="share-btn share-btn--wa" data-share-wa href="https://wa.me/?text=I%20found%20an%20app%20that%20helps%20with%20tech%20problems%20one%20small%20step%20at%20a%20time%2C%20with%20big%20writing%20and%20a%20warm%20voice%20that%20reads%20it%20out.%20Have%20a%20look%3A%20https%3A%2F%2Faskmavis.online" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm0 1.7a7.8 7.8 0 1 1-4 14.5l-.3-.2-2.8.8.8-2.7-.2-.3A7.8 7.8 0 0 1 12 4.2Zm-3.1 3.9c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.3s1 2.7 1.2 2.9c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5 0 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.4l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6Z"/></svg>
+            Send on WhatsApp
+          </a>
+          <button type="button" class="share-btn share-btn--copy" data-share-copy>Copy the link</button>
+          <a class="share-btn share-btn--mail" href="mailto:?subject=An%20app%20that%20helps%20with%20tech&amp;body=I%20found%20an%20app%20that%20helps%20with%20tech%20problems%20one%20small%20step%20at%20a%20time%2C%20with%20big%20writing%20and%20a%20warm%20voice.%20Have%20a%20look%3A%20https%3A%2F%2Faskmavis.online">Send by email</a>
+          <p class="share-card__status" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -333,7 +382,7 @@
           <a class="nav__logo" href="#top"><img src="img/logo.png" alt="" width="36" height="36" style="border-radius:10px">Ask Mavis</a>
           <p class="footer__lede">Tech help for older people, made in Southampton.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>The app</h3><ul><li><a href="#help">Help</a></li><li><a href="#how">How it works</a></li><li><a href="#photo">Photo help</a></li><li><a href="#story">Our story</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>The app</h3><ul><li><a href="#help">Help</a></li><li><a href="#how">How it works</a></li><li><a href="#photo">Photo help</a></li><li><a href="#guides">All the guides</a></li><li><a href="#families">For families</a></li><li><a href="#story">Our story</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Extras</h3><ul><li><a href="#scams">Scam check</a></li><li><a href="#practice">Practice</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Talk to us</h3><ul><li><a href="#faq">Questions</a></li></ul></div>
       </div>
@@ -347,5 +396,7 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module" src="assets/mavis.js"></script>
+<!-- Cloudflare Web Analytics: free, no cookies -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0e7421a3c4424cdc983704d6a36d05f1"}'></script>
 </body>
 </html>

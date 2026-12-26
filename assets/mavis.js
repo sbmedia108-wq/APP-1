@@ -81,3 +81,76 @@ document.querySelectorAll("form[data-not-open]").forEach((f) => {
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden && audio) { audio.pause(); reset(); } });
 })();
+
+/* Bigger text: tap to go Normal → Big → Bigger → Normal. Remembered on this device. */
+(function () {
+  var sizes = ["", "big", "bigger"], labels = ["Bigger text", "Even bigger", "Normal text"];
+  var root = document.documentElement, btns = document.querySelectorAll("[data-textsize]");
+  var cur = 0; try { cur = Math.max(0, sizes.indexOf(localStorage.getItem("mv-text") || "")); } catch (e) {}
+  function apply() {
+    if (sizes[cur]) root.setAttribute("data-text", sizes[cur]); else root.removeAttribute("data-text");
+    btns.forEach(function (b) {
+      b.setAttribute("aria-pressed", cur ? "true" : "false");
+      b.setAttribute("aria-label", cur === 2 ? "Make the writing normal size" : "Make the writing bigger");
+      var l = b.querySelector(".mv-textsize__label"); if (l) l.textContent = labels[cur];
+    });
+  }
+  apply();
+  btns.forEach(function (b) { b.addEventListener("click", function () { cur = (cur + 1) % 3; try { localStorage.setItem("mv-text", sizes[cur]); } catch (e) {} apply(); }); });
+})();
+
+/* Guide search: every guide in the app, searchable by word, filterable by topic. */
+(function () {
+  var box = document.querySelector("[data-guides]"); if (!box) return;
+  var input = box.querySelector(".guides__search"), chips = box.querySelector(".guides__chips"), list = box.querySelector(".guides__list"),
+      count = box.querySelector(".guides__count"), more = box.querySelector(".guides__more");
+  var data = null, cat = "", showAll = false, LIMIT = 12;
+  var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var norm = function (t) { return t.toLowerCase().replace(/[’']/g, "").replace(/wi-?fi/g, "wifi"); };
+  function render() {
+    var words = norm(input.value).split(/\s+/).filter(Boolean), emoji = {};
+    data.cats.forEach(function (c) { emoji[c.id] = c.emoji; });
+    var hits = data.guides.filter(function (g) {
+      if (cat && g.c !== cat) return false;
+      var hay = norm(g.t + " " + g.k + " " + (data.label[g.c] || ""));
+      return words.every(function (w) { return hay.indexOf(w) !== -1; });
+    });
+    var shown = (showAll || words.length || cat) ? hits : hits.slice(0, LIMIT);
+    list.innerHTML = shown.map(function (g) {
+      var t = esc(g.t);
+      words.forEach(function (w) { if (w.length > 1) t = t.replace(new RegExp("(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"), "<mark>$1</mark>"); });
+      return '<li><span aria-hidden="true">' + (emoji[g.c] || "📘") + "</span>" + t + "</li>";
+    }).join("") || '<li class="guides__empty">Nothing with that word yet. Mavis may still be able to help: in the app, just tell her what’s wrong in your own words.</li>';
+    count.textContent = hits.length === data.guides.length && !words.length ? "All " + hits.length + " guides" : hits.length + (hits.length === 1 ? " guide" : " guides") + " found";
+    more.hidden = shown.length >= hits.length;
+    more.textContent = "Show all " + hits.length + " guides";
+  }
+  fetch("data/guides.json").then(function (r) { return r.json(); }).then(function (d) {
+    data = d; data.label = {};
+    d.cats.forEach(function (c) { data.label[c.id] = c.label; });
+    var html = '<button type="button" class="guides__chip" aria-pressed="true" data-cat="">All</button>';
+    d.cats.forEach(function (c) { html += '<button type="button" class="guides__chip" aria-pressed="false" data-cat="' + c.id + '"><span aria-hidden="true">' + c.emoji + "</span> " + esc(c.label) + "</button>"; });
+    chips.innerHTML = html;
+    chips.addEventListener("click", function (e) {
+      var b = e.target.closest(".guides__chip"); if (!b) return;
+      cat = b.getAttribute("data-cat");
+      chips.querySelectorAll(".guides__chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+    input.addEventListener("input", render);
+    more.addEventListener("click", function () { showAll = true; render(); });
+    render();
+  }).catch(function () { count.textContent = "Ask Mavis has 156 guides, from the TV to the GP."; });
+})();
+
+/* Share: copy the link, and use the phone's own share sheet where there is one. */
+(function () {
+  var card = document.querySelector(".share-card"); if (!card) return;
+  var status = card.querySelector(".share-card__status"), url = "https://askmavis.online";
+  var copy = card.querySelector("[data-share-copy]");
+  copy.addEventListener("click", function () {
+    var done = function () { status.textContent = "Link copied. Paste it into a message."; };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { status.textContent = "The link is: " + url; });
+    else status.textContent = "The link is: " + url;
+  });
+})();
