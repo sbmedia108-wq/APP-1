@@ -8,9 +8,9 @@ Every family has the call.
 
 "The telly's gone funny. Can you pop round?"
 
-For years I've been the one my family rings when the TV loses its picture, the phone goes quiet or a strange message pops up. My nan, Pauline, is sharp as anything, but tech changes faster than anyone can keep up with, and most help is full of jargon and tiny buttons.
+For years I've been the one my family rings when the TV loses its picture, the phone goes quiet or a strange message pops up. Nans and grandads are sharp as anything, but tech changes faster than anyone can keep up with, and most help is full of jargon and tiny buttons.
 
-So I've been building Ask Mavis: a tech help app for older people.
+So I've been building Ask Mavis: a tech help app made to help nans and grandads everywhere.
 
 You tell Mavis what's wrong in your own words. She shows you the fix one big step at a time, with big writing, and reads each step out loud in a warm, friendly voice. Stuck on a strange screen? Take a photo of it. Got an odd text? Mavis points out the signs of a scam before you tap anything.
 
